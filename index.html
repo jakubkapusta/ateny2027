@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ateny 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#1f4e9c">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ateny 2027">
+</head>
+<body>
+<script>/* Tryb ciemny: klasa na <html> zanim wczytają się style — bez błysku bieli */
+try{if(localStorage.getItem('ateny27_theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}</script>
+<script>
+// ╔══════════════════════════════════════════════════════════════════╗
+// ║  DANE PLANU — EDYTUJ TYLKO TĘ SEKCJĘ                            ║
+// ║  Reszta pliku (HTML/CSS/JS poniżej) się nie zmienia.             ║
+// ║  Format opisany w CLAUDE.md                                      ║
+// ╚══════════════════════════════════════════════════════════════════╝
+const PLAN_DATA = `
+### META
+title: Ateny 2027
+subtitle: 3 osoby · 2.01 → 6.01 · 5 dni w Atenach
+updated: grudzień 2026
+start: 2027-01-02
+
+### JEDZENIE
+Na szybko :: Souvlaki i gyros | Souvlaki to szaszłyk z wieprzowiny albo kurczaka, a gyros to mięso krojone z pionowego rożna. Najczęściej zawinięte w pitę z tzatziki, pomidorem, cebulą i frytkami, za ok. 4–5 €. Je się na stojąco albo przy plastikowym stoliku na chodniku. |  | Kostas (Agia Irini) @ Kostas souvlaki Agias Irinis Athens ;; O Thanasis (Monastiraki) @ O Thanasis Monastiraki
+Na szybko :: Koulouri | Obwarzanek z sezamem z ulicznych wózków, za mniej niż euro. To ateńskie śniadanie w biegu, najlepsze rano, gdy jest jeszcze ciepłe.
+Na szybko :: Spanakopita i tiropita | Ciasto filo nadziewane szpinakiem z fetą albo samym serem. Kupuje się je rano w piekarni, ciepłe, w kawałku papieru — dobry plan B na śniadanie przed Akropolem.
+Meze i tawerna :: Tzatziki, fava i melitzanosalata | Pasty do maczania chleba: jogurt z ogórkiem i czosnkiem, purée z żółtego groszku z cebulą i kaparami, pieczony bakłażan. Zamawia się kilka na środek stołu i dzieli na trzech.
+Meze i tawerna :: Saganaki i feta | Saganaki to twardy ser smażony na małej patelni i skropiony cytryną. Feta przychodzi jako gruby plaster z oliwą i oregano, czasem zapiekana z pomidorem i papryką jako bouyiourdi.
+Meze i tawerna :: Moussaka i pastitsio | Zapiekanki z beszamelem: moussaka z bakłażanem i mięsem mielonym, pastitsio z makaronem. To dania „magirefta", gotowane rano i trzymane w podgrzewaczu — najlepsze w porze obiadu, nie późnym wieczorem.
+Meze i tawerna :: Dolmades i gemista | Dolmades to gołąbki w liściach winogron, zimą często z mięsem i sosem jajeczno-cytrynowym avgolemono. Gemista to pomidory i papryki faszerowane ryżem z ziołami.
+Meze i tawerna :: Horiatiki i lahanosalata | Sałatka „grecka" po grecku nazywa się wiejska: pomidor, ogórek, cebula, oliwki i blok fety, bez sałaty. W styczniu pomidory są słabe, więc zimą Grecy częściej jedzą lahanosalatę z drobno krojonej kapusty i marchwi.
+Z morza :: Kalamarakia i gavros | Smażone kalmary i sardele, a sardele także marynowane w occie (gavros marinatos). Tanie meze do ouzo, w każdej tawernie.
+Z morza :: Grillowana ośmiornica | Macki suszone na słońcu, potem pieczone na węglu i polane oliwą z octem. Klasyka ouzeri, czyli knajp, w których je się drobne talerzyki do anyżówki.
+Z morza :: Ryby na wagę | W tawernach rybnych wybiera się rybę z lodu i płaci za kilogram — dorada (tsipoura) i labraks (lavraki) są najtańsze. Poproście o zważenie przed grillowaniem, żeby rachunek nie zaskoczył. |  | Mikrolimano (Pireus) @ Mikrolimano Piraeus
+Słodkie i kawa :: Vasilopita | Noworoczne ciasto z monetą zapieczoną w środku — kto ją znajdzie, ma szczęście przez cały rok. Na początku stycznia sprzedaje ją każda piekarnia i cukiernia, a w lokalach bywa częstowanie.
+Słodkie i kawa :: Melomakarona i kourabiedes | Świąteczne ciasteczka: miodowo-korzenne z orzechami włoskimi i kruche maślane obsypane cukrem pudrem. Na początku stycznia leżą jeszcze w każdej cukierni.
+Słodkie i kawa :: Loukoumades | Kuleczki z ciasta smażone na zamówienie, polewane miodem z cynamonem i posypywane orzechami. Najlepsze prosto z oleju, póki chrupią. |  | Lukumades (Aiolou) @ Lukumades Aiolou Athens
+Słodkie i kawa :: Bougatsa | Ciasto filo z kremem z semoliny, posypane cukrem pudrem i cynamonem; jest też wersja z serem. Je się ją na śniadanie, na ciepło.
+Słodkie i kawa :: Freddo espresso i kawa po grecku | Grecy piją kawę na zimno przez cały rok: freddo espresso to espresso zmiksowane z lodem, freddo cappuccino ma dodatkowo zimną piankę. Kawę po grecku parzy się w tygielku briki i podaje z fusami — zamawia się sketo (bez cukru), metrio (średnio słodką) albo glyko (słodką).
+Do picia :: Ouzo i tsipouro | Anyżowe ouzo pije się z wodą i lodem, przez co mętnieje na mlecznobiało, i zawsze do jedzenia. Tsipouro to destylat z winogronowych wytłoczyn, podawany w małych karafkach razem z meze.
+Do picia :: Retsina | Białe wino z dodatkiem żywicy sosny alepskiej — smak dyskusyjny, ale to część tradycji tawerny. Podawana schłodzona, w metalowych karafkach.
+Do picia :: Wina greckie | Savatiano to biały szczep z okolic Aten, assyrtiko pochodzi z Santorini, a agiorgitiko z Nemei daje czerwone. Wino domowe (hima) zamawia się na pół litra albo litr i zwykle jest tańsze od wody butelkowanej w restauracji.
+
+### PLAN
+# Część 1: Ateny
+
+== Dzień 1 | sob 2.01 | Przylot → Plaka | Nocleg: do ustalenia
+Lot w południe z Katowic, w Atenach jesteście tuż przed zmrokiem. Zameldowanie, świąteczne światła na Syntagmie i pierwszy wieczór w uliczkach Plaki pod podświetlonym Akropolem.
+> ⏰ Zegarek godzinę do przodu | Ateny są w strefie UTC+2. Godziny w planie są lokalne, poza wyjazdem z Polski.
+>! 🏨 Nocleg do wybrania | Najwygodniej Plaka, Monastiraki, Psyri albo Koukaki — wszędzie pieszo pod Akropol i blisko metra. Po rezerwacji adres trafia do nagłówków dni.
+> 🚕 Z lotniska we trzech | Metro linii 3 kosztuje 9 € od osoby i jedzie ok. 40 min. Taksówka ma stałą stawkę do centrum (ok. 40 € w dzień), więc we trzech wychodzi prawie tyle samo, a jedzie pod same drzwi.
+> 🌡️ Pogoda w styczniu | W dzień zwykle 12–14°C, w nocy 6–8°C, do tego kilka deszczowych dni w miesiącu. Kurtka i parasol w plecaku.
+- 11:00 | 🛄 Lotnisko Katowice (KTW) | Czasu polskiego. Odprawa online w aplikacji Ryanaira przed wyjazdem — na lotnisku jest płatna.
+- 12:35 | 🛫 Katowice → Ateny (ATH) | Ryanair, lot ok. 2,5 h. W Polsce będzie wtedy 15:05.
+- 16:05 | 🛬 Przylot do Aten | Lotnisko Eleftherios Venizelos, ok. 30 km od centrum. Strefa Schengen, więc bez kontroli paszportowej, ale dowód miejcie pod ręką. | Athens International Airport
+- 16:45 | 🚇 Lotnisko → centrum | Metro linii 3 do Syntagmy albo taksówka ze stałą stawką. Zachód słońca ok. 17:20, więc do miasta wjeżdżacie już o zmroku. | Syntagma Athens
+- 17:45 | 🔑 Zameldowanie | Szczegóły po rezerwacji noclegu.
+- 18:30 | 🎄 Syntagma i parlament | Choinka i iluminacje stoją na placu do Trzech Króli. Naprzeciwko parlament i Grób Nieznanego Żołnierza, przy którym stoją ewzoni z gwardii prezydenckiej. | Syntagma Square Athens
+- 19:00 | 🏘️ Plaka i Anafiotika | Najstarsza dzielnica pod północnym zboczem Akropolu: neoklasyczne kamienice, schodki i tawerny. Anafiotika to wciśnięta pod skałę wioska z białymi domkami jak na Cykladach. | Anafiotika Athens
+- 20:00 | 🍽️ Kolacja w Place | Grecy jedzą kolację po 21:00, więc o 20:00 wolne stoliki są wszędzie. Omijajcie lokale z naganiaczami przy Adrianou — lepsze są boczne uliczki. | tavernas Plaka Athens
+
+== Dzień 2 | nd 3.01 | Akropol, Muzeum Akropolu, Agora | Nocleg: do ustalenia
+Najważniejszy dzień wyjazdu i pierwsza niedziela miesiąca, kiedy wstęp na państwowe stanowiska archeologiczne jest bezpłatny. Rano Akropol na otwarcie, w południe muzeum ze znaleziskami ze skały, po południu Agora i zachód słońca z Areopagu.
+>! 🎟️ Darmowa niedziela i sloty | Od listopada do marca pierwsza niedziela miesiąca jest bezpłatna, więc będzie tłoczniej niż w zwykły styczniowy dzień. Na Akropol wchodzi się na wybraną godzinę — sprawdźcie na hhticket.gr, czy w darmowy dzień też trzeba pobrać bilet z godziną.
+> 🏛️ Muzeum Akropolu płatne | Muzeum ma własny cennik i nie wchodzi w darmową niedzielę, bilet ok. 15–20 €.
+> 👟 Śliski marmur | Kamień na Akropolu jest wyślizgany przez miliony stóp, a po deszczu śliski jak lód. Buty z gumową podeszwą.
+- 7:30 | ☕ Kawa i bougatsa | Szybkie śniadanie po drodze, żeby na otwarciu być przy kasie. | bougatsa Plaka Athens
+- 8:00 | 🏛️ Akropol | Wejście główne od zachodu. Propyleje, świątynia Ateny Nike, Partenon i Erechtejon z kariatydami — autokary zjeżdżają ok. 10:00, do tego czasu jest spokojnie. W zwykły dzień bilet kosztuje 30 €. 🕐 Zimą 8:00–17:00. | Acropolis of Athens
+- 9:45 | 🎭 Teatr Dionizosa | Schodzicie południowym zboczem: teatr, w którym wystawiano Sofoklesa i Arystofanesa, a z góry widok na Odeon Heroda Attyka. | Theatre of Dionysus Athens
+- 10:30 | 🏺 Muzeum Akropolu | Szklany budynek Bernarda Tschumiego z 2009 r., 300 m od skały. Na najwyższym piętrze fryz Partenonu w pełnej długości, ułożony tak jak na świątyni. Pod wejściem przez szklaną podłogę widać odkopane ulice starożytnego miasta. 🕐 Od 9:00. | Acropolis Museum
+- 13:00 | 🍽️ Lunch w Koukaki | Dzielnica tuż za muzeum, mieszkalna i tańsza od Plaki.
+- 14:30 | 🏛️ Agora Starożytna | Rynek klasycznych Aten, gdzie nauczał Sokrates. Najlepiej zachowana grecka świątynia, Hefajstejon, i odbudowana Stoa Attalosa z muzeum. Wejście od ulicy Adrianou. 🕐 Zimą zwykle do 17:00, do sprawdzenia. | Ancient Agora of Athens
+- 16:30 | 🌇 Zachód słońca z Areopagu | Wapienna skała pod Akropolem, bez biletu. Zachód ok. 17:20, a zaraz po nim zapala się iluminacja Partenonu. | Areopagus Hill Athens
+- 18:00 | 🛍️ Monastiraki i Ermou | Plac z meczetem i stacją metra, dalej deptak Ermou i bazar w uliczkach wokół placu Avissinias. | Monastiraki Square
+- 20:30 | 🍽️ Kolacja w Psyri | Dzielnica tawern, ouzeri i barów z muzyką na żywo, kilka minut od Monastiraki.
+
+== Dzień 3 | pon 4.01 | Za miasto: Delfy albo Sunion | Nocleg: do ustalenia
+Dzień poza Atenami. Do wyboru Delfy, sanktuarium Apollina na zboczu Parnasu, albo spokojniejszy dzień w mieście z zachodem słońca przy świątyni Posejdona na przylądku Sunion.
+? ⚖️ Decyzja wieczorem dnia 2 — na podstawie prognozy dla gór i sił po Akropolu.
+? A* | 🏛️ Delfy | Cały dzień poza miastem, ok. 2,5–3 h drogi w jedną stronę. | Gdy w Delfach ma być sucho i jesteście gotowi na pobudkę przed 7:00.
+? B | 🌅 Sunion | Rano targ i Kerameikos, po południu wybrzeże i zachód słońca przy świątyni Posejdona. | Gdy w górach pada albo wolicie wolniejszy dzień.
+> 🚌 Jak dojechać do Delf | Autobus KTEL z dworca Liosion jedzie ok. 3 h, bilet ok. 20 €. Szybciej i podobnie cenowo: auto na dzień (180 km autostradą) albo wycieczka z odbiorem z centrum.
+> 🏔️ Zima pod Parnasem | Delfy leżą na ok. 570 m n.p.m. — bywa kilka stopni chłodniej niż w Atenach, czasem mgła. Teren zimą zamykają już po południu.
+>! 🚌 Ostatni autobus z Sunion | Wariant B: godzinę ostatniego powrotnego KTEL-a sprawdźcie dzień wcześniej, bo zimą kursów jest mniej.
+- A> 6:45 | ☕ Kawa na wynos | Śniadanie w drodze.
+- A> 7:30 | 🚌 Ateny → Delfy | Przez Teby i górską Arachowę. Wysiadacie w wiosce Delfy, a do sanktuarium jest 10 minut pieszo.
+- A> 10:30 | 🏛️ Sanktuarium Apollina | Święta Droga wspina się zygzakiem obok skarbców poszczególnych miast do świątyni Apollina, dalej do teatru, a na samą górę do stadionu. 🕐 Zimą ok. 8:30–15:30. | Delphi archaeological site
+- A> 12:15 | 🏺 Muzeum w Delfach | Brązowy Woźnica, sfinks z Naksos i omfalos. Wystarczy godzina. | Delphi Archaeological Museum
+- A> 13:15 | 🍽️ Lunch w Delfach | Tawerny w wiosce mają tarasy z widokiem na morze oliwek schodzące aż do zatoki Itea. | restaurants Delphi Greece
+- A> 14:30 | ⛲ Tholos i sanktuarium Ateny Pronai | Kilkaset metrów niżej przy drodze: okrągła świątynia z trzema odbudowanymi kolumnami, najbardziej znany kadr z Delf. | Tholos Delphi
+- A> 15:30 | 🚌 Powrót do Aten | W Atenach ok. 18:30, odpoczynek przed kolacją.
+- B> 8:30 | 🍳 Śniadanie | Bez pośpiechu po dniu na Akropolu.
+- B> 9:30 | 🥩 Hala Varvakios | Centralny targ przy ulicy Athinas: hala mięsna, rybna i sklepy z przyprawami. Najlepiej rano, gdy jest najgłośniej. 🕐 Pon–sob do ok. 18:00. | Varvakios Agora Athens
+- B> 10:30 | ⚱️ Kerameikos | Starożytny cmentarz przy bramie Dipylon, skąd ruszała procesja panatenajska. Zwykle prawie pusty. | Kerameikos Athens
+- B> 12:30 | 🍽️ Lunch w Thissio | Deptak pod Akropolem z kawiarniami i tawernami, z widokiem na skałę.
+- B> 14:00 | 🚌 Ateny → Sunion | Autobus KTEL wzdłuż wybrzeża, ok. 2 h, z przystanku przy Pedion tou Areos. Szybciej taksówką albo autem. | KTEL Attikis Mavromateon
+- B> 16:00 | 🏛️ Świątynia Posejdona | Doryckie kolumny z białego marmuru na klifie 60 m nad morzem. 🕐 Zimą do zachodu słońca. | Temple of Poseidon Sounion
+- B> 17:15 | 🌅 Zachód słońca nad Morzem Egejskim | Słońce zachodzi za wyspami po zachodniej stronie przylądka, a kolumny świątyni stoją na jego tle.
+- B> 17:45 | 🚌 Powrót do Aten | W Atenach ok. 19:45.
+- 20:30 | 🍽️ Kolacja w centrum | Po całym dniu na nogach — coś blisko noclegu. | tavernas Athens centre
+
+== Dzień 4 | wt 5.01 | Muzeum Narodowe, Stadion, Likabettos | Nocleg: do ustalenia
+Ostatni pełny dzień: rano najważniejsze muzeum archeologiczne Grecji, potem spacer przez parki do marmurowego stadionu olimpijskiego. Na koniec zachód słońca z najwyższego wzgórza miasta i pożegnalna kolacja.
+> 🧳 Pakowanie wieczorem | Jutro rano jest tylko dojazd na lotnisko, więc walizki zamknijcie po kolacji.
+- 8:30 | 🍳 Śniadanie
+- 9:15 | 🏺 Narodowe Muzeum Archeologiczne | Maska Agamemnona z Myken, brązowy Posejdon (albo Zeus) z Artemizjon, Dżokej z Artemizjon i mechanizm z Antykithiry. Na całość 2–2,5 h. 🕐 Godziny zimowe sprawdźcie przed wyjściem. | National Archaeological Museum Athens
+- 12:00 | 💂 Zmiana warty przed parlamentem | Ewzoni zmieniają się co godzinę o pełnej. Z muzeum 2 przystanki metrem do Syntagmy. | Tomb of the Unknown Soldier Athens
+- 12:15 | 🌳 Ogród Narodowy i Zappeion | Dawny ogród królowej Amalii z palmami i drzewkami pomarańczowymi, za nim neoklasyczny pawilon Zappeion. | National Garden Athens
+- 13:15 | 🍽️ Lunch w Pangrati | Dzielnica za stadionem, lokalne tawerny bez turystów.
+- 14:30 | 🏟️ Stadion Panatenajski | Jedyny stadion na świecie zbudowany w całości z marmuru, arena pierwszych nowożytnych igrzysk z 1896 r. W bilecie audioprzewodnik i małe muzeum pochodni olimpijskich. 🕐 Zimą 8:00–17:00. | Panathenaic Stadium
+- 15:30 | 🏛️ Świątynia Zeusa Olimpijskiego i Łuk Hadriana | Kilkanaście kolumn największej świątyni starożytnej Grecji, a obok rzymski łuk na granicy starego i „nowego" miasta Hadriana. Łuk widać bez biletu. | Temple of Olympian Zeus Athens
+- 16:30 | 🚡 Likabettos | Kolejka z Kolonaki (ulica Aristippou) wjeżdża na szczyt w kilka minut, bilet ok. 10 € w obie strony. Z góry całe miasto aż po Pireus, Akropol na pierwszym planie, zachód słońca ok. 17:20. | Lycabettus Funicular
+- 18:30 | 🍸 Kolonaki | Najelegantsza dzielnica Aten: kawiarnie, bary i butiki pod Likabettosem. | Kolonaki Square
+- 20:00 | 🍽️ Pożegnalna kolacja | Lokal do wybrania na miejscu — może ouzeri z rybami albo tawerna z muzyką na żywo.
+
+== Dzień 5 | śr 6.01 | Powrót | Lot powrotny ATH → KTW
+Teofania, czyli Trzech Króli — święto państwowe, sklepy zamknięte. Rano tylko dojazd na lotnisko i lot do Katowic.
+> 🚇 Komunikacja w święto | Metro jeździ jak w niedzielę, rzadziej. Taksówka ze stałą stawką jest najpewniejsza.
+- 7:30 | 🍳 Śniadanie i wymeldowanie
+- 8:15 | 🚕 Na lotnisko | Ok. 40 min taksówką ze stałą stawką albo metrem linii 3. | Athens International Airport
+- 9:00 | 🛂 Lotnisko ATH | Wizz Air: odprawa online w aplikacji przed wyjazdem.
+- 11:00 | 🛫 Ateny → Katowice | Wizz Air, lądowanie w Pyrzowicach o 12:35 czasu polskiego.
+
+### CIEKAWOSTKI
+D1 | 18:30 | 🎭 | 400 zakładek ewzona | Gwardziści noszą fustanelę — spódnicę z 400 plisami, po jednej na każdy rok osmańskiego panowania. Buty tsarouchia z czerwonym pomponem ważą ok. 3 kg każdy, a ich podeszwy nabijane są ponad 50 gwoździami, które przy krokach zmiany warty głośno uderzają o bruk. Ruchy są celowo powolne, żeby krew nie odpływała z nóg przy godzinach stania bez ruchu.
+D1 | 19:00 | 📖 | Wioska wyspiarzy pod Akropolem | Gdy w 1834 r. Ateny zostały stolicą nowego królestwa, budowali je robotnicy ściągnięci z wysp, m.in. z cykladzkiej Anafi. Budowali sobie domy nocą, na dziko, pod samą skałą — według prawa osmańskiego dom postawiony między zachodem a wschodem słońca nie mógł zostać zburzony. Tak powstała Anafiotika, dziś kilkadziesiąt białych domków z niebieskimi okiennicami.
+D2 | 8:00 | ⚙️ | Partenon bez linii prostych | Platforma świątyni (stylobat) unosi się ku środkowi o ok. 11 cm na dłuższych bokach, liczących 69,5 m, i o ok. 6 cm na krótszych, a kolumny są lekko pochylone do środka i pogrubione w połowie wysokości (entaza). Gdyby przedłużyć osie kolumn, spotkałyby się ok. 2 km nad świątynią. Te korekty kompensują złudzenia optyczne: płaska posadzka z daleka wydawałaby się zapadnięta, a proste kolumny — wklęsłe. Każdy blok marmuru był więc docinany pod swoje miejsce i żadne dwa nie są wymienne.
+D2 | 8:00 | 🎭 | Dlaczego Partenon nie ma dachu | Przez 2000 lat świątynia była w dobrym stanie — służyła jako kościół, a potem jako meczet. W 1687 r. Turcy trzymali w niej proch, a pocisk z weneckiego oblężenia trafił w magazyn: wybuch zabił ok. 300 osób i wyrwał środek budowli. Od lat 70. XX w. trwa restauracja, w której nowy marmur wstawia się tylko tam, gdzie wymaga tego statyka.
+D2 | 10:30 | ⚙️ | Muzeum na palach | Budynek stoi na ok. 100 żelbetowych słupach ustawionych między wykopaliskami tak, żeby nie naruszyć ani jednej ściany starożytnego miasta. Konstrukcję oddzielono od gruntu izolatorami sejsmicznymi, które przy trzęsieniu ziemi pozwalają gruntowi przesuwać się pod budynkiem. Ostatnie piętro jest obrócone względem reszty budynku tak, żeby jego szklane ściany były równoległe do Partenonu — widać go z sali przez szybę.
+D2 | 14:30 | 🎭 | Świątynia, która przetrwała jako kościół | Hefajstejon z V w. p.n.e. ma niemal kompletny dach i kolumnadę, bo przez ponad tysiąc lat był kościołem św. Jerzego. Ostatnie nabożeństwo odprawiono w nim w 1834 r., na powitanie króla Ottona — potem zamieniono go w muzeum.
+D2 | 16:30 | 🎭 | Skała sądu i mowy Pawła | Na Areopagu obradowała rada, która sądziła sprawy o zabójstwo. W 51 r. n.e. przemawiał tu do Ateńczyków apostoł Paweł — tekst mowy z Dziejów Apostolskich jest wybity na brązowej tablicy u stóp skały.
+D2 | 18:00 | 💡 | Pchli targ w niedzielę | Niedziela to główny dzień targu staroci przy placu Avissinias: meble, płyty, mosiądz i drobiazgi. Ceny są do negocjacji, a najwięcej towaru jest przed południem — wieczorem zostają już tylko sklepy.
+D3 | A>10:30 | 📖 | Pępek świata | Według mitu Zeus wypuścił dwa orły z przeciwnych krańców świata i spotkały się nad Delfami — tu stoi więc omfalos, kamienny „pępek świata". Pytia, kapłanka Apollina, wieszczyła siedząc na trójnogu nad szczeliną w skale. Geolodzy znaleźli pod świątynią przecinające się uskoki, z których mogły wydobywać się gazy, m.in. etylen o lekko odurzającym działaniu.
+D3 | A>12:15 | ⚙️ | Brąz z oczami z kamienia | Woźnica z Delf z ok. 475 r. p.n.e. ma 1,8 m wzrostu i był odlewany w kilku częściach metodą traconego wosku, a potem łączony. Oczy z białej masy i kolorowych kamieni oraz rzęsy z cienkiej blachy przetrwały do dziś. Zachował się, bo przysypało go trzęsienie ziemi w 373 r. p.n.e. — większość greckich brązów przetopiono na broń i monety.
+D3 | B>16:00 | 📖 | Morze nazwane od króla | Z przylądka Sunion król Ajgeus wypatrywał statku syna, Tezeusza, wracającego z walki z Minotaurem. Tezeusz zapomniał zmienić czarne żagle na białe, więc ojciec uznał go za martwego i rzucił się w morze — od tamtej pory nazywa się ono Egejskim.
+D3 | B>16:00 | 🎭 | Podpis Byrona | Świątynia z ok. 440 r. p.n.e. miała 34 kolumny, z których stoi 16. Na jednej z nich swoje nazwisko wyrył lord Byron, który był tu w 1810 r. — szukajcie go, ale tylko wzrokiem, bo do kolumn się nie podchodzi.
+D4 | 9:15 | ⚙️ | Komputer sprzed 2000 lat | Mechanizm z Antykithiry wyłowiono w 1901 r. z wraku z I w. p.n.e. To skrzynka z co najmniej 30 brązowymi kołami zębatymi o zębach rzędu milimetra, które z obrotu korbki liczyły położenie Słońca, Księżyca i prawdopodobnie planet. Tarcza pokazywała cykl Saros — 223 miesiące księżycowe, po których zaćmienia się powtarzają. Podobnie skomplikowane mechanizmy pojawiły się w Europie dopiero w średniowiecznych zegarach astronomicznych.
+D4 | 12:15 | 💡 | Pomarańcze, których się nie je | Na ateńskich ulicach rośnie mnóstwo drzewek pomarańczowych i w styczniu są obsypane owocami. To gorzkie pomarańcze — nie nadają się do jedzenia na surowo, ale robi się z nich konfitury i przyprawę do likierów.
+D4 | 14:30 | ⚙️ | Marmurowa bieżnia w kształcie spinki | Stadion odbudowano na igrzyska w 1896 r. z marmuru pentelickiego, z tego samego kamieniołomu co Partenon. Mieści ok. 50 tys. widzów. Bieżnia ma kształt starożytny — długie proste i bardzo ciasne nawroty, przez co biegacze w 1896 r. musieli przy nich mocno zwalniać.
+D4 | 15:30 | 🎭 | Budowa przez 638 lat | Świątynię Zeusa Olimpijskiego zaczęli budować tyrani Pizystratydzi w VI w. p.n.e., a ukończył ją dopiero cesarz Hadrian w 131 r. n.e. Stało tu 104 korynckie kolumny po 17 m wysokości. Zachowało się 15, a szesnasta leży na ziemi w kawałkach — przewróciła ją burza w 1852 r.
+D4 | 16:30 | ⚙️ | Kolejka w tunelu | Likabettos ma 277 m i jest najwyższym wzgórzem centrum Aten. Kolejka z 1965 r. jedzie w całości w tunelu wykutym w skale, ok. 200 m, więc widok zobaczycie dopiero na górze. Na szczycie stoi biała kaplica św. Jerzego z XIX w.
+D5 | 8:15 | 🎭 | Krzyż w morzu | 6 stycznia w portach całej Grecji kapłan wrzuca do wody krzyż, a młodzi mężczyźni skaczą po niego — kto go wyłowi, ma mieć szczęście przez cały rok. W Atenach największa ceremonia jest w Pireusie, ale zaczyna się już po waszym wylocie. Woda w styczniu ma ok. 15°C.
+`;
+</script>
+
+<style>
+:root{--bg:#e7eef7;--card:#fff;--tint:#eef3fb;--red:#c2502e;--gold:#a67c0e;--kin:#a67c0e;--lemon:#f2c230;--teal:#4f7a3a;--indigo:#1f4e9c;--text:#1c2b45;--muted:#6b778a;--border:#dde3ec;--line:#cdd6e4;--shadow:0 6px 20px rgba(28,43,69,.07);--p1:#1f4e9c;--p2:#c2502e;--p3:#4f7a3a;--r:14px;--font:'Jost',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--font-serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;--tile-img:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Crect width='22' height='22' fill='%23fbf9f4'/%3E%3Cpath d='M11 1L21 11L11 21L1 11Z' fill='%231f4e9c'/%3E%3Ccircle cx='11' cy='11' r='4' fill='%23f2c230'/%3E%3Ccircle r='4' fill='%231f4e9c'/%3E%3Ccircle cx='22' r='4' fill='%231f4e9c'/%3E%3Ccircle cy='22' r='4' fill='%231f4e9c'/%3E%3Ccircle cx='22' cy='22' r='4' fill='%231f4e9c'/%3E%3C/svg%3E")}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);padding:20px;min-height:100vh;font-variant-numeric:lining-nums}
+/* ── Pas kafli maioliki (nagłówek i stopka) ── */
+.tiles{height:18px;background:var(--tile-img) repeat-x left center/18px 18px}
+.hdr{text-align:center;padding:0 16px 16px;margin:-20px -20px 0;background:var(--card);border-bottom:1px solid var(--border)}
+.hdr .tiles{margin:0 -16px 18px}
+.hdr-row{display:flex;align-items:center;justify-content:center;gap:15px}
+.hdr .emblem{width:46px;height:46px;border-radius:9px;overflow:hidden;flex:none;line-height:0;outline:2px solid var(--lemon);outline-offset:2px}
+.hdr-titles{text-align:left}
+.hdr h1{font-family:var(--font-serif);font-weight:600;font-size:2.35em;color:var(--indigo);line-height:.95}
+.hdr h1 span{color:var(--gold)}
+.hdr .it{font-size:.66em;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-top:6px}
+.hdr-rule{position:relative;height:10px;max-width:220px;margin:14px auto 0;background:linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat}
+.hdr-rule::after{content:'';position:absolute;left:50%;top:50%;width:8px;height:8px;background:var(--lemon);border:1.5px solid var(--indigo);transform:translate(-50%,-50%) rotate(45deg)}
+.hdr .sub{font-size:.88em;color:var(--muted);margin-top:10px}
+.hdr-info-row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:8px}
+.cd-head{font-size:.9em;color:var(--indigo);font-weight:500;cursor:pointer;user-select:none}
+.theme-btn{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:3px 11px;cursor:pointer;font-size:.8em;line-height:1.5;transition:.15s}
+.theme-btn:hover{border-color:var(--indigo)}
+.tabs{max-width:880px;margin:0 auto 20px;display:flex;gap:2px;border-bottom:1px solid var(--border)}
+.tab{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 6px;margin-bottom:-1px;font-weight:500;font-size:.8em;letter-spacing:.02em;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent;transition:.18s;user-select:none}
+.tab .tic{width:20px;height:20px;display:block}
+.tab.on{color:var(--indigo);border-bottom-color:var(--indigo)}
+.tab:hover:not(.on){color:var(--text)}
+.pnl{display:none;max-width:880px;margin:0 auto}
+.pnl.on{display:block}
+/* ── Kafelek: numer dnia, cyfra części, ikona grupy ── */
+.tile{display:flex;align-items:center;justify-content:center;flex:none;background:var(--pc,var(--indigo));color:#fff;border-radius:8px;outline:2px solid var(--lemon);outline-offset:2px;font-family:var(--font-serif);font-weight:600;line-height:1}
+.p-1{--pc:var(--p1)}.p-2{--pc:var(--p2)}.p-3{--pc:var(--p3)}
+.pdiv{display:flex;align-items:center;gap:15px;margin:24px 0 18px}
+.pdiv .tile{width:40px;height:40px;font-size:1.25em}
+.pdiv .pk{font-size:.64em;letter-spacing:.24em;font-weight:500;color:var(--gold)}
+.pdiv .pn{font-family:var(--font-serif);font-weight:600;font-size:1.45em;color:var(--text);line-height:1.1}
+.pdiv::after{content:'';flex:1;height:1px;background:var(--line)}
+.dc{background:var(--card);border-radius:var(--r);margin-bottom:20px;overflow:hidden;border:1.5px solid color-mix(in srgb,var(--pc,var(--indigo)) 45%,var(--border));box-shadow:var(--shadow);scroll-margin-top:60px}
+.day-collage{display:flex;gap:2px;height:104px;background:var(--tint);position:relative}
+.day-collage img{flex:1 1 0;min-width:0;height:100%;object-fit:cover;display:block;cursor:zoom-in;transition:filter .15s}
+.day-collage img:hover{filter:brightness(1.06)}
+.day-collage.single{height:220px}
+.dh{display:flex;align-items:center;gap:15px;padding:14px 18px;border-bottom:1px solid var(--border)}
+.dh .tile{width:40px;height:40px;font-size:1.5em}
+.dh .dt{flex:1;min-width:0}
+.dh .dn{font-family:var(--font-serif);font-weight:600;font-size:1.32em;color:var(--text);line-height:1.15}
+.dh .dd{font-size:.78em;color:var(--muted);margin-top:2px;letter-spacing:.02em}
+.db{padding:15px 18px}
+.ds{font-size:.92em;line-height:1.6}
+.dht{margin-top:14px;padding-top:10px;border-top:1px dashed var(--line);font-size:.8em;color:var(--muted);display:flex;align-items:center;gap:5px}
+.tbd .ds{color:var(--muted);font-style:italic}
+/* ── Notki dnia (wątki wyjęte z opisu) ── */
+.dnt{margin-top:13px;display:flex;flex-direction:column;gap:6px}
+.dnt-i{display:grid;grid-template-columns:21px minmax(0,1fr);gap:9px;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--text) 4%,var(--card));font-size:.84em;line-height:1.5}
+.dnt-i.act{background:var(--tint);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--indigo) 28%,transparent)}
+.dnt-ic{text-align:center;line-height:1.4}
+.dnt-b{color:var(--muted)}
+.dnt-b b{color:var(--text);font-weight:500}
+/* ── Oś dnia: romby zamiast kropek ── */
+.sch{position:relative;margin-top:14px}
+.sch::before{content:'';position:absolute;left:58px;top:10px;bottom:10px;border-left:2px dotted var(--line)}
+.sr{display:grid;grid-template-columns:44px 14px 1fr;gap:8px;padding:7px 0;align-items:start}
+.st{text-align:right;font-weight:500;font-size:.84em;color:var(--indigo);padding-top:2px;font-variant-numeric:tabular-nums}
+.sdot{display:flex;justify-content:center;padding-top:7px;position:relative;z-index:1}
+.sdot::before{content:'';width:8px;height:8px;background:var(--pc,var(--indigo));transform:rotate(45deg);box-shadow:0 0 0 3px var(--card)}
+.sc{font-size:.88em;line-height:1.5}
+.sc strong{font-weight:500}
+.sc .n{color:var(--muted);font-size:.93em}
+.mlink{color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--indigo) 40%,transparent)}
+.mlink:hover{color:var(--indigo);border-bottom-color:var(--indigo)}
+.hrs{color:var(--teal);font-weight:500}
+.ft{text-align:center;margin-top:36px;font-size:.78em;color:var(--muted);line-height:1.6}
+.ft-tiles{margin:22px -20px -20px}
+@media(max-width:520px){body{padding:12px}.hdr{margin:-12px -12px 0}.ft-tiles{margin:22px -12px -12px}.hdr h1{font-size:1.95em}.tab{font-size:.74em;padding:9px 3px}.dh{padding:12px 13px}.day-collage{height:82px}.day-collage.single{height:160px}.db{padding:13px 14px}.sr{grid-template-columns:40px 14px 1fr}.sch::before{left:54px}.wxs{padding:9px 13px 7px}.wxs-bars{gap:2px}.wxs.dry{padding:7px 13px}.wxs-b{height:28px}.dnt-i{padding:7px 10px;gap:7px;grid-template-columns:19px minmax(0,1fr)}}
+/* ── Jedzenie — karty z checkboxami ── */
+.ck-top{display:flex;align-items:center;gap:12px;margin:2px 0 18px}
+.ck-bar{flex:1;height:8px;border-radius:99px;background:var(--tint);overflow:hidden}
+.ck-bar-f{height:100%;background:var(--indigo);border-radius:99px;transition:width .25s}
+.ck-top-l{font-size:.8em;font-weight:500;color:var(--muted);white-space:nowrap}
+.ck-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);margin-bottom:6px;overflow:hidden;box-shadow:var(--shadow)}
+.ck-row{display:flex;align-items:flex-start;gap:11px;padding:11px 16px;cursor:pointer;transition:background .12s}
+.ck-row+.ck-row{border-top:1px solid var(--border)}
+.ck-row:hover{background:color-mix(in srgb,var(--text) 4%,var(--card))}
+.ck-cb{flex:0 0 auto;width:19px;height:19px;border:1.5px solid var(--line);border-radius:5px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:600;margin-top:1px;transition:.15s}
+.ck-on .ck-cb{background:var(--teal);border-color:var(--teal)}
+.ck-tx{font-size:.9em;line-height:1.5;padding-top:1px;flex:1;min-width:0}
+.ck-tx b{font-weight:500}
+.ck-on .ck-tx{text-decoration:line-through;opacity:.5}
+.ck-d{color:var(--muted);font-weight:400}
+/* Nagłówek grupy jak sekcja w karcie menu: ikona, tytuł serifem, kropkowana linia, licznik */
+/* padding jak w wierszach karty — ikona w jednej linii z nazwami dań, licznik z prawą krawędzią tekstu */
+.ck-grp{display:flex;align-items:center;gap:11px;margin:30px 0 12px;padding:0 16px;color:var(--pc,var(--indigo))}
+.ck-grp:first-of-type{margin-top:6px}
+.ck-grp .gi{flex:none;width:24px;height:24px;display:block}
+.ck-gt2{flex:0 1 auto;min-width:0;font-family:var(--font-serif);font-weight:600;font-size:1.4em;color:var(--text)}
+.ck-grp .gl{flex:1;min-width:16px;height:0;border-bottom:1.5px dotted color-mix(in srgb,currentColor 45%,transparent)}
+.ck-gc2{order:1;flex:none;font-size:.72em;font-weight:500;letter-spacing:.06em;color:var(--pc,var(--muted))}
+.food-recs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.mchip{display:inline-flex;align-items:center;gap:5px;padding:2px 10px;border-radius:99px;font-size:.9em;font-weight:500;color:var(--indigo);border:1px solid color-mix(in srgb,var(--indigo) 30%,transparent);background:var(--tint);text-decoration:none;white-space:normal;transition:.15s;vertical-align:1px}
+.mchip:hover{border-color:var(--indigo)}
+.mchip svg{flex:none}
+.ck-on .mchip{color:var(--muted);border-color:var(--border);background:none}
+/* ── Zdjęcia dni — lightbox ── */
+.lightbox{position:fixed;inset:0;background:rgba(14,21,34,.86);z-index:100;display:none;align-items:center;justify-content:center;padding:20px}
+.lb-inner{max-width:94vw;max-height:92vh;display:flex;flex-direction:column;gap:14px;align-items:center}
+.lb-inner img{max-width:94vw;max-height:76vh;border-radius:10px;box-shadow:0 12px 44px rgba(0,0,0,.5);object-fit:contain;background:#fff}
+.lb-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.lb-btn{padding:10px 20px;border:none;border-radius:8px;font-family:var(--font);font-weight:500;font-size:.9em;cursor:pointer;background:#fff;color:var(--text)}
+.lb-btn:hover{filter:brightness(.96)}
+.lb-cap{color:#e6ebf3;font-size:.82em;text-align:center;max-width:640px;line-height:1.5}
+.lb-cap a{color:var(--lemon);text-decoration:underline}
+.img-credits{margin:8px 0 4px;font-size:.76em;color:var(--muted)}
+.img-credits summary{cursor:pointer;font-weight:500;padding:6px 2px;list-style:none}
+.img-credits summary::-webkit-details-marker{display:none}
+.img-credits-b{padding:6px 4px 4px;line-height:1.7}
+.img-credits-b a{color:var(--indigo);text-decoration:none}
+/* ── Nawigacja dni ── */
+.day-nav{position:sticky;top:0;z-index:10;display:flex;gap:6px;overflow-x:auto;padding:10px 2px;margin:0 0 10px;background:var(--bg);-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none}
+.day-nav::-webkit-scrollbar{display:none;height:0;width:0}
+.day-nav a{flex:0 0 auto;min-width:30px;text-align:center;font-family:var(--font-serif);font-size:.95em;font-weight:600;text-decoration:none;padding:3px 9px;border-radius:8px;border:1px solid transparent;transition:.15s}
+.day-nav a:hover{transform:translateY(-1px);filter:brightness(.97)}
+.dn-top{flex:0 0 auto;position:sticky;left:0;z-index:2;font-size:.8em;font-weight:500;padding:4px 10px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--muted);cursor:pointer;font-family:var(--font);transition:.15s;box-shadow:2px 0 6px rgba(0,0,0,.05)}
+.dn-top:hover{color:var(--text)}
+.dn-1{background:#fff;color:#1f4e9c;border-color:#cddaf0}
+.dn-2{background:#f8e6de;color:#9a3d20;border-color:#eed2c6}
+.dn-3{background:#e7efdf;color:#3e6230;border-color:#d4e2c8}
+/* Print button */
+.print-btn{font-family:var(--font);background:var(--card);border:1px solid var(--border);color:var(--muted);cursor:pointer;font-size:.82em;font-weight:500;padding:8px 16px;border-radius:8px;transition:.2s}
+.print-btn:hover{border-color:var(--indigo);color:var(--indigo)}
+/* Print / PDF */
+@media print{
+  body{padding:0;background:#fff;color:#000;font-size:11pt}
+  .tabs,.day-nav,.noprint,.print-btn,.day-collage,.img-credits,.tiles{display:none!important}
+  .pnl{display:block!important;max-width:none;margin:0}
+  .pnl#pfood{page-break-before:always}
+  .dc{box-shadow:none;border:1px solid #ccc;background:transparent}
+  .sr{break-inside:avoid}
+  .dh{break-after:avoid}
+  .pdiv{break-after:avoid;margin:14px 0 10px}
+  .hdr{margin:0 0 12px;padding:0 0 10px;background:none}
+  .tile,.sdot::before{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  a{color:#000;text-decoration:none}
+  .tip-d{display:block;background:transparent!important;border:none;border-left:2px solid #bbb;border-radius:0;break-inside:avoid}
+  .tip-s{color:#000;cursor:default;font-size:9.5pt}
+  .tip-s::before{content:'•';color:#000}
+  .tip-b{color:#222;font-size:9.5pt}
+  .vsel{border:1px solid #ccc;background:transparent!important;break-inside:avoid}
+  .vsel-h{color:#000}
+  .vsel-d,.vsel-c{color:#222}
+  .vbadge{background:transparent!important;color:#000;border-color:#999}
+  .dnt-i{background:transparent!important;box-shadow:none!important;padding-left:0}
+  .dog-egg{display:none!important}
+}
+/* ── Ciekawostki (rozwijane detale w planie) ── */
+.tip-d{margin:7px 0 2px;border:1px dashed color-mix(in srgb,var(--gold) 55%,transparent);border-radius:10px;background:#fdf8e6}
+.tip-d[open]{background:#fbf1cf}
+.tip-s{cursor:pointer;padding:6px 11px;color:#8a6a0c;font-weight:500;font-size:.84em;list-style:none;display:flex;align-items:center;gap:7px;user-select:none}
+.tip-s::-webkit-details-marker{display:none}
+.tip-s::marker{display:none;content:''}
+.tip-s::after{content:'';margin-left:auto;flex:none;width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid var(--gold);transition:transform .2s}
+.tip-d[open] .tip-s::after{transform:rotate(180deg)}
+.tip-b{padding:2px 11px 10px;font-size:.9em;color:var(--muted);line-height:1.6}
+/* ── Warianty dnia (A/B) — przełącznik i opis kryteriów ── */
+.vsel{margin:12px 0 2px;border:1.5px solid color-mix(in srgb,var(--indigo) 25%,var(--border));border-radius:12px;background:var(--tint)}
+.vsel-h{font-size:.82em;font-weight:500;color:var(--indigo);padding:10px 12px 0;line-height:1.45}
+.vsel-btns{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px}
+.vbtn{font:inherit;font-size:.82em;font-weight:500;cursor:pointer;padding:5px 12px;border-radius:8px;border:1.5px solid color-mix(in srgb,var(--indigo) 30%,transparent);background:var(--card);color:var(--indigo);transition:.15s}
+.vbtn:hover{border-color:var(--indigo)}
+.vbtn.on{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.vbtn b{font-family:var(--font-serif);font-weight:600;font-size:1.1em;margin-right:5px}
+.vsel-d{font-size:.84em;line-height:1.55;color:var(--muted);padding:0 12px 10px}
+.vsel-d b{color:var(--text);font-weight:500}
+.vsel-c{margin-top:4px;color:var(--teal);font-weight:500}
+.vbadge{display:inline-block;font-size:.76em;font-weight:600;font-family:var(--font-serif);background:var(--tint);color:var(--indigo);border:1px solid color-mix(in srgb,var(--indigo) 30%,transparent);border-radius:5px;padding:0 6px;margin-right:6px;vertical-align:1px}
+/* ── Tryb „TERAZ" — bieżący dzień i punkt planu ── */
+.dc.dc-today{border-color:var(--lemon);box-shadow:0 0 0 3px color-mix(in srgb,var(--lemon) 35%,transparent),var(--shadow)}
+.today-pill{display:inline-block;font-family:var(--font);font-size:.55em;font-weight:600;background:var(--lemon);color:#1c2b45;border-radius:6px;padding:2px 8px;margin-left:8px;vertical-align:middle;letter-spacing:.1em}
+.sr-past{opacity:.5}
+.sr-now{background:linear-gradient(90deg,color-mix(in srgb,var(--lemon) 26%,transparent),transparent 80%);border-radius:10px}
+.sr-now .sdot::before{background:var(--lemon);box-shadow:0 0 0 2px var(--indigo),0 0 0 4px var(--card);animation:nowPulse 2.2s ease-in-out infinite}
+@keyframes nowPulse{0%,100%{transform:rotate(45deg) scale(1)}50%{transform:rotate(45deg) scale(1.35)}}
+.now-pill{position:fixed;right:14px;bottom:14px;z-index:60;display:none;align-items:center;gap:10px;max-width:min(80vw,420px);background:var(--card);border:1.5px solid var(--indigo);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.16);padding:9px 14px;cursor:pointer;font-family:var(--font)}
+.now-pill:hover{filter:brightness(1.03)}
+.now-pill .np-k{font-size:.6em;font-weight:600;color:#1c2b45;background:var(--lemon);border-radius:6px;padding:3px 7px;letter-spacing:.1em;white-space:nowrap;flex:none}
+.now-pill .np-body{display:flex;flex-direction:column;min-width:0}
+.now-pill .np-t{font-size:.8em;font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.now-pill .np-n{font-size:.7em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* ── Pogoda + słońce w nagłówku dnia ── */
+.dwx{font-size:.74em;color:var(--muted);margin-top:3px;letter-spacing:.01em}
+/* ── Pasek godzinowy opadów (pod nagłówkiem dnia) ── */
+.wxs{padding:10px 18px 8px;background:var(--tint);border-bottom:1px solid var(--border)}
+.wxs.dry{padding:7px 18px;font-size:.74em;color:var(--muted);letter-spacing:.01em}
+.wxs-bars{display:flex;align-items:flex-end;gap:3px;cursor:pointer;touch-action:pan-y}
+.wxs-out{margin-top:6px;font-size:.7em;color:var(--muted);letter-spacing:.01em;line-height:1.25;min-height:1.25em}
+.wxs-out.on{color:var(--text);font-weight:500}
+.wxs-c{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:4px}
+.wxs-c.sel .wxs-b{outline:1.5px solid var(--gold)}
+.wxs-c.sel .wxs-h{color:var(--gold);font-weight:600}
+.wxs-b{position:relative;height:34px;border-bottom:1px solid var(--line)}
+.wxs-b i{position:absolute;left:0;right:0;bottom:0;display:block;min-height:2px;border-radius:2px 2px 0 0}
+.wxs-b .wxs-p{opacity:.38}
+.wxs-b.lv0 i{background:#aab5c5}
+.wxs-b.lv1 i{background:var(--indigo)}
+.wxs-b.lv2 i{background:var(--red)}
+.wxs-h{font-size:.56em;color:var(--muted);text-align:center;line-height:1;height:8px;letter-spacing:0}
+/* ── Parasolka przy godzinie na osi dnia ── */
+.stw{display:block;margin-top:3px;font-size:.82em;font-weight:500;line-height:1.3;white-space:nowrap;letter-spacing:-.02em}
+.stw svg{width:1em;height:1em;vertical-align:-.15em;margin-right:2px}
+.stw i{display:block;font-style:normal;font-weight:400;font-size:.9em;opacity:.8}
+.stw.lv1{color:var(--indigo)}
+.stw.lv2{color:var(--red)}
+/* ── Easter egg: pies (3× klik w odliczanie) ── */
+.dog-egg{position:fixed;right:max(6px,env(safe-area-inset-right));bottom:0;z-index:300;width:min(64vw,460px);pointer-events:none;transform:translateY(112%) rotate(2deg);transition:transform .1s}
+.dog-egg.in{animation:dogIn .8s cubic-bezier(.34,1.56,.64,1) forwards}
+.dog-egg.out{animation:dogOut .5s ease-in forwards}
+@keyframes dogIn{0%{transform:translateY(112%) rotate(2deg)}70%{transform:translateY(-4%) rotate(-2deg)}100%{transform:translateY(6%) rotate(0)}}
+@keyframes dogOut{0%{transform:translateY(6%) rotate(0)}100%{transform:translateY(112%) rotate(3deg)}}
+.dog-egg img{width:100%;height:auto;display:block;filter:drop-shadow(-6px 8px 14px rgba(0,0,0,.32));animation:dogWag 1.6s ease-in-out .8s infinite}
+@keyframes dogWag{0%,100%{transform:rotate(0)}25%{transform:rotate(-1.2deg)}75%{transform:rotate(1.2deg)}}
+/* ── Tryb ciemny — „Maiolica nocą" ── */
+html.dark{color-scheme:dark;--bg:#0e1522;--card:#162033;--tint:#1b2940;--red:#e27a57;--gold:#e0b64a;--kin:#e0b64a;--teal:#9cc27a;--indigo:#8fb2ee;--text:#e8edf5;--muted:#9aa6b8;--border:#26334a;--line:#34435e;--shadow:0 6px 20px rgba(0,0,0,.3);--p1:#8fb2ee;--p2:#e27a57;--p3:#9cc27a}
+html.dark .tile,html.dark .vbtn.on{color:#0e1522}
+html.dark .day-collage img{filter:brightness(.85)}
+html.dark .tip-d{background:#29230f;border-color:#6d5a22}
+html.dark .tip-d[open]{background:#2f2812}
+html.dark .tip-s{color:#e0b64a}
+html.dark .dn-1{background:#1c2c48;color:#a9c4f2;border-color:#2a3d60}
+html.dark .dn-2{background:#3a2419;color:#eba28c;border-color:#4d3024}
+html.dark .dn-3{background:#223220;color:#b6d494;border-color:#30442c}
+html.dark .wxs-b.lv0 i{background:#56627a}
+html.dark .hrs{color:#b3d48f}
+html.dark .now-pill{box-shadow:0 8px 24px rgba(0,0,0,.55)}
+html.dark .dog-egg img{filter:drop-shadow(-6px 8px 16px rgba(0,0,0,.55))}
+</style>
+
+<div class="hdr">
+  <div class="tiles"></div>
+  <div class="hdr-row">
+    <span class="emblem"><svg viewBox="0 0 512 512" width="46" height="46" aria-hidden="true"><rect width="512" height="512" fill="#1f4e9c"/><circle r="118" fill="#f2c230"/><circle cx="512" r="118" fill="#f2c230"/><circle cy="512" r="118" fill="#f2c230"/><circle cx="512" cy="512" r="118" fill="#f2c230"/><path d="M256 44 L468 256 L256 468 L44 256 Z" fill="#fbf9f4"/><ellipse cx="256" cy="140" rx="26" ry="48" fill="#1f4e9c"/><ellipse cx="256" cy="372" rx="26" ry="48" fill="#1f4e9c"/><ellipse cx="140" cy="256" rx="48" ry="26" fill="#1f4e9c"/><ellipse cx="372" cy="256" rx="48" ry="26" fill="#1f4e9c"/><circle cx="256" cy="256" r="62" fill="#f2c230"/><circle cx="256" cy="256" r="24" fill="#1f4e9c"/></svg></span>
+    <div class="hdr-titles">
+      <h1>Ateny <span>2027</span></h1>
+      <div class="it">Αθήνα · Ιανουάριος</div>
+    </div>
+  </div>
+  <div class="hdr-rule"></div>
+  <div class="sub" id="subtitle"></div>
+  <div class="hdr-info-row">
+    <div class="cd-head" id="cdHead"></div>
+    <button class="theme-btn noprint" id="themeBtn" onclick="toggleTheme()" title="Przełącz tryb jasny/ciemny" aria-label="Przełącz motyw">🌙</button>
+  </div>
+</div>
+<div class="tabs">
+  <div class="tab on" onclick="selectTab(0)"><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg>Plan</div>
+  <div class="tab" onclick="selectTab(1)"><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.2 12.5 12 21.5l3.8-9"/><path d="M6.6 12.5a5.4 4.6 0 0 1 10.8 0Z"/><circle cx="12" cy="5.4" r="2.8"/></svg>Jedzenie</div>
+</div>
+<div class="pnl on" id="pplan"></div>
+<div class="pnl" id="pfood"></div>
+<div class="noprint" style="text-align:center;margin:26px auto 0;max-width:740px"><button class="print-btn" onclick="window.print()">🖨️ Drukuj / zapisz PDF</button></div>
+<div class="ft" id="footer"></div>
+<div class="tiles ft-tiles"></div>
+
+<script>
+const TAB_NAMES=['plan','jedzenie'];
+const TZ='Europe/Athens';
+function sw(i){document.querySelectorAll('.tab').forEach((t,j)=>t.classList.toggle('on',j===i));document.querySelectorAll('.pnl').forEach((p,j)=>p.classList.toggle('on',j===i));const np=document.getElementById('nowPill');if(np)np.style.display=(i===0&&np.dataset.has==='1')?'flex':'none'}
+function selectTab(i){sw(i);try{history.replaceState(null,'','#'+TAB_NAMES[i])}catch(e){location.hash=TAB_NAMES[i]}}
+function tabFromHash(){const h=decodeURIComponent(location.hash.slice(1));if(/^d\d+$/.test(h))return 0;const i=TAB_NAMES.indexOf(h);return i>=0?i:0}
+function esc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML}
+
+// ── Warianty dnia (A/B) ──
+// Deklaracja w bloku dnia:  ? A* | Etykieta | Krótki opis | Kiedy wybrać
+// (gwiazdka = wariant domyślny; linia „? " bez „ | " to nagłówek decyzji)
+// Punkt harmonogramu należący do wariantu:  - A> 12:05 | Tytuł | Opis | Map query
+function addVariant(cd,body){
+  if(body.indexOf(' | ')<0){cd.vh=body;return}
+  const p=body.split(' | '),raw=(p[0]||'').trim(),def=raw.endsWith('*');
+  const k=(def?raw.slice(0,-1):raw).trim().toUpperCase();
+  if(!k)return;
+  cd.vr.push({k,lb:(p[1]||'').trim(),sh:(p[2]||'').trim(),cond:(p[3]||'').trim(),def});
+}
+function scPoint(body){
+  const p=body.split(' | ');
+  let tm=p[0]||'',v='';
+  const m=tm.match(/^\s*([A-Z])>\s*/);
+  if(m){v=m[1];tm=tm.slice(m[0].length)}
+  return{tm,ti:p[1]||'',nt:p[2]||'',mq:(p[3]||'').trim(),v};
+}
+function newDay(head){const p=head.split(' | ');return{lb:p[0]||'',ds:p[1]||'',ts:p[2]||'',ht:p[3]||'',sm:'',sc:[],vr:[],vh:'',nt:[]}}
+// Notka dnia: `> 🌡️ Etykieta | treść` (`>!` = akcja do wykonania, nie sama informacja)
+function addNote(cd,body,act){
+  const t=body.trim();if(!t)return;
+  const m=/^(\p{Extended_Pictographic}️?)\s*/u.exec(t);
+  const rest=m?t.slice(m[0].length):t,i=rest.indexOf(' | ');
+  cd.nt.push({ic:m?m[1]:'',lb:i<0?'':rest.slice(0,i).trim(),tx:(i<0?rest:rest.slice(i+3)).trim(),act:!!act});
+}
+// Klucz, pod którym ciekawostka przykleja się do punktu: dzień + ewentualny wariant + czas
+function tipKey(day,v,tm){return day+'_'+(v?v+'>':'')+tm}
+function parse(text){
+  const lines=text.split('\n'),meta={},parts=[],food=[],tips=[];
+  let sec='',cp=null,cd=null;
+  for(const raw of lines){
+    const t=raw.trim();
+    if(t.startsWith('### ')){sec=t.slice(4).trim();continue}
+    if(sec==='META'){const m=t.match(/^(\w+):\s*(.+)$/);if(m)meta[m[1]]=m[2];continue}
+    if(sec==='JEDZENIE'){if(!t||t.startsWith('#'))continue;const g=t.split(' :: ');if(g.length>=2){const p=g[1].split(' | ');const recs=(p[3]||'').trim()?p[3].split(';;').map(r=>{const a=r.split('@');return{nm:a[0].trim(),mq:(a[1]||a[0]).trim()}}).filter(r=>r.nm):[];food.push({grp:g[0].trim(),lb:(p[0]||'').trim(),dt:(p[1]||'').trim(),mq:(p[2]||'').trim(),recs})}continue}
+    if(sec==='CIEKAWOSTKI'){
+      if(!t||t.startsWith('#'))continue;
+      const p=t.split(' | ');
+      if(p.length>=5){
+        const dm=p[0].trim().match(/^D(\d+)$/);
+        // Pole czasu może wskazywać kilka punktów naraz: „A>16:00; B>6:00"
+        if(dm){const tm=p[1].trim();
+          const keys=tm.split(';').map(x=>x.trim()).filter(Boolean).map(x=>{const vm=x.match(/^([A-Z])>\s*(.+)$/);return vm?{v:vm[1],tm:vm[2].trim()}:{v:'',tm:x}});
+          tips.push({day:+dm[1],tm,keys,icon:p[2].trim(),ti:p[3].trim(),dx:p.slice(4).join(' | ').trim()});
+        }
+      }
+      continue;
+    }
+    if(sec==='PLAN'){
+      if(t.startsWith('# ')){cp={title:t.slice(2).trim(),days:[]};parts.push(cp);cd=null;continue}
+      if(t.startsWith('== ')){cd=newDay(t.slice(3));if(cp)cp.days.push(cd);continue}
+      if(t.startsWith('? ')&&cd){addVariant(cd,t.slice(2).trim());continue}
+      if(t.startsWith('>! ')&&cd){addNote(cd,t.slice(3),true);continue}
+      if(t.startsWith('> ')&&cd){addNote(cd,t.slice(2),false);continue}
+      if(t.startsWith('- ')&&cd){cd.sc.push(scPoint(t.slice(2)));continue}
+      if(t&&cd&&!t.startsWith('#')&&!t.startsWith('==')){cd.sm+=(cd.sm?' ':'')+t;continue}
+    }
+  }
+  return{meta,parts,food,tips}
+}
+
+const D=parse(PLAN_DATA);
+function dayNumOf(d){const m=d.lb.match(/\d+/);return m?+m[0]:0}
+const TRIP_DAYS=Math.max(0,...D.parts.flatMap(p=>p.days).map(dayNumOf));
+document.getElementById('subtitle').textContent=D.meta.subtitle||'';
+document.getElementById('footer').innerHTML=`Ateny 2027 · Ostatnia aktualizacja: ${esc(D.meta.updated||'?')}`;
+
+const PIN_SVG='<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>';
+const PLANE_SVG='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px"><path d="M16 10h4a2 2 0 0 1 0 4h-4l-4 7h-3l2 -7h-4l-2 2h-3l2 -4l-2 -4h3l2 2h4l-2 -7h3z"/></svg>';
+function mapChip(mq,label){return `<a class="mchip" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mq)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${PIN_SVG}${label||'mapa'}</a>`}
+
+// Format a schedule note: emphasise the opening-hours (🕐) segment
+function fmtNote(n){const e=esc(n);const i=e.indexOf('🕐');return i<0?e:e.slice(0,i)+'<span class="hrs">'+e.slice(i)+'</span>'}
+
+// Render plan
+const tipMap={};D.tips.forEach(t=>{(t.keys||[{v:'',tm:t.tm}]).forEach(k=>{const key=tipKey(t.day,k.v,k.tm);(tipMap[key]=tipMap[key]||[]).push(t)})});
+// Auto-link punktów z jedzeniem do mapy z restauracjami w okolicy (gdy brak własnej mapy)
+const DAY_CITY={1:'Ateny',2:'Ateny',3:'Delfy',4:'Ateny',5:'Ateny'};
+const FOOD_EMO=['🍳','🍜','🍽️','🍦','☕','🍕','🍝','🥐','🍷','🐟','🦪','🍰'];
+function isFood(t){return FOOD_EMO.some(e=>t.startsWith(e))}
+function foodMq(title,dnum){
+  const m=title.match(/(?:\bw\b|\bwe\b|\bprzy\b|\bna\b|:)\s+(?:okolicy\s+|pobliżu\s+|starym\s+)?([A-ZÀ-Ž][\p{L}'’/\-]+)/u);
+  let area=m?m[1]:'';
+  if(/^(hotelu|hotel|drodze|drogi|okolicy|pobliżu|zapasów)$/i.test(area))area='';
+  const city=DAY_CITY[+dnum]||'';
+  if(area)return 'restauracje '+area+(city&&area.toLowerCase()!==city.toLowerCase()?' '+city:'');
+  return city?'restauracje '+city:'';
+}
+// Zdjęcia dni — nagłówek karty dnia (Wikimedia Commons). {f:plik, t:tytuł} + opcjonalnie {pos:object-position kadru, by:autor, lic:licencja, u:link do źródła}
+const DAY_IMG={
+ 1:[{f:'img/ateny.jpg',t:'Akropol widziany z Likabettosu',by:'Jakub Hałun',lic:'CC BY 4.0',u:'https://commons.wikimedia.org/wiki/File:View_of_the_Acropolis_of_Athens_from_Lycabettus,_20240531_1922_9902.jpg'}],
+ 2:[{f:'img/partenon.jpg',t:'Wschodnia fasada Partenonu',by:'Jebulon',lic:'CC0',u:'https://commons.wikimedia.org/wiki/File:Parthenon_east_side_Acropolis_Athens,_Greece.jpg'}],
+ 3:[{f:'img/delfy.jpg',t:'Tholos w sanktuarium Ateny Pronai, Delfy',by:'Bernard Gagnon',lic:'CC BY-SA 4.0',u:'https://commons.wikimedia.org/wiki/File:Tholos_of_Delphi_02.jpg'},{f:'img/sunion.jpg',t:'Świątynia Posejdona na przylądku Sunion',by:'Berthold Werner',lic:'CC BY-SA 3.0',u:'https://commons.wikimedia.org/wiki/File:Greece_Cape_Sounion_BW_2017-10-09_10-54-42.jpg'}],
+ 4:[{f:'img/stadion.jpg',t:'Stadion Panatenajski',by:'Jebulon',lic:'CC0',u:'https://commons.wikimedia.org/wiki/File:Panathenaic_stadium_Athens_Greece.jpg'}]
+};
+function imgCredit(im){return im.by?` · fot. ${esc(im.by)} — <a href="${im.u}" target="_blank" rel="noopener">${esc(im.lic||'źródło')}</a>`:''}
+function openPhoto(dnum,ix){const im=(DAY_IMG[dnum]||[])[ix];if(!im)return;
+  let ov=document.getElementById('imgLightbox');
+  if(!ov){ov=document.createElement('div');ov.id='imgLightbox';ov.className='lightbox';document.body.appendChild(ov);ov.addEventListener('click',e=>{if(e.target===ov)closeLightbox()});}
+  ov.innerHTML=`<div class="lb-inner"><img src="${im.f}" alt=""><div class="lb-cap">${esc(im.t)}${imgCredit(im)}</div><div class="lb-actions"><button class="lb-btn" onclick="closeLightbox()">Zamknij</button></div></div>`;
+  ov.style.display='flex';
+}
+function closeLightbox(){const ov=document.getElementById('imgLightbox');if(ov)ov.style.display='none'}
+// Wybór wariantu A/B per dzień — zapamiętywany w localStorage ('ALL' = pokaż oba)
+function getVariants(){try{return JSON.parse(localStorage.getItem('ateny27_variant')||'{}')}catch(e){return{}}}
+function activeVariant(key,vrs){
+  if(!vrs||!vrs.length)return'';
+  const s=getVariants()[key];
+  if(s==='ALL'||vrs.some(v=>v.k===s))return s;
+  const d=vrs.find(v=>v.def);
+  return d?d.k:vrs[0].k;
+}
+function setVariant(key,v){
+  const before=document.getElementById('d'+key);
+  const top=before?before.getBoundingClientRect().top:null;
+  const s=getVariants();s[key]=v;try{localStorage.setItem('ateny27_variant',JSON.stringify(s))}catch(e){}
+  renderPlanTab();
+  if(top!==null){const after=document.getElementById('d'+key);if(after)window.scrollBy(0,after.getBoundingClientRect().top-top)}
+}
+function variantBar(key,od,act){
+  let h='<div class="vsel">';
+  if(od.vh)h+=`<div class="vsel-h">${esc(od.vh)}</div>`;
+  h+='<div class="vsel-btns noprint">';
+  od.vr.forEach(v=>{h+=`<button class="vbtn${act===v.k?' on':''}" onclick="setVariant('${esc(key)}','${esc(v.k)}')"><b>${esc(v.k)}</b>${esc(v.lb)}</button>`});
+  h+=`<button class="vbtn${act==='ALL'?' on':''}" onclick="setVariant('${esc(key)}','ALL')">Oba</button></div>`;
+  (act==='ALL'?od.vr:od.vr.filter(v=>v.k===act)).forEach(v=>{
+    h+=`<div class="vsel-d"><b>${esc(v.k)} · ${esc(v.lb)}</b> — ${esc(v.sh)}${v.cond?`<div class="vsel-c">✔ ${esc(v.cond)}</div>`:''}</div>`;
+  });
+  return h+'</div>';
+}
+let imgCredits='';
+// ── Pogoda + wschód/zachód słońca per dzień ──
+// Współrzędne głównego celu dnia (dla dnia z wariantami — cel wariantu domyślnego)
+const DAY_GEO={1:[37.975,23.735],2:[37.975,23.735],3:[38.48,22.50],4:[37.975,23.735],5:[37.975,23.735]};
+// Podgląd „jak to będzie wyglądać w dniu X": ?now=2026-10-19T10:50 w adresie (albo window.__testNow w konsoli)
+const URL_NOW=new URLSearchParams(location.search).get('now');
+function nowDate(){const t=window.__testNow||URL_NOW;return t?new Date(t):new Date()}
+function tzParts(tz){const s=new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).format(nowDate());const m=s.match(/(\d{4})-(\d{2})-(\d{2}),?\s*(\d{2}):(\d{2})/);return m?{d:m[1]+'-'+m[2]+'-'+m[3],min:+m[4]*60+ +m[5]}:null}
+// Dzień 1 = data `start` z META
+function dayDate(n){const st=D.meta.start;if(!st)return'';const p=st.split('-');return new Date(Date.UTC(+p[0],+p[1]-1,+p[2]+n-1)).toISOString().slice(0,10)}
+// Wschód/zachód słońca — liczone lokalnie (równanie wschodu słońca, NOAA), działa offline dla każdej daty
+function sunTimes(ds,lat,lon){
+  const rad=Math.PI/180,deg=180/Math.PI;
+  const Jdate=new Date(ds+'T00:00:00Z').getTime()/86400000+2440587.5;
+  const n=Math.round(Jdate-2451545.0+0.0008+lon/360);
+  const Jstar=n-lon/360;
+  const M=((357.5291+0.98560028*Jstar)%360+360)%360;
+  const C=1.9148*Math.sin(M*rad)+0.02*Math.sin(2*M*rad)+0.0003*Math.sin(3*M*rad);
+  const L=((M+C+180+102.9372)%360+360)%360;
+  const Jtransit=2451545.0+Jstar+0.0053*Math.sin(M*rad)-0.0069*Math.sin(2*L*rad);
+  const sinD=Math.sin(L*rad)*Math.sin(23.4397*rad),cosD=Math.cos(Math.asin(sinD));
+  const cosW=(Math.sin(-0.833*rad)-Math.sin(lat*rad)*sinD)/(Math.cos(lat*rad)*cosD);
+  if(cosW<-1||cosW>1)return null;
+  const w=Math.acos(cosW)*deg;
+  const f=j=>new Intl.DateTimeFormat('pl-PL',{timeZone:TZ,hour:'numeric',minute:'2-digit'}).format(new Date((j-2440587.5)*86400000));
+  return{rise:f(Jtransit-w/360),set:f(Jtransit+w/360)};
+}
+function getWxCache(){try{return JSON.parse(localStorage.getItem('ateny27_wx')||'{}')}catch(e){return{}}}
+// ── Prognoza godzinowa opadów: pasek w nagłówku dnia + parasolki na osi czasu ──
+// Dane godzinowe trzymamy dla okna 6:00–23:00 (18 wartości: szansa % i mm/h)
+// WX_V = wersja formatu cache. Podbij, gdy zmieniasz kształt zapisu — inaczej przeglądarki
+// ze świeżym cache w starym formacie czekają z odświeżeniem do wygaśnięcia TTL.
+const WX_V=1,WX_H0=6,WX_HN=18;
+const WX_UMB='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.4 8.3a6.6 6.6 0 0 1 13.2 0z" fill="currentColor"/><path d="M8 1.6V12.2a1.8 1.8 0 0 1-3.6 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
+function wxHours(n){const wx=(getWxCache().d||{})[n];return(wx&&wx.hp&&wx.hp.length===WX_HN)?wx:null}
+function wxLevel(p,mm){if(p>=70||mm>=2)return 2;if(p>=40)return 1;return 0}
+function fmtMm(v){return(Math.round(v*10)/10).toFixed(1).replace('.',',')}
+function hhmmToMin(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());return m?+m[1]*60+ +m[2]:null}
+function dayWxStrip(dnum){
+  const n=+dnum,wx=dnum?wxHours(n):null;if(!wx)return'';
+  if(Math.max.apply(null,wx.hp)<20&&Math.max.apply(null,wx.hm)<0.2)return'<div class="wxs dry noprint">☀️ Bez opadów w prognozie</div>';
+  let bi=0;for(let i=1;i<WX_HN;i++)if((wx.hp[i]||0)>(wx.hp[bi]||0))bi=i;
+  const rd=i=>{const p=Math.round(wx.hp[i]||0),mm=wx.hm[i]||0;return(WX_H0+i)+':00 · '+p+'%'+(mm>=0.1?' · '+fmtMm(mm)+' mm':' · bez opadów')};
+  const def='szczyt '+rd(bi);
+  let h='<div class="wxs noprint"><div class="wxs-bars" title="Prognoza godzinowa opadów 6:00–23:00 (Open-Meteo). Wysokość słupka = szansa opadów, ciemniejszy rdzeń = ilość mm/h. Dotknij paska (albo przeciągnij palcem), żeby zobaczyć wartości.">';
+  for(let i=0;i<WX_HN;i++){
+    const hr=WX_H0+i,p=Math.round(wx.hp[i]||0),mm=wx.hm[i]||0,lv=wxLevel(p,mm);
+    const ph=p>0?Math.max(4,p):0,mh=mm>0?Math.min(ph,Math.max(4,Math.round(Math.min(100,mm/4*100)))):0;
+    h+=`<div class="wxs-c" data-r="${esc(rd(i))}"><div class="wxs-b lv${lv}">`
+      +(ph?`<i class="wxs-p" style="height:${ph}%"></i>`:'')
+      +(mh?`<i class="wxs-m" style="height:${mh}%"></i>`:'')
+      +`</div><span class="wxs-h">${hr%3===0?hr:''}</span></div>`;
+  }
+  return h+`</div><div class="wxs-out" data-def="${esc(def)}">${esc(def)}</div></div>`;
+}
+// Odczyt wartości pod paskiem: dotyk/przeciągnięcie na telefonie, hover przy myszy.
+// Bez zaznaczenia pasek pokazuje szczyt dnia, więc linijka nigdy nie stoi pusta.
+let wxDrag=null,wxHover=null;
+function wxPick(bars,x){let best=null,bd=Infinity;
+  for(const c of bars.children){const r=c.getBoundingClientRect(),d=Math.abs(x-(r.left+r.width/2));if(d<bd){bd=d;best=c}}
+  return best;
+}
+function wxShow(bars,cell){
+  if(!bars)return;
+  const prev=bars.querySelector('.wxs-c.sel');if(prev)prev.classList.remove('sel');
+  const out=bars.parentNode.querySelector('.wxs-out');if(!out)return;
+  if(cell){cell.classList.add('sel');out.textContent=cell.dataset.r;out.classList.add('on')}
+  else{out.textContent=out.dataset.def;out.classList.remove('on')}
+}
+function wxBarsAt(e){return e.target&&e.target.closest?e.target.closest('.wxs-bars'):null}
+document.addEventListener('pointerdown',e=>{
+  const bars=wxBarsAt(e);
+  if(wxDrag&&wxDrag!==bars)wxShow(wxDrag,null);
+  const sel=document.querySelector('.wxs-c.sel');
+  if(sel&&sel.parentNode!==bars)wxShow(sel.parentNode,null);
+  if(!bars)return;
+  wxDrag=bars;wxShow(bars,wxPick(bars,e.clientX));
+},{passive:true});
+document.addEventListener('pointermove',e=>{
+  if(wxDrag){wxShow(wxDrag,wxPick(wxDrag,e.clientX));return}
+  if(e.pointerType!=='mouse')return;
+  const bars=wxBarsAt(e);
+  if(bars!==wxHover){wxShow(wxHover,null);wxHover=bars}
+  if(bars)wxShow(bars,wxPick(bars,e.clientX));
+},{passive:true});
+document.addEventListener('pointerup',()=>{wxDrag=null},{passive:true});
+document.addEventListener('pointercancel',()=>{if(wxDrag)wxShow(wxDrag,null);wxDrag=null},{passive:true});
+// Znacznik przy punkcie: maksimum z okna do następnego punktu (przycięte do 3 h)
+function wxMark(dnum,tm,nextTm){
+  const wx=dnum?wxHours(+dnum):null;if(!wx)return'';
+  const s=hhmmToMin(tm);if(s===null)return'';
+  let e=hhmmToMin(nextTm);
+  if(e===null||e<=s)e=s+120;
+  if(e>s+180)e=s+180;
+  let bp=-1,bmm=0,bh=0;
+  for(let hr=Math.floor(s/60);hr<=Math.ceil(e/60)-1;hr++){
+    const i=hr-WX_H0;if(i<0||i>=WX_HN)continue;
+    const p=Math.round(wx.hp[i]||0),mm=wx.hm[i]||0;
+    if(p>bp||(p===bp&&mm>bmm)){bp=p;bmm=mm;bh=hr}
+  }
+  const lv=bp<0?0:wxLevel(bp,bmm);
+  if(!lv)return'';
+  return`<span class="stw lv${lv} noprint" title="szczyt ${bh}:00 · ${bp}%${bmm>=0.1?' · '+fmtMm(bmm)+' mm':''}">${WX_UMB}${bp}%${bmm>=0.5?'<i>'+fmtMm(bmm)+' mm</i>':''}</span>`;
+}
+// Notki dnia — wątki wyjęte z opisu: kontekst (kreska neutralna) i akcje do wykonania (kreska indygo)
+function dayNotes(od){
+  const ns=od.nt||[];if(!ns.length)return'';
+  return'<div class="dnt">'+ns.map(n=>
+    `<div class="dnt-i${n.act?' act':''}">${n.ic?`<span class="dnt-ic">${esc(n.ic)}</span>`:'<span class="dnt-ic"></span>'}`
+    +`<div class="dnt-b">${n.lb?`<b>${esc(n.lb)}</b> `:''}${fmtNote(n.tx)}</div></div>`
+  ).join('')+'</div>';
+}
+function dayMetaLine(dnum){
+  const n=+dnum;const g=DAY_GEO[n];if(!g||!dnum)return'';
+  const ds=dayDate(n);if(!ds)return'';
+  const sun=sunTimes(ds,g[0],g[1]);
+  let h=sun?`🌅 ${sun.rise} · 🌇 ${sun.set}`:'';
+  const wx=(getWxCache().d||{})[n];
+  const pp=(wx&&wx.pp!=null&&!wxHours(n))?' · ☔ '+Math.round(wx.pp)+'%':''; // przy pasku godzinowym dzienne % byłoby zdublowane
+  if(wx&&wx.tx!=null)h+=`${h?' &nbsp;·&nbsp; ':''}🌡️ ${Math.round(wx.tx)}°/${Math.round(wx.tn)}°${pp}`;
+  return h?`<div class="dwx" title="Wschód i zachód słońca (obliczane) · prognoza: Open-Meteo, odświeżana gdy jest internet">${h}</div>`:'';
+}
+const ROMAN=['I','II','III','IV','V','VI'];
+function renderPlanTab(){
+  let h1='',nav='<div class="day-nav"><button class="dn-top noprint" onclick="scrollToTop()" title="Przewiń na górę" aria-label="Przewiń na górę">↑</button>';
+  D.parts.forEach((part,pi)=>{
+    const c=String(pi%3+1);
+    const pm=part.title.match(/^\s*(Część\s*\d+)\s*[:：]\s*(.+)$/i);
+    const pk=(pm?pm[1]:part.title).toUpperCase();
+    const pn=pm?pm[2]:part.title;
+    // Nagłówek części tylko przy kilku częściach — przy jednej byłby pustym ozdobnikiem
+    if(D.parts.length>1)h1+=`<div class="pdiv p-${c}"><div class="tile">${ROMAN[pi]||pi+1}</div><div class="pt"><div class="pk">${esc(pk)}</div><div class="pn">${esc(pn)}</div></div></div>`;
+    part.days.forEach(od=>{
+      const dnum=String(dayNumOf(od)),anchor='d'+dnum;
+      nav+=`<a class="dn-${c}" href="#${anchor}">${dnum}</a>`;
+      const vrs=od.vr||[],act=activeVariant(dnum,vrs);
+      const rows=vrs.length?od.sc.filter(s=>!s.v||act==='ALL'||s.v===act):od.sc;
+      const has=rows.length>0,tbd=has?'':'tbd',dtitle=od.ts||od.lb;
+      const dimgs=DAY_IMG[+dnum]||null;
+      const collage=dimgs?`<div class="day-collage${dimgs.length===1?' single':''}">${dimgs.map((im,ix)=>`<img src="${im.f}"${im.pos?` style="object-position:${esc(im.pos)}"`:''} alt="${esc(im.t)}" title="${esc(im.t)}" loading="lazy" onclick="openPhoto(${+dnum},${ix})">`).join('')}</div>`:'';
+      h1+=`<div class="dc p-${c}" id="${anchor}">${collage}<div class="dh"><div class="tile">${dnum}</div><div class="dt"><div class="dn">${esc(dtitle)}</div><div class="dd">${esc(od.ds)}</div>${dayMetaLine(dnum)}</div></div>${dayWxStrip(dnum)}<div class="db ${tbd}"><div class="ds">${esc(od.sm)}</div>${dayNotes(od)}`;
+      if(vrs.length)h1+=variantBar(dnum,od,act);
+      if(has){h1+='<div class="sch">';rows.forEach((s,si)=>{const emq=s.mq||(isFood(s.ti)?foodMq(s.ti,dnum):'');const ti=emq?`<a class="mlink" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(emq)}" target="_blank" rel="noopener">${esc(s.ti)}</a>`:esc(s.ti);const stips=tipMap[tipKey(dnum,s.v,s.tm)]||[];let th='';stips.forEach(tip=>{th+=`<details class="tip-d"><summary class="tip-s">${esc(tip.icon)} ${esc(tip.ti)}</summary><div class="tip-b">${esc(tip.dx)}</div></details>`});const bdg=(s.v&&act==='ALL')?`<span class="vbadge">${esc(s.v)}</span>`:'';h1+=`<div class="sr" data-tm="${esc(s.tm)}"><div class="st">${esc(s.tm)}${wxMark(dnum,s.tm,rows[si+1]&&rows[si+1].tm)}</div><div class="sdot"></div><div class="sc"><strong>${bdg}${ti}</strong>${s.nt?'<br><span class="n">'+fmtNote(s.nt)+'</span>':''}${th}</div></div>`});h1+='</div>'}
+      // Nocleg: link do mapy; lot albo „do ustalenia" — zwykły tekst
+      const isFlight=/^lot/i.test(od.ht),plainHt=isFlight||/do ustalenia/i.test(od.ht);
+      const htLink=plainHt?esc(od.ht):`<a class="mlink" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(od.ht)}" target="_blank" rel="noopener">${esc(od.ht)}</a>`;
+      if(od.ht)h1+=`<div class="dht">${isFlight?'✈️':'🏨'} ${htLink}</div>`;
+      h1+='</div></div>';
+    });
+  });
+  if(!imgCredits){
+    const credited=Object.values(DAY_IMG).flat().filter(im=>im.by);
+    if(credited.length)imgCredits='<details class="img-credits"><summary>📷 Źródła zdjęć — Wikimedia Commons</summary><div class="img-credits-b">'+credited.map(im=>`${esc(im.t)}${imgCredit(im)}`).join('<br>')+'</div></details>';
+  }
+  document.getElementById('pplan').innerHTML=nav+'</div>'+h1+imgCredits;
+  updateNowMode();
+}
+function scrollToTop(){window.scrollTo({top:0,behavior:'smooth'})}
+
+// ── Jedzenie: checklista „spróbowane" (localStorage) ──
+function getChk(store){try{return JSON.parse(localStorage.getItem(store)||'{}')}catch(e){return{}}}
+function saveChk(store,s){try{localStorage.setItem(store,JSON.stringify(s))}catch(e){}}
+function slug(s){return s.toLowerCase().replace(/[^a-z0-9ąćęłńóśźż]+/g,'-').replace(/^-|-$/g,'').slice(0,48)}
+const FOOD_STORE='ateny27_food';
+// Ikony grup w Jedzeniu — monoliniowe SVG (emoji w kolorowym kwadracie wyglądały źle)
+const FOOD_ICON={
+  bread:'<rect x="2.8" y="8.4" width="18.4" height="9.2" rx="4.6"/><path d="M8.6 11.2 7 14.8M12.6 11.2 11 14.8M16.6 11.2 15 14.8"/>',
+  plate:'<ellipse cx="12" cy="14.2" rx="9" ry="5.2"/><ellipse cx="12" cy="14.2" rx="5.6" ry="3.1"/><path d="M9.6 7.4c0-1.1 1.1-1.5 1.1-2.6M13.3 7.4c0-1.1 1.1-1.5 1.1-2.6"/>',
+  fish:'<path d="M21.2 12c-2.4 3.3-5.6 5-9.1 5s-6.7-1.7-9.1-5c2.4-3.3 5.6-5 9.1-5s6.7 1.7 9.1 5Z"/><path d="M3 12 .9 9.3v5.4Z"/><path d="M8.6 8.7c-1.1 2-1.1 4.6 0 6.6"/><circle cx="16.4" cy="10.9" r=".85" fill="currentColor" stroke="none"/>',
+  skewer:'<path d="M3.5 20.5 20.5 3.5"/><circle cx="8.8" cy="15.2" r="2.5"/><circle cx="12" cy="12" r="2.5"/><circle cx="15.2" cy="8.8" r="2.5"/>',
+  wheat:'<path d="M12 21.5v-8.5"/><path d="M12 13.2c-2.1 0-3.5-1.5-3.5-3.7 2.1 0 3.5 1.5 3.5 3.7Zm0 0c2.1 0 3.5-1.5 3.5-3.7-2.1 0-3.5 1.5-3.5 3.7Z"/><path d="M12 9.2c-1.9 0-3.2-1.4-3.2-3.4 1.9 0 3.2 1.4 3.2 3.4Zm0 0c1.9 0 3.2-1.4 3.2-3.4-1.9 0-3.2 1.4-3.2 3.4Z"/><path d="M12 5.4c-1.6 0-2.7-1.2-2.7-3 1.6 0 2.7 1.2 2.7 3Zm0 0c1.6 0 2.7-1.2 2.7-3-1.6 0-2.7 1.2-2.7 3Z"/>',
+  coffee:'<path d="M4.5 8.5h12v5.8a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4Z"/><path d="M16.5 10h1.6a2.4 2.4 0 0 1 0 4.8h-1.6"/><path d="M7.5 3.5v2M11 3v2.5"/>',
+  wine:'<path d="M7.8 3.5h8.4l-.7 5.3a3.5 3.5 0 0 1-7 0Z"/><path d="M12 12.3V20M8.8 20h6.4"/>'
+};
+function foodIcon(k){return `<svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${FOOD_ICON[k]||FOOD_ICON.plate}</svg>`}
+const FOOD_MON={'Na szybko':['skewer','p-1'],'Meze i tawerna':['plate','p-2'],'Z morza':['fish','p-3'],'Słodkie i kawa':['coffee','p-1'],'Do picia':['wine','p-2']};
+function toggleFood(key){const s=getChk(FOOD_STORE);s[key]=!s[key];saveChk(FOOD_STORE,s);renderFood()}
+function renderFood(){
+  const s=getChk(FOOD_STORE),items=D.food;
+  const groups=[],map={};
+  items.forEach(it=>{const g=it.grp;if(!map[g]){map[g]={grp:g,items:[]};groups.push(map[g])}map[g].items.push(it)});
+  const totalDone=items.filter(it=>s[slug(it.lb)]).length;
+  let h=`<div class="ck-top"><div class="ck-bar"><div class="ck-bar-f" style="width:${items.length?Math.round(totalDone/items.length*100):0}%"></div></div><div class="ck-top-l">${totalDone} / ${items.length}</div></div>`;
+  groups.forEach(g=>{
+    const gd=g.items.filter(it=>s[slug(it.lb)]).length;
+    const mon=FOOD_MON[g.grp]||['plate','p-1'];
+    h+=`<div class="ck-grp ${mon[1]}">${foodIcon(mon[0])}<span class="ck-gt2">${esc(g.grp)}</span><span class="gl"></span><span class="ck-gc2">${gd}/${g.items.length}</span></div><div class="ck-card">`;
+    g.items.forEach(it=>{const key=slug(it.lb),ck=!!s[key];
+      let txt='<b>'+esc(it.lb)+'</b>'+(it.dt?'<span class="ck-d"> — '+esc(it.dt)+'</span>':'');
+      if(it.mq)txt+=' '+mapChip(it.mq);
+      if(it.recs.length)txt+='<span class="food-recs">'+it.recs.map(r=>mapChip(r.mq,esc(r.nm))).join('')+'</span>';
+      h+=`<div class="ck-row ${ck?'ck-on':''}" onclick="toggleFood('${key}')"><span class="ck-cb">${ck?'✓':''}</span><span class="ck-tx">${txt}</span></div>`;
+    });
+    h+='</div>';
+  });
+  document.getElementById('pfood').innerHTML=h;
+}
+renderFood();
+
+// ── Odliczanie w nagłówku ──
+function daysUntil(dateStr){const d=new Date(dateStr+'T00:00:00'),t=new Date();t.setHours(0,0,0,0);return Math.round((d-t)/86400000)}
+(function(){const el=document.getElementById('cdHead');if(!el||!D.meta.start)return;const diff=daysUntil(D.meta.start);if(diff>0)el.innerHTML=PLANE_SVG+' Do wylotu: '+diff+(diff===1?' dzień':' dni');else if(diff===0)el.innerHTML=PLANE_SVG+' Dziś wylot! 🇮🇹';else if(diff>-TRIP_DAYS)el.textContent='🇮🇹 Wycieczka trwa — buon viaggio!';else el.style.display='none';})();
+
+// ── Easter egg: 3× klik w odliczanie → pies żegna na drogę ──
+(function(){
+  const trg=document.getElementById('cdHead');
+  if(!trg)return;
+  let clicks=[],hideT=null;
+  trg.addEventListener('click',()=>{
+    const now=Date.now();
+    clicks=clicks.filter(t=>now-t<1200);clicks.push(now);
+    if(clicks.length>=3){clicks=[];showDog();}
+  });
+  function showDog(){
+    let d=document.getElementById('dogEgg');
+    if(!d){
+      d=document.createElement('div');d.id='dogEgg';d.className='dog-egg';
+      d.innerHTML='<img src="img/dog.png" alt="Nasz pies" draggable="false">';
+      d.addEventListener('click',hideDog);
+      document.body.appendChild(d);
+    }
+    clearTimeout(hideT);
+    d.style.pointerEvents='auto';
+    d.classList.remove('out');
+    void d.offsetWidth; // restart animacji przy ponownym kliknięciu
+    d.classList.add('in');
+    hideT=setTimeout(hideDog,6000);
+  }
+  function hideDog(){
+    const d=document.getElementById('dogEgg');if(!d)return;
+    clearTimeout(hideT);
+    d.style.pointerEvents='none';
+    d.classList.remove('in');d.classList.add('out');
+  }
+})();
+
+// Print/PDF: rozwiń wszystkie ciekawostki, żeby trafiły do wydruku, potem przywróć stan na ekranie
+window.addEventListener('beforeprint',()=>{document.querySelectorAll('.tip-d:not([open])').forEach(d=>{d.open=true;d.dataset.printopen='1'})});
+window.addEventListener('afterprint',()=>{document.querySelectorAll('.tip-d[data-printopen]').forEach(d=>{d.open=false;d.removeAttribute('data-printopen')})});
+
+// ── Przełącznik motywu (jasny/ciemny, zapamiętany w localStorage) ──
+function applyTheme(t){
+  document.documentElement.classList.toggle('dark',t==='dark');
+  const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='dark'?'#0e1522':'#1f4e9c';
+  const b=document.getElementById('themeBtn');if(b)b.textContent=t==='dark'?'☀️':'🌙';
+}
+function toggleTheme(){const t=document.documentElement.classList.contains('dark')?'light':'dark';try{localStorage.setItem('ateny27_theme',t)}catch(e){}applyTheme(t)}
+applyTheme(document.documentElement.classList.contains('dark')?'dark':'light');
+
+// ── Tryb „TERAZ": podświetlenie dzisiejszego dnia i bieżącego punktu planu ──
+// Dzień N = start (D.meta.start = dzień 1) + N−1; czas liczony wg strefy Włoch (ta sama co Polska).
+function tripDayNum(){
+  if(!D.meta.start)return null;
+  const cur=tzParts(TZ);if(!cur)return null;
+  const n=Math.round((new Date(cur.d+'T00:00:00Z')-new Date(dayDate(1)+'T00:00:00Z'))/86400000)+1;
+  return(n>=1&&n<=TRIP_DAYS)?n:null;
+}
+function ensureNowPill(){
+  let p=document.getElementById('nowPill');
+  if(!p){
+    p=document.createElement('div');p.id='nowPill';p.className='now-pill noprint';
+    p.innerHTML='<span class="np-k">▶ TERAZ</span><span class="np-body"><span class="np-t"></span><span class="np-n"></span></span>';
+    p.onclick=()=>{if(p._target){p._target.scrollIntoView({block:'center',behavior:'smooth'})}};
+    document.body.appendChild(p);
+  }
+  return p;
+}
+function updateNowMode(){
+  document.querySelectorAll('.sr-now,.sr-past').forEach(el=>el.classList.remove('sr-now','sr-past'));
+  document.querySelectorAll('.today-pill').forEach(el=>el.remove());
+  document.querySelectorAll('.dc-today').forEach(el=>el.classList.remove('dc-today'));
+  const pill=ensureNowPill();
+  const n=tripDayNum();
+  const off=()=>{pill.dataset.has='0';pill.style.display='none'};
+  if(n===null){off();return}
+  const dc=document.getElementById('d'+n);
+  if(!dc){off();return}
+  dc.classList.add('dc-today');
+  const dn=dc.querySelector('.dh .dn');
+  if(dn){const sp=document.createElement('span');sp.className='today-pill';sp.textContent='DZIŚ';dn.appendChild(sp)}
+  const cur=tzParts(TZ);
+  if(!cur){off();return}
+  const rows=[...dc.querySelectorAll('.sr')].map(el=>{const m=(el.dataset.tm||'').match(/^(\d{1,2}):(\d{2})/);return m?{el,min:+m[1]*60+ +m[2]}:null}).filter(Boolean);
+  let curRow=null,nextRow=null;
+  rows.forEach(r=>{if(r.min<=cur.min)curRow=r;else if(!nextRow)nextRow=r});
+  rows.forEach(r=>{if(curRow&&r.min<curRow.min)r.el.classList.add('sr-past')});
+  if(curRow)curRow.el.classList.add('sr-now');
+  const titleOf=r=>{const s=r.el.querySelector('.sc strong');return s?s.textContent.trim():''};
+  pill.querySelector('.np-t').textContent=curRow?(curRow.el.dataset.tm+' · '+titleOf(curRow)):('Dzień '+n+' — plan startuje o '+(rows[0]?rows[0].el.dataset.tm:'?'));
+  let nt='';
+  if(nextRow){const df=nextRow.min-cur.min,hh=Math.floor(df/60),mm=df%60;nt='za '+(hh?hh+' h ':'')+(mm||!hh?mm+' min':'')+' → '+titleOf(nextRow)}
+  const npn=pill.querySelector('.np-n');npn.textContent=nt;npn.style.display=nt?'':'none';
+  pill._target=curRow?curRow.el:dc;
+  pill.dataset.has='1';
+  pill.style.display=document.getElementById('pplan').classList.contains('on')?'flex':'none';
+}
+renderPlanTab();
+setInterval(updateNowMode,60000);
+
+// Restore active tab from URL hash on load (#plan / #jedzenie / #dN)
+(function(){
+  const idx=tabFromHash();
+  if(idx!==0)sw(idx);
+  const h=location.hash.slice(1);
+  if(/^d\d+$/.test(h)){const el=document.getElementById(h);if(el)requestAnimationFrame(()=>el.scrollIntoView())}
+})();
+// Auto-przewinięcie do dzisiejszego dnia przy starcie (tylko w trakcie wycieczki, bez własnej kotwicy w URL)
+(function(){
+  const n=tripDayNum();if(n===null)return;
+  const h=location.hash;if(h&&h!=='#plan')return;
+  const el=document.getElementById('d'+n);
+  // Najlepiej od razu bieżący punkt; przed pierwszym punktem dnia — początek karty
+  if(!el)return;
+  // Czekamy na fonty i obrazki — wcześniejsze przewinięcie ląduje za wysoko, bo układ jeszcze rośnie
+  const loaded=new Promise(r=>document.readyState==='complete'?r():window.addEventListener('load',r,{once:true}));
+  Promise.all([loaded,document.fonts?document.fonts.ready:null]).then(()=>{
+    const t=el.querySelector('.sr-now')||el;
+    t.scrollIntoView({block:t===el?'start':'center'});
+  });
+})();
+
+// ── Pogoda: Open-Meteo (bez klucza), jedno zapytanie o wszystkie lokalizacje, cache 3h ──
+function fetchWx(){
+  if(!navigator.onLine||URL_NOW)return; // w podglądzie ?now= daty leżą poza prawdziwym horyzontem prognozy → API zwraca 400
+  const c=getWxCache();
+  if(c.ts&&c.v===WX_V&&Date.now()-c.ts<3*3600*1000)return; // cache w starym formacie = odśwież od razu, nie czekaj na TTL
+  if(!D.meta.start||!TRIP_DAYS)return;
+  const today=tzParts(TZ);if(!today)return;
+  const addD=(ds,k)=>{const t=new Date(ds+'T00:00:00Z');t.setUTCDate(t.getUTCDate()+k);return t.toISOString().slice(0,10)};
+  const start=dayDate(1)>today.d?dayDate(1):today.d;
+  const horizon=addD(today.d,15);
+  const end=dayDate(TRIP_DAYS)<horizon?dayDate(TRIP_DAYS):horizon;
+  if(start>end)return; // poza 16-dniowym horyzontem prognozy albo po wycieczce
+  const coords=[],idx={};
+  for(let n=1;n<=TRIP_DAYS;n++){const g=DAY_GEO[n];if(!g)continue;const k=g.join(',');if(!(k in idx)){idx[k]=coords.length;coords.push(g)}}
+  if(!coords.length)return;
+  const url='https://api.open-meteo.com/v1/forecast?latitude='+coords.map(c=>c[0]).join(',')+'&longitude='+coords.map(c=>c[1]).join(',')+'&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&hourly=precipitation_probability,precipitation&timezone='+encodeURIComponent(TZ)+'&start_date='+start+'&end_date='+end;
+  fetch(url).then(r=>r.json()).then(j=>{
+    const arr=Array.isArray(j)?j:[j];
+    const byDay={};
+    for(let n=1;n<=TRIP_DAYS;n++){
+      const g=DAY_GEO[n];if(!g)continue;
+      const loc=arr[idx[g.join(',')]];
+      if(!loc||!loc.daily||!loc.daily.time)continue;
+      const ds=dayDate(n);
+      const di=loc.daily.time.indexOf(ds);
+      if(di<0)continue;
+      const rec={tx:loc.daily.temperature_2m_max[di],tn:loc.daily.temperature_2m_min[di],pp:loc.daily.precipitation_probability_max[di]};
+      // godzinowe 6:00–23:00 tylko dla daty tego dnia — do cache trafia sam wycinek, nie cała odpowiedź
+      const ht=loc.hourly&&loc.hourly.time;
+      if(ht){
+        const hp=[],hm=[];let found=false;
+        for(let k=0;k<WX_HN;k++){
+          const hi=ht.indexOf(ds+'T'+String(WX_H0+k).padStart(2,'0')+':00');
+          if(hi>=0)found=true;
+          hp.push(hi<0?0:Math.round(loc.hourly.precipitation_probability[hi]||0));
+          hm.push(hi<0?0:Math.round((loc.hourly.precipitation[hi]||0)*10)/10);
+        }
+        if(found){rec.hp=hp;rec.hm=hm}
+      }
+      byDay[n]=rec;
+    }
+    if(Object.keys(byDay).length){
+      try{localStorage.setItem('ateny27_wx',JSON.stringify({v:WX_V,ts:Date.now(),d:byDay}))}catch(e){}
+      renderPlanTab();
+    }
+  }).catch(()=>{});
+}
+fetchWx();
+setInterval(fetchWx,30*60*1000);
+
+// PWA: rejestracja service workera (tryb offline + instalacja na telefonie)
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{})})}
+</script>
+</body>
+</html>

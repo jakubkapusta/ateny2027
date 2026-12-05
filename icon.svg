@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- kafel maioliki: kobalt, wapienna biel, cytryna -->
+  <rect width="512" height="512" fill="#1f4e9c"/>
+  <circle cx="0" cy="0" r="118" fill="#f2c230"/>
+  <circle cx="512" cy="0" r="118" fill="#f2c230"/>
+  <circle cx="0" cy="512" r="118" fill="#f2c230"/>
+  <circle cx="512" cy="512" r="118" fill="#f2c230"/>
+  <path d="M256 44 L468 256 L256 468 L44 256 Z" fill="#fbf9f4"/>
+  <ellipse cx="256" cy="140" rx="26" ry="48" fill="#1f4e9c"/>
+  <ellipse cx="256" cy="372" rx="26" ry="48" fill="#1f4e9c"/>
+  <ellipse cx="140" cy="256" rx="48" ry="26" fill="#1f4e9c"/>
+  <ellipse cx="372" cy="256" rx="48" ry="26" fill="#1f4e9c"/>
+  <circle cx="256" cy="256" r="62" fill="#f2c230"/>
+  <circle cx="256" cy="256" r="24" fill="#1f4e9c"/>
+</svg>
