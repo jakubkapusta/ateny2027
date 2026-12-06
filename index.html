@@ -6,7 +6,7 @@
 <title>Ateny 2027</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,500;0,600;1,400&family=Commissioner:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="manifest" href="./manifest.webmanifest">
-<meta name="theme-color" content="#fbfbfa">
+<meta name="theme-color" content="#fcfaf7">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -154,7 +154,7 @@ D5 | 8:15 | 🎭 | Krzyż w morzu | 6 stycznia w portach całej Grecji kapłan w
 </script>
 
 <style>
-:root{--bg:#e9ebec;--card:#fbfbfa;--tint:#f3ece5;--clay-ink:#a3501d;--hdr-bg:var(--card);--hdr-h1:var(--glaze);--hdr-it:#a3501d;--hdr-sub:var(--muted);--hdr-cd:#a3501d;--hdr-line:var(--line);--hdr-btn:var(--border);--red:#b23a24;--gold:#9a6a12;--kin:#9a6a12;--clay:#cf7a35;--glaze:#1f1915;--teal:#56662a;--indigo:#1b5a85;--text:#221d19;--muted:#6d6862;--border:#dcdcd7;--line:#c9c8c2;--shadow:0 6px 20px rgba(34,29,25,.07);--p1:#1f1915;--p2:#b4592a;--p3:#1b5a85;--r:14px;--font:'Commissioner',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--font-serif:'Noto Serif Display',Georgia,'Times New Roman',serif;--tile-img:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' fill='%23cf7a35'/%3E%3Cpath d='M0 17.5H20M15.5 17.5V2.5H4.5V13.5H11.5V6.5H8' fill='none' stroke='%231f1915' stroke-width='1.8' stroke-linecap='square'/%3E%3C/svg%3E")}
+:root{--bg:#e6dfd6;--card:#fcfaf7;--tint:#f2eae1;--clay-ink:#a3501d;--hdr-bg:var(--card);--hdr-h1:var(--glaze);--hdr-it:#a3501d;--hdr-sub:var(--muted);--hdr-cd:#a3501d;--hdr-line:var(--line);--hdr-btn:var(--border);--red:#b23a24;--gold:#9a6a12;--kin:#9a6a12;--clay:#cf7a35;--glaze:#1f1915;--teal:#56662a;--indigo:#1b5a85;--text:#221d19;--muted:#6c6259;--border:#ddd3c8;--line:#cabdaf;--shadow:0 6px 20px rgba(60,40,25,.08);--p1:#1f1915;--p2:#b4592a;--p3:#1b5a85;--r:14px;--font:'Commissioner',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--font-serif:'Noto Serif Display',Georgia,'Times New Roman',serif;--tile-img:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' fill='%23cf7a35'/%3E%3Cpath d='M0 17.5H20M15.5 17.5V2.5H4.5V13.5H11.5V6.5H8' fill='none' stroke='%231f1915' stroke-width='1.8' stroke-linecap='square'/%3E%3C/svg%3E")}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{font-family:var(--font);background:var(--bg);color:var(--text);padding:20px;min-height:100vh;font-variant-numeric:lining-nums}
@@ -180,7 +180,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);padding:20px
 .tabs{max-width:880px;margin:0 auto 20px;display:flex;gap:2px;border-bottom:1px solid var(--border)}
 .tab{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 6px;margin-bottom:-1px;font-weight:500;font-size:.8em;letter-spacing:.02em;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent;transition:.18s;user-select:none}
 .tab .tic{width:20px;height:20px;display:block}
-.tab.on{color:var(--indigo);border-bottom-color:var(--indigo)}
+.tab.on{color:var(--clay-ink);border-bottom-color:var(--clay)}
 .tab:hover:not(.on){color:var(--text)}
 .pnl{display:none;max-width:880px;margin:0 auto}
 .pnl.on{display:block}
@@ -803,7 +803,7 @@ window.addEventListener('afterprint',()=>{document.querySelectorAll('.tip-d[data
 // ── Przełącznik motywu (jasny/ciemny, zapamiętany w localStorage) ──
 function applyTheme(t){
   document.documentElement.classList.toggle('dark',t==='dark');
-  const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='dark'?'#0c0a09':'#fbfbfa';
+  const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='dark'?'#0c0a09':'#fcfaf7';
   const b=document.getElementById('themeBtn');if(b)b.textContent=t==='dark'?'☀️':'🌙';
 }
 function toggleTheme(){const t=document.documentElement.classList.contains('dark')?'light':'dark';try{localStorage.setItem('ateny27_theme',t)}catch(e){}applyTheme(t)}
