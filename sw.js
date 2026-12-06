@@ -1,6 +1,6 @@
 /* Service worker — tryb offline dla planu wycieczki Ateny 2027 */
 const CACHE_PREFIX = 'ateny2027-';
-const CACHE = CACHE_PREFIX + 'v6';
+const CACHE = CACHE_PREFIX + 'v7';
 const CORE = [
   './',
   './index.html',
@@ -11,7 +11,7 @@ const CORE = [
   './apple-touch-icon.png',
   './img/ateny.jpg',
   './img/partenon.jpg',
-  './img/delfy.jpg',
+  './img/egina.jpg',
   './img/sunion.jpg',
   './img/stadion.jpg',
   './img/dog.png'
