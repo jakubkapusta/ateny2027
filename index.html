@@ -6,7 +6,7 @@
 <title>Ateny 2027</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,500;0,600;1,400&family=Commissioner:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="manifest" href="./manifest.webmanifest">
-<meta name="theme-color" content="#1f1915">
+<meta name="theme-color" content="#fbfbfa">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -154,28 +154,28 @@ D5 | 8:15 | 🎭 | Krzyż w morzu | 6 stycznia w portach całej Grecji kapłan w
 </script>
 
 <style>
-:root{--bg:#e9ebec;--card:#fbfbfa;--tint:#e6eef3;--red:#b23a24;--gold:#9a6a12;--kin:#9a6a12;--clay:#cf7a35;--glaze:#1f1915;--teal:#56662a;--indigo:#1b5a85;--text:#221d19;--muted:#6d6862;--border:#dcdcd7;--line:#c9c8c2;--shadow:0 6px 20px rgba(34,29,25,.07);--p1:#1f1915;--p2:#b4592a;--p3:#1b5a85;--r:14px;--font:'Commissioner',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--font-serif:'Noto Serif Display',Georgia,'Times New Roman',serif;--tile-img:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' fill='%231f1915'/%3E%3Cpath d='M0 17.5H20M15.5 17.5V2.5H4.5V13.5H11.5V6.5H8' fill='none' stroke='%23cf7a35' stroke-width='1.8' stroke-linecap='square'/%3E%3C/svg%3E")}
+:root{--bg:#e9ebec;--card:#fbfbfa;--tint:#f3ece5;--clay-ink:#a3501d;--hdr-bg:var(--card);--hdr-h1:var(--glaze);--hdr-it:#a3501d;--hdr-sub:var(--muted);--hdr-cd:#a3501d;--hdr-line:var(--line);--hdr-btn:var(--border);--red:#b23a24;--gold:#9a6a12;--kin:#9a6a12;--clay:#cf7a35;--glaze:#1f1915;--teal:#56662a;--indigo:#1b5a85;--text:#221d19;--muted:#6d6862;--border:#dcdcd7;--line:#c9c8c2;--shadow:0 6px 20px rgba(34,29,25,.07);--p1:#1f1915;--p2:#b4592a;--p3:#1b5a85;--r:14px;--font:'Commissioner',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--font-serif:'Noto Serif Display',Georgia,'Times New Roman',serif;--tile-img:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' fill='%23cf7a35'/%3E%3Cpath d='M0 17.5H20M15.5 17.5V2.5H4.5V13.5H11.5V6.5H8' fill='none' stroke='%231f1915' stroke-width='1.8' stroke-linecap='square'/%3E%3C/svg%3E")}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{font-family:var(--font);background:var(--bg);color:var(--text);padding:20px;min-height:100vh;font-variant-numeric:lining-nums}
 /* ── Fryz z meandrem (nagłówek i stopka) ── */
 .tiles{height:18px;background:var(--tile-img) repeat-x left center/18px 18px}
 /* Nagłówek jak pas na wazie: czarna glazura, gliniana litera, meander nad i pod */
-.hdr{text-align:center;padding:0 16px;margin:-20px -20px 0;background:var(--glaze);color:#d9cbbb}
+.hdr{text-align:center;padding:0 16px;margin:-20px -20px 0;background:var(--hdr-bg);color:var(--text);border-bottom:1px solid var(--border)}
 .hdr .tiles{margin:0 -16px 22px}
 .hdr .hdr-tiles-b{margin:20px -16px 0}
 .hdr-row{display:flex;align-items:center;justify-content:center;gap:15px}
 .hdr .emblem{width:50px;height:50px;border-radius:50%;overflow:hidden;flex:none;line-height:0;outline:2px solid var(--clay);outline-offset:2px}
 .hdr-titles{text-align:left}
-.hdr h1{font-family:var(--font-serif);font-weight:600;font-size:2.6em;color:var(--clay);line-height:.95;letter-spacing:.01em}
+.hdr h1{font-family:var(--font-serif);font-weight:600;font-size:2.6em;color:var(--hdr-h1);line-height:.95;letter-spacing:.01em}
 .hdr h1 span{font-weight:500}
-.hdr .it{font-family:var(--font-serif);font-style:italic;font-size:1.02em;color:#b9a894;margin-top:5px}
-.hdr-rule{position:relative;height:10px;max-width:220px;margin:14px auto 0;background:linear-gradient(#5a4535,#5a4535) center/100% 1px no-repeat}
+.hdr .it{font-family:var(--font-serif);font-style:italic;font-size:1.02em;color:var(--hdr-it);margin-top:5px}
+.hdr-rule{position:relative;height:10px;max-width:220px;margin:14px auto 0;background:linear-gradient(var(--hdr-line),var(--hdr-line)) center/100% 1px no-repeat}
 .hdr-rule::after{content:'';position:absolute;left:50%;top:50%;width:8px;height:8px;background:var(--clay);border:1.5px solid var(--glaze);transform:translate(-50%,-50%) rotate(45deg)}
-.hdr .sub{font-size:.88em;color:#b3a596;margin-top:10px}
+.hdr .sub{font-size:.88em;color:var(--hdr-sub);margin-top:10px}
 .hdr-info-row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:8px}
-.cd-head{font-size:.9em;color:#e39a5f;font-weight:500;cursor:pointer;user-select:none}
-.theme-btn{background:transparent;border:1px solid #4a3b30;border-radius:8px;padding:3px 11px;cursor:pointer;font-size:.8em;line-height:1.5;transition:.15s}
+.cd-head{font-size:.9em;color:var(--hdr-cd);font-weight:500;cursor:pointer;user-select:none}
+.theme-btn{background:transparent;border:1px solid var(--hdr-btn);border-radius:8px;padding:3px 11px;cursor:pointer;font-size:.8em;line-height:1.5;transition:.15s}
 .theme-btn:hover{border-color:var(--clay)}
 .tabs{max-width:880px;margin:0 auto 20px;display:flex;gap:2px;border-bottom:1px solid var(--border)}
 .tab{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 6px;margin-bottom:-1px;font-weight:500;font-size:.8em;letter-spacing:.02em;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent;transition:.18s;user-select:none}
@@ -210,7 +210,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);padding:20px
 /* ── Notki dnia (wątki wyjęte z opisu) ── */
 .dnt{margin-top:13px;display:flex;flex-direction:column;gap:6px}
 .dnt-i{display:grid;grid-template-columns:21px minmax(0,1fr);gap:9px;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--text) 4%,var(--card));font-size:.84em;line-height:1.5}
-.dnt-i.act{background:var(--tint);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--indigo) 28%,transparent)}
+.dnt-i.act{background:var(--tint);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--clay) 35%,transparent)}
 .dnt-ic{text-align:center;line-height:1.4}
 .dnt-b{color:var(--muted)}
 .dnt-b b{color:var(--text);font-weight:500}
@@ -321,17 +321,17 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);padding:20px
 .tip-d[open] .tip-s::after{transform:rotate(180deg)}
 .tip-b{padding:2px 11px 10px;font-size:.9em;color:var(--muted);line-height:1.6}
 /* ── Warianty dnia (A/B) — przełącznik i opis kryteriów ── */
-.vsel{margin:12px 0 2px;border:1.5px solid color-mix(in srgb,var(--indigo) 25%,var(--border));border-radius:12px;background:var(--tint)}
-.vsel-h{font-size:.82em;font-weight:500;color:var(--indigo);padding:10px 12px 0;line-height:1.45}
+.vsel{margin:12px 0 2px;border:1.5px solid color-mix(in srgb,var(--clay) 30%,var(--border));border-radius:12px;background:var(--tint)}
+.vsel-h{font-size:.82em;font-weight:500;color:var(--clay-ink);padding:10px 12px 0;line-height:1.45}
 .vsel-btns{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px}
-.vbtn{font:inherit;font-size:.82em;font-weight:500;cursor:pointer;padding:5px 12px;border-radius:8px;border:1.5px solid color-mix(in srgb,var(--indigo) 30%,transparent);background:var(--card);color:var(--indigo);transition:.15s}
-.vbtn:hover{border-color:var(--indigo)}
-.vbtn.on{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.vbtn{font:inherit;font-size:.82em;font-weight:500;cursor:pointer;padding:5px 12px;border-radius:8px;border:1.5px solid color-mix(in srgb,var(--clay) 35%,transparent);background:var(--card);color:var(--clay-ink);transition:.15s}
+.vbtn:hover{border-color:var(--clay)}
+.vbtn.on{background:var(--clay-ink);border-color:var(--clay-ink);color:#fff}
 .vbtn b{font-family:var(--font-serif);font-weight:600;font-size:1.1em;margin-right:5px}
 .vsel-d{font-size:.84em;line-height:1.55;color:var(--muted);padding:0 12px 10px}
 .vsel-d b{color:var(--text);font-weight:500}
 .vsel-c{margin-top:4px;color:var(--teal);font-weight:500}
-.vbadge{display:inline-block;font-size:.76em;font-weight:600;font-family:var(--font-serif);background:var(--tint);color:var(--indigo);border:1px solid color-mix(in srgb,var(--indigo) 30%,transparent);border-radius:5px;padding:0 6px;margin-right:6px;vertical-align:1px}
+.vbadge{display:inline-block;font-size:.76em;font-weight:600;font-family:var(--font-serif);background:var(--tint);color:var(--clay-ink);border:1px solid color-mix(in srgb,var(--clay) 35%,transparent);border-radius:5px;padding:0 6px;margin-right:6px;vertical-align:1px}
 /* ── Tryb „TERAZ" — bieżący dzień i punkt planu ── */
 .dc.dc-today{border-color:var(--clay);box-shadow:0 0 0 3px color-mix(in srgb,var(--clay) 35%,transparent),var(--shadow)}
 .today-pill{display:inline-block;font-family:var(--font);font-size:.55em;font-weight:600;background:var(--clay);color:#1f1915;border-radius:6px;padding:2px 8px;margin-left:8px;vertical-align:middle;letter-spacing:.1em}
@@ -378,8 +378,9 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);padding:20px
 .dog-egg img{width:100%;height:auto;display:block;filter:drop-shadow(-6px 8px 14px rgba(0,0,0,.32));animation:dogWag 1.6s ease-in-out .8s infinite}
 @keyframes dogWag{0%,100%{transform:rotate(0)}25%{transform:rotate(-1.2deg)}75%{transform:rotate(1.2deg)}}
 /* ── Tryb ciemny — waza czarnofigurowa: gliniane kafelki z czarną cyfrą ── */
-html.dark{color-scheme:dark;--bg:#151210;--card:#1f1a17;--tint:#1c2429;--red:#e07a5c;--gold:#d8a94a;--kin:#d8a94a;--clay:#e08b4c;--glaze:#0c0a09;--teal:#adb86e;--indigo:#86b8dc;--text:#eee6dc;--muted:#a59b90;--border:#302823;--line:#43392f;--shadow:0 6px 20px rgba(0,0,0,.35);--p1:#e08b4c;--p2:#d9785a;--p3:#86b8dc}
+html.dark{color-scheme:dark;--bg:#151210;--card:#1f1a17;--tint:#2a211b;--clay-ink:#e8a065;--hdr-bg:#0c0a09;--hdr-h1:var(--clay);--hdr-it:#b9a894;--hdr-sub:#b3a596;--hdr-cd:#e39a5f;--hdr-line:#5a4535;--hdr-btn:#4a3b30;--tile-img:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' fill='%230c0a09'/%3E%3Cpath d='M0 17.5H20M15.5 17.5V2.5H4.5V13.5H11.5V6.5H8' fill='none' stroke='%23cf7a35' stroke-width='1.8' stroke-linecap='square'/%3E%3C/svg%3E");--red:#e07a5c;--gold:#d8a94a;--kin:#d8a94a;--clay:#e08b4c;--glaze:#0c0a09;--teal:#adb86e;--indigo:#86b8dc;--text:#eee6dc;--muted:#a59b90;--border:#302823;--line:#43392f;--shadow:0 6px 20px rgba(0,0,0,.35);--p1:#e08b4c;--p2:#d9785a;--p3:#86b8dc}
 html.dark .tile,html.dark .vbtn.on{color:#0c0a09}
+html.dark .vbtn.on{background:var(--clay);border-color:var(--clay)}
 html.dark .day-collage img{filter:brightness(.85)}
 html.dark .tip-d{background:#2a1f17;border-color:#6a4a2a}
 html.dark .tip-d[open]{background:#30241a}
@@ -802,7 +803,7 @@ window.addEventListener('afterprint',()=>{document.querySelectorAll('.tip-d[data
 // ── Przełącznik motywu (jasny/ciemny, zapamiętany w localStorage) ──
 function applyTheme(t){
   document.documentElement.classList.toggle('dark',t==='dark');
-  const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='dark'?'#0c0a09':'#1f1915';
+  const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='dark'?'#0c0a09':'#fbfbfa';
   const b=document.getElementById('themeBtn');if(b)b.textContent=t==='dark'?'☀️':'🌙';
 }
 function toggleTheme(){const t=document.documentElement.classList.contains('dark')?'light':'dark';try{localStorage.setItem('ateny27_theme',t)}catch(e){}applyTheme(t)}

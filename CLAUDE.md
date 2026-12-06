@@ -186,14 +186,15 @@ Jedno zapytanie do Open-Meteo (`fetchWx()`, bez klucza, `timezone` z `TZ`) pobie
 
 ## Wygląd — „Waza attycka"
 
-Kierunek: ceramika attycka. Nagłówek to pas z wazy — czarna glazura, gliniany tytuł, meander nad i pod. Reszta strony jest spokojna: chłodny marmur w tle, białe karty. Fonty: Noto Serif Display (nagłówki, numery — nawiązanie do greckiego Didota) + Commissioner (tekst; krój greckiego projektanta, ma polskie i greckie znaki).
+Kierunek: ceramika attycka. Nagłówek to pas z wazy z meandrem nad i pod: w trybie jasnym jasny (czarny tytuł, meander czarny na glinianym pasie, jak waza czarnofigurowa), w ciemnym czarna glazura z glinianym tytułem i glinianym meandrem. Reszta strony jest spokojna: chłodny marmur w tle, białe karty. Fonty: Noto Serif Display (nagłówki, numery — nawiązanie do greckiego Didota) + Commissioner (tekst; krój greckiego projektanta, ma polskie i greckie znaki).
 
 - Tło strony `--bg` = chłodny marmur `#e9ebec`, karty `--card` `#fbfbfa`. **Nie przechodzimy w kremowe tło** — kremowe tło z terakotą to szablonowy wygląd, glina ma być tylko akcentem.
-- Tokeny w `:root` (tryb ciemny nadpisuje je w `html.dark`): `--glaze` czarna glazura (nagłówek, kafelki), `--clay` glina `#cf7a35` (meander, obwódki kafelków, ornament, tryb TERAZ), `--indigo` błękit egejski (godziny, linki, zakładki — nazwa zmiennej historyczna), `--gold` ochra, `--red` ostrzeżenia i ulewa, `--teal` oliwka (godziny otwarcia `🕐`, odhaczone — nazwa historyczna), `--tint` jasny błękit (pogoda, warianty, akcje), `--r` promień kart.
+- Tokeny w `:root` (tryb ciemny nadpisuje je w `html.dark`): `--glaze` czarna glazura (nagłówek, kafelki), `--clay` glina `#cf7a35` (meander, obwódki kafelków, ornament, tryb TERAZ), `--indigo` błękit egejski (godziny, linki, zakładki — nazwa zmiennej historyczna), `--gold` ochra, `--red` ostrzeżenia i ulewa, `--teal` oliwka (godziny otwarcia `🕐`, odhaczone — nazwa historyczna), `--tint` ciepły kamień (pogoda, warianty, akcje), `--clay-ink` ciemniejsza glina do drobnego tekstu (warianty, badge), `--hdr-*` kolory nagłówka per tryb, `--r` promień kart.
 - Kolory części: `--p1` glazura, `--p2` glina, `--p3` błękit egejski (klasa `.p-N` ustawia `--pc`; `.p-1` ustawia też `--tile-fg` = glina).
 - `.tile` — okrągły kafelek jak moneta, z glinianą obwódką. W trybie jasnym czerwonofigurowy (czarne tło, gliniana cyfra), w ciemnym czarnofigurowy (gliniane tło, czarna cyfra).
-- `.tiles` — fryz z meandrem (wzór SVG w `--tile-img`): w nagłówku na górze i na dole (`.hdr-tiles-b`) oraz pod stopką.
-- Nagłówek `.hdr` jest ciemny w obu trybach. Przy druku `@media print` zdejmuje tło i przełącza teksty na czarne.
+- `.tiles` — fryz z meandrem (wzór SVG w `--tile-img`, osobny w `:root` i `html.dark`): w nagłówku na górze i na dole (`.hdr-tiles-b`) oraz pod stopką.
+- Warianty dnia (`.vsel`, `.vbtn`, `.vbadge`) i notki-akcje (`>!`) są w glinie, nie w błękicie — błękit egejski zostaje dla godzin, linków i pogody.
+- Przy druku `@media print` zdejmuje tło i przełącza teksty na czarne.
 - Oś dnia: romby zamiast kropek, kropkowana linia. Pulsowanie w trybie TERAZ musi zachować `rotate(45deg)` w keyframes.
 - Ikona zakładki Jedzenie to lód w rożku. Ikony zakładek: inline SVG 24×24, obrys `currentColor`.
 - Ikona aplikacji `icon.svg` = sowa Ateny z tetradrachmy (gałązka oliwna, napis ΑΘΕ), ta sama grafika jest inline w nagłówku jako emblemat. PNG (`icon-192`, `icon-512`, `apple-touch-icon` 180) renderowane z niej headless Chrome + `sips`.
