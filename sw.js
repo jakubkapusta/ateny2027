@@ -1,6 +1,6 @@
 /* Service worker — tryb offline dla planu wycieczki Ateny 2027 */
 const CACHE_PREFIX = 'ateny2027-';
-const CACHE = CACHE_PREFIX + 'v1';
+const CACHE = CACHE_PREFIX + 'v2';
 const CORE = [
   './',
   './index.html',

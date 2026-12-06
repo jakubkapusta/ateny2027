@@ -32,7 +32,7 @@ Checklista „spróbowane" (stan w `localStorage['ateny27_food']`).
 GRUPA :: NAZWA | OPIS | OPCJONALNY_MAP_QUERY | OPCJONALNE_LOKALE
 ```
 
-- `GRUPA` — nagłówek grupy. Wygląd bierze się z mapy `FOOD_MON` w JS: `'Na szybko':['skewer','p-1']` — pierwszy element to klucz ikony z `FOOD_ICON` (inline SVG, kreska w `currentColor`), drugi to klasa koloru (`p-1` kobalt, `p-2` terakota, `p-3` oliwka). Nowa grupa bez wpisu dostanie ikonę `plate` i kobalt.
+- `GRUPA` — nagłówek grupy. Wygląd bierze się z mapy `FOOD_MON` w JS: `'Na szybko':['skewer','p-1']` — pierwszy element to klucz ikony z `FOOD_ICON` (inline SVG, kreska w `currentColor`), drugi to klasa koloru (`p-1` glazura, `p-2` glina, `p-3` błękit egejski). Nowa grupa bez wpisu dostanie ikonę `plate` i kobalt.
 - **Nagłówki grup nie używają emoji** — w kolorowym kwadracie wyglądały źle. Wzór to: monoliniowa ikona, tytuł serifem, kropkowana linia jak w karcie menu i licznik po prawej.
 - `OPCJONALNE_LOKALE` — lista `Nazwa @ map query`, rozdzielana `;;` → chipy z linkiem do Google Maps.
 
@@ -51,7 +51,7 @@ Opis dnia — wolny tekst, renderowany jako intro.
 
 - Numer dnia (`Dzień N`) = kotwica `#dN`, klucz w `DAY_IMG`, `DAY_GEO`, `DAY_CITY` i w ciekawostkach (`DN`).
 - 4. pole nagłówka dnia to nocleg → link do mapy. Wyjątki (zwykły tekst): zaczyna się od `Lot` (ikona ✈️) albo zawiera `do ustalenia`.
-- Części: kolor i cyfra rzymska z kolejności (`# ` pierwsza = kobalt, druga = terakota, trzecia = oliwka). Linia `# ` jest wymagana (dni bez części nie trafiają do planu), ale **nagłówek części renderuje się tylko przy ≥2 częściach**. Obecnie jedna część, więc nagłówka nie widać.
+- Części: kolor i cyfra rzymska z kolejności (`# ` pierwsza = glazura, druga = glina, trzecia = błękit egejski). Linia `# ` jest wymagana (dni bez części nie trafiają do planu), ale **nagłówek części renderuje się tylko przy ≥2 częściach**. Obecnie jedna część, więc nagłówka nie widać.
 
 Format punktu harmonogramu: `- CZAS | EMOJI TYTUŁ | OPIS | OPCJONALNY_MAP_QUERY`
 - Map query (po ostatnim `|`) — trafia do linku Google Maps (`maps/search/?api=1&query=...`)
@@ -184,23 +184,23 @@ Jedno zapytanie do Open-Meteo (`fetchWx()`, bez klucza, `timezone` z `TZ`) pobie
 - Horyzont prognozy Open-Meteo to 16 dni — wcześniej pasków po prostu nie ma. Oba elementy mają klasę `noprint`.
 - Gdy pasek się renderuje, `dayMetaLine()` pomija dzienne `☔ X%` (byłoby zdublowane).
 
-## Wygląd — „Maiolica" (odziedziczony po Bari)
+## Wygląd — „Waza attycka"
 
-Wygląd jest na razie przeniesiony 1:1 z planu Bari — kobalt i biel pasują też do Grecji. Kierunek: apulijskie kafle ceramiczne. Kobalt + cytryna na wapiennej bieli, serif Cormorant Garamond (nagłówki, numery) + Jost (tekst).
+Kierunek: ceramika attycka. Nagłówek to pas z wazy — czarna glazura, gliniany tytuł, meander nad i pod. Reszta strony jest spokojna: chłodny marmur w tle, białe karty. Fonty: Noto Serif Display (nagłówki, numery — nawiązanie do greckiego Didota) + Commissioner (tekst; krój greckiego projektanta, ma polskie i greckie znaki).
 
-- Tło strony `--bg` = azzurro `#e7eef7` (blady błękit; białe karty mają się od niego wyraźnie odcinać). Na nim chipy dni w nawigacji mają białe tło — jasnoniebieskie by się zlewały. Boksy notek i hover wierszy liczą szary odcień od `--card`, nie od `--bg`.
-- Tokeny w `:root` (tryb ciemny nadpisuje je w `html.dark`): `--indigo` kobalt (godziny, linki, akcent główny), `--lemon` cytryna (obwódki kafelków, ornament), `--gold` ochra (etykiety, ciekawostki), `--red` terakota (tryb TERAZ, ulewa), `--teal` oliwka (godziny otwarcia `🕐`, odhaczone), `--tint` jasny błękit (pogoda, warianty, akcje), `--r` promień kart.
-- Kolory części: `--p1` kobalt, `--p2` terakota, `--p3` oliwka (klasa `.p-N` ustawia `--pc`).
-- `.tile` — kafelek z cytrynową obwódką: numer dnia, cyfra rzymska części, ikona grupy w Jedzeniu. Kolor tła z `--pc`.
-- `.tiles` — pas kafli (wzór SVG w `--tile-img`) na górze nagłówka i pod stopką.
+- Tło strony `--bg` = chłodny marmur `#e9ebec`, karty `--card` `#fbfbfa`. **Nie przechodzimy w kremowe tło** — kremowe tło z terakotą to szablonowy wygląd, glina ma być tylko akcentem.
+- Tokeny w `:root` (tryb ciemny nadpisuje je w `html.dark`): `--glaze` czarna glazura (nagłówek, kafelki), `--clay` glina `#cf7a35` (meander, obwódki kafelków, ornament, tryb TERAZ), `--indigo` błękit egejski (godziny, linki, zakładki — nazwa zmiennej historyczna), `--gold` ochra, `--red` ostrzeżenia i ulewa, `--teal` oliwka (godziny otwarcia `🕐`, odhaczone — nazwa historyczna), `--tint` jasny błękit (pogoda, warianty, akcje), `--r` promień kart.
+- Kolory części: `--p1` glazura, `--p2` glina, `--p3` błękit egejski (klasa `.p-N` ustawia `--pc`; `.p-1` ustawia też `--tile-fg` = glina).
+- `.tile` — okrągły kafelek jak moneta, z glinianą obwódką. W trybie jasnym czerwonofigurowy (czarne tło, gliniana cyfra), w ciemnym czarnofigurowy (gliniane tło, czarna cyfra).
+- `.tiles` — fryz z meandrem (wzór SVG w `--tile-img`): w nagłówku na górze i na dole (`.hdr-tiles-b`) oraz pod stopką.
+- Nagłówek `.hdr` jest ciemny w obu trybach. Przy druku `@media print` zdejmuje tło i przełącza teksty na czarne.
 - Oś dnia: romby zamiast kropek, kropkowana linia. Pulsowanie w trybie TERAZ musi zachować `rotate(45deg)` w keyframes.
-- **Unikamy motywów japońskich**, które zostały po poprzednim planie: okrągłe „pieczątki"-monogramy, kanji, ostre 2px narożniki, arkusze z liniami „keisen", koncentryczne fale w tle, pionowy tekst.
-- Ikona zakładki Jedzenie to lód w rożku (miski/talerze z makaronem wyglądały jak ramen). Ikony zakładek: inline SVG 24×24, obrys `currentColor`.
-- Ikona aplikacji `icon.svg` = kafel maioliki; PNG (`icon-192`, `icon-512`, `apple-touch-icon` 180) renderowane z niej headless Chrome + `sips`.
+- Ikona zakładki Jedzenie to lód w rożku. Ikony zakładek: inline SVG 24×24, obrys `currentColor`.
+- Ikona aplikacji `icon.svg` = sowa Ateny z tetradrachmy (gałązka oliwna, napis ΑΘΕ), ta sama grafika jest inline w nagłówku jako emblemat. PNG (`icon-192`, `icon-512`, `apple-touch-icon` 180) renderowane z niej headless Chrome + `sips`.
 
 ## Pozostałe funkcje
 
-- **Tryb TERAZ** (`updateNowMode`) — w trakcie wycieczki karta dzisiejszego dnia dostaje cytrynową obwódkę (`.dc-today`) i znaczek `DZIŚ`, bieżący punkt cytrynowe tło i pulsujący romb, a w rogu pigułka „▶ TERAZ" z następnym punktem. Przy starcie strona przewija do bieżącego punktu (przed pierwszym punktem — do początku karty). Styl w kolorach Maioliki (cytryna + kobalt); czerwień/terakota zostaje tylko dla ostrzeżeń pogodowych.
+- **Tryb TERAZ** (`updateNowMode`) — w trakcie wycieczki karta dzisiejszego dnia dostaje glinianą obwódkę (`.dc-today`) i znaczek `DZIŚ`, bieżący punkt gliniane tło i pulsujący romb, a w rogu pigułka „▶ TERAZ" z następnym punktem. Przy starcie strona przewija do bieżącego punktu (przed pierwszym punktem — do początku karty). Styl w kolorach wazy (glina + glazura); czerwień/terakota zostaje tylko dla ostrzeżeń pogodowych.
 - **Podgląd dowolnego momentu:** `index.html?now=2027-01-03T10:50` w adresie (albo `window.__testNow='…';renderPlanTab()` w konsoli).
 - **Odliczanie** w nagłówku (`cdHead`); **3× klik w odliczanie** → easter egg z psem (`img/dog.png`).
 - **Motyw** jasny/ciemny (`ateny27_theme`), **druk/PDF** (rozwija ciekawostki na czas wydruku).
