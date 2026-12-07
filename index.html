@@ -215,10 +215,9 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);padding:20px
 .pdiv .pn{font-family:var(--font-serif);font-weight:600;font-size:1.45em;color:var(--text);line-height:1.1}
 .pdiv::after{content:'';flex:1;height:1px;background:var(--line)}
 .dc{background:var(--card);border-radius:var(--r);margin-bottom:20px;overflow:hidden;border:1.5px solid color-mix(in srgb,var(--pc,var(--indigo)) 22%,var(--border));box-shadow:var(--shadow);scroll-margin-top:60px}
-.day-collage{display:flex;gap:2px;height:104px;background:var(--tint);position:relative}
+.day-collage{display:flex;gap:2px;height:220px;background:var(--tint);position:relative}
 .day-collage img{flex:1 1 0;min-width:0;height:100%;object-fit:cover;display:block;cursor:zoom-in;transition:filter .15s}
 .day-collage img:hover{filter:brightness(1.06)}
-.day-collage.single{height:220px}
 .dh{display:flex;align-items:center;gap:15px;padding:14px 18px;border-bottom:1px solid var(--border)}
 .dh .tile{width:40px;height:40px;font-size:1.5em}
 .dh .dt{flex:1;min-width:0}
@@ -250,7 +249,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);padding:20px
 .hrs{color:var(--teal);font-weight:500}
 .ft{text-align:center;margin-top:36px;font-size:.78em;color:var(--muted);line-height:1.6}
 .ft-tiles{margin:22px -20px -20px}
-@media(max-width:520px){body{padding:12px}.hdr{margin:-12px -12px 0}.ft-tiles{margin:22px -12px -12px}.hdr h1{font-size:1.95em}.tab{font-size:.74em;padding:9px 3px}.dh{padding:12px 13px}.day-collage{height:82px}.day-collage.single{height:160px}.db{padding:13px 14px}.sr{grid-template-columns:40px 14px 1fr}.sch::before{left:54px}.wxs{padding:9px 13px 7px}.wxs-bars{gap:2px}.wxs.dry{padding:7px 13px}.wxs-b{height:28px}.dnt-i{padding:7px 10px;gap:7px;grid-template-columns:19px minmax(0,1fr)}}
+@media(max-width:520px){body{padding:12px}.hdr{margin:-12px -12px 0}.ft-tiles{margin:22px -12px -12px}.hdr h1{font-size:1.95em}.tab{font-size:.74em;padding:9px 3px}.dh{padding:12px 13px}.day-collage{height:160px}.db{padding:13px 14px}.sr{grid-template-columns:40px 14px 1fr}.sch::before{left:54px}.wxs{padding:9px 13px 7px}.wxs-bars{gap:2px}.wxs.dry{padding:7px 13px}.wxs-b{height:28px}.dnt-i{padding:7px 10px;gap:7px;grid-template-columns:19px minmax(0,1fr)}}
 /* ── Jedzenie — karty z checkboxami ── */
 .ck-top{display:flex;align-items:center;gap:12px;margin:2px 0 18px}
 .ck-bar{flex:1;height:8px;border-radius:99px;background:var(--tint);overflow:hidden}
