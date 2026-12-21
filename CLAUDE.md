@@ -185,21 +185,22 @@ Jedno zapytanie do Open-Meteo (`fetchWx()`, bez klucza, `timezone` z `TZ`) pobie
 - Horyzont prognozy Open-Meteo to 16 dni — wcześniej pasków po prostu nie ma. Oba elementy mają klasę `noprint`.
 - Gdy pasek się renderuje, `dayMetaLine()` pomija dzienne `☔ X%` (byłoby zdublowane).
 
-## Wygląd — „Waza attycka", wersja spokojna
+## Wygląd — „Waza attycka": fryz i kolory dni
 
-Zasada: **jedna płaszczyzna, jeden ornament, jeden akcent.** Bez kart, ramek, cieni i kolorowych emoji. Zanim coś dodasz, sprawdź, czy nie wystarczy odstęp albo cienka linia `--line`.
+Zasada: **charakter niosą dwa miejsca — fryz w nagłówku i kolorowe pole tytułu dnia. Reszta jest spokojna**: bez kart, ramek, cieni i kolorowych emoji. (Wersja bez koloru była dla użytkownika za nudna, wersja z ozdobami wszędzie — za ciężka.) Zanim coś dodasz, sprawdź, czy nie wystarczy odstęp albo cienka linia `--line`.
 
-- **Ornament:** jeden meander rysowany kreską pod nagłówkiem (`.meander`, maska SVG w kolorze `--clay`). Nie powtarzamy go w stopce ani między dniami.
+- **Fryz:** `#frieze` nad meandrem, figury z tablicy `FIG` (sylwetki SVG stojące na linii y=100; klasy `F`/`FL` = figura, `C`/`CL` = nacięcia w kolorze tła, `E`/`P` = oko). Tryb jasny jest czarnofigurowy (czarne na glinie), ciemny czerwonofigurowy (glina na czerni). Meander tylko tutaj.
+- **Pole dnia** (`.dh`): kolor z klasy `.d-N` (`--dc` pole, `--di` litera i figura, `--clay-ink` ikony i akcenty w tekście tego dnia, osobno dla `html.dark`), figury z `DAY_FIG`. D1 wino, D2 glina, D3 oliwka, D4 ochra, D5 czerń. Nowy dzień = nowa klasa `.d-N` i wpis w `DAY_FIG`.
 - **Fonty:** Noto Serif Display 400 tylko w dużych rozmiarach (tytuł, tytuły dni, grupy jedzenia, warianty, numery dni) — w małym stopniu cienkie kreski znikają. Reszta to Commissioner 400/500.
-- **Kolory:** `--bg` ciepły kamień `#ece2d8` (szaro-beżowy pod brązy; nie idziemy w żółty krem), `--clay` glina na linie i zaznaczenia, `--clay-ink` ciemniejsza glina do tekstu i ikon osi, `--olive` tylko odhaczone jedzenie, `--rain` niebieski tylko deszcz, `--red` tylko ulewa. Tryb ciemny nadpisuje tokeny w `html.dark` (czarna glazura, gliniany tytuł).
-- **Nagłówek:** sowa, tytuł „Ateny" wpisany w HTML, greka z rokiem, podtytuł z META i odliczanie. W trybie jasnym jest jasny.
-- **Nawigacja dni** (`.day-nav`): dzień tygodnia i data z nagłówka dnia; `spyDays()` podkreśla dzień widoczny na ekranie, `.today` oznacza dzisiejszy.
+- **Kolory:** `--bg` ciepły kamień `#ece2d8` (szaro-beżowy pod brązy; nie idziemy w żółty krem), `--clay` glina na zaznaczenia, `--clay-ink` akcent tekstu i ikon (w dniach nadpisany kolorem dnia), `--olive` tylko odhaczone jedzenie, `--rain` niebieski tylko deszcz, `--red` tylko ulewa. Tryb ciemny nadpisuje tokeny w `html.dark` (czarna glazura).
+- **Nagłówek:** tytuł „Ateny" i greka z rokiem wpisane w HTML, podtytuł z META i odliczanie. `theme-color` = kolor nagłówka (glina / czerń).
+- **Nawigacja dni** (`.day-nav`): dzień tygodnia i data z nagłówka dnia; każdy dzień ma pasek w swoim kolorze, `spyDays()` wypełnia dzień widoczny na ekranie, `.today` podkreśla dzisiejszy.
 - **Oś dnia:** ikona punktu siedzi na cienkiej linii (`.si`), obok godzina i tytuł, opis pod spodem na pełną szerokość.
 - **Ciekawostki i notki:** wiersz z plusem (`.pm`), bez tła i obwódek.
 - **Telefon:** zdjęcia dni na całą szerokość ekranu; od 700 px w kolumnie 760 px.
 - Ikony zakładek: inline SVG 24×24, obrys `currentColor`. Jedzenie to lód w rożku.
 - Przy druku `@media print` przełącza tokeny na czerń i biel.
-- Ikona aplikacji `icon.svg` = sowa Ateny z bliska (czarna sowa na glinie, kremowe oczy), ta sama grafika jest inline w nagłówku. PNG (`icon-192`, `icon-512`, `apple-touch-icon` 180) renderowane z niej headless Chrome + `sips`. `icon-maskable-512.png` to ta sama sowa w skali 0,84 od dolnej krawędzi, żeby okrągła maska Androida nie ucięła uszu.
+- Ikona aplikacji `icon.svg` = sowa Ateny z bliska (czarna sowa na glinie, kremowe oczy), ta sama sowa stoi we fryzie (`FIG.owl`). PNG (`icon-192`, `icon-512`, `apple-touch-icon` 180) renderowane z niej headless Chrome + `sips`. `icon-maskable-512.png` to ta sama sowa w skali 0,84 od dolnej krawędzi, żeby okrągła maska Androida nie ucięła uszu.
 
 ## Pozostałe funkcje
 

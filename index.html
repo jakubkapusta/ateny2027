@@ -6,7 +6,7 @@
 <title>Ateny 2027</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,400;0,500;1,400&family=Commissioner:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="manifest" href="./manifest.webmanifest">
-<meta name="theme-color" content="#ece2d8">
+<meta name="theme-color" content="#cf7a35">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -178,9 +178,9 @@ D5 | 8:30 | 🎭 | Krzyż w morzu | 6 stycznia w portach całej Grecji kapłan w
 </script>
 
 <style>
-/* Zasada: jedna płaszczyzna, jeden ornament (meander pod nagłówkiem), jeden akcent (glina). Bez ramek, kart i cieni. */
-:root{--bg:#ece2d8;--tint:#e0d2c5;--text:#221d19;--muted:#675c52;--line:#d2c3b5;--clay:#cf7a35;--clay-ink:#9c4b1a;--glaze:#1f1915;--hdr-h1:var(--glaze);--olive:#56662a;--rain:#1b5a85;--red:#b23a24;--wx0:#c9bcab;--pad:20px;--font:'Commissioner',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--font-serif:'Noto Serif Display',Georgia,'Times New Roman',serif}
-html.dark{color-scheme:dark;--bg:#161210;--tint:#2a211b;--text:#eee6dc;--muted:#a99e92;--line:#3a3029;--clay:#e08b4c;--clay-ink:#e8a065;--glaze:#0c0a09;--hdr-h1:var(--clay);--olive:#adb86e;--rain:#86b8dc;--red:#e07a5c;--wx0:#54493f}
+/* Zasada: jedna płaszczyzna, fryz w nagłówku, a w dniach jedno kolorowe pole z figurą. Reszta spokojna: bez ramek, kart i cieni. */
+:root{--bg:#ece2d8;--tint:#e0d2c5;--text:#221d19;--muted:#675c52;--line:#d2c3b5;--clay:#cf7a35;--clay-ink:#9c4b1a;--glaze:#1f1915;--olive:#56662a;--rain:#1b5a85;--red:#b23a24;--wx0:#c9bcab;--pad:20px;--font:'Commissioner',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--font-serif:'Noto Serif Display',Georgia,'Times New Roman',serif}
+html.dark{color-scheme:dark;--bg:#161210;--tint:#2a211b;--text:#eee6dc;--muted:#a99e92;--line:#3a3029;--clay:#e08b4c;--clay-ink:#e8a065;--glaze:#0c0a09;--olive:#adb86e;--rain:#86b8dc;--red:#e07a5c;--wx0:#54493f}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{font-family:var(--font);font-size:16px;line-height:1.55;background:var(--bg);color:var(--text);min-height:100vh;font-variant-numeric:lining-nums;padding-bottom:40px}
@@ -191,19 +191,38 @@ summary::-webkit-details-marker{display:none}
 :focus-visible{outline:2px solid var(--clay);outline-offset:3px;border-radius:3px}
 /* Ikony: jedna kreska, 24×24, kolor z tekstu */
 .i{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;display:inline-block;vertical-align:-.25em}
-/* ── Nagłówek ── */
-.hdr{padding-top:max(22px,env(safe-area-inset-top))}
-.hdr-top{display:flex;align-items:center;justify-content:space-between}
-.emblem{width:44px;height:44px;border-radius:50%;overflow:hidden;line-height:0}
-.emblem svg{width:100%;height:100%}
-.theme-btn{width:44px;height:44px;margin-right:-11px;display:grid;place-items:center;color:var(--muted);font-size:1.05em}
-.theme-btn:hover{color:var(--text)}
-.hdr h1{font-family:var(--font-serif);font-weight:400;font-size:clamp(4.4rem,21vw,7rem);line-height:.95;letter-spacing:-.02em;color:var(--hdr-h1);margin:20px 0 0 -.04em}
-.hdr .it{font-family:var(--font-serif);font-style:italic;font-size:1.6rem;line-height:1.2;color:var(--clay-ink);margin-top:14px}
-.hdr-info{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 20px;margin-top:20px;font-size:.95rem;color:var(--muted)}
-.cd-head{color:var(--text);font-weight:500;cursor:pointer;user-select:none}
-/* Meander: maska, więc kolor bierze się z tokenu w obu trybach */
-.meander{height:14px;margin-top:22px;background:var(--clay);-webkit-mask:var(--mnd) repeat-x left center/14px 14px;mask:var(--mnd) repeat-x left center/14px 14px;--mnd:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M0 18H20M16 18V2.5H4V13.5H11.5V7H8' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='square'/%3E%3C/svg%3E")}
+/* ── Figury ── */
+.fig{display:block;overflow:visible}
+.fig .F{fill:currentColor}.fig .FL{fill:none;stroke:currentColor;stroke-width:3.5}
+.fig .C{fill:var(--cut)}.fig .CL{fill:none;stroke:var(--cut);stroke-width:2.4}
+.fig .E{fill:var(--eye,#f2eae1)}.fig .P{fill:var(--pup,#1f1915)}
+/* ── Nagłówek: pas z wazy. Jasny = czarnofigurowy, ciemny = czerwonofigurowy ── */
+.hdr{--hb:#cf7a35;--hf:#1f1915;--cut:var(--hb);background:var(--hb);color:var(--hf);padding-top:max(20px,env(safe-area-inset-top))}
+html.dark .hdr{--hb:#0c0a09;--hf:#dd8646}
+.hdr .wrap{position:relative}
+.theme-btn{position:absolute;top:0;right:calc(var(--pad) - 11px);width:44px;height:44px;display:grid;place-items:center;font-size:1.05em}
+.hdr h1{font-family:var(--font-serif);font-weight:400;font-size:clamp(5.4rem,26vw,8.4rem);line-height:.95;letter-spacing:-.02em;margin-left:-.04em}
+.hdr .it{font-family:var(--font-serif);font-style:italic;font-size:1.6rem;line-height:1.2;margin-top:18px}
+.hdr-info{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 20px;margin-top:16px;font-size:.95rem}
+.cd-head{font-weight:600;cursor:pointer;user-select:none}
+.frieze{max-width:760px;margin:26px auto 0;padding:0 14px}
+.frieze .fig{width:100%;height:auto}
+/* Meander: maska, więc kolor bierze się z tokenów */
+.meander{height:22px;background:var(--hf);position:relative}
+html.dark .meander{background:none;border-top:2px solid var(--hf)}
+.meander::after{content:'';position:absolute;inset:4px 0;background:var(--hb);--mnd:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M0 18H20M16 18V2.5H4V13.5H11.5V7H8' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='square'/%3E%3C/svg%3E");-webkit-mask:var(--mnd) repeat-x left center/14px 14px;mask:var(--mnd) repeat-x left center/14px 14px}
+html.dark .meander::after{background:var(--hf)}
+/* ── Kolory dni: --dc pole, --di litera i figura na polu, --clay-ink ikony i akcenty w tekście dnia ── */
+.d-1{--dc:#4a1f2e;--di:#f3dfcf;--clay-ink:#7a2f47}
+.d-2{--dc:#b9501f;--di:#fff1e3;--clay-ink:#9c431a}
+.d-3{--dc:#525b25;--di:#f3eed8;--clay-ink:#525b25}
+.d-4{--dc:#dfa53c;--di:#1f1915;--clay-ink:#7d530b}
+.d-5{--dc:#1f1915;--di:#e08b4c;--clay-ink:#5a4636}
+html.dark .d-1{--dc:#5a2638;--clay-ink:#dc9fb2}
+html.dark .d-2{--dc:#a9481b;--clay-ink:#e8a065}
+html.dark .d-3{--clay-ink:#b7c27c}
+html.dark .d-4{--dc:#d39a35;--clay-ink:#e5b458}
+html.dark .d-5{--dc:#33271f;--clay-ink:#d3bda7}
 /* ── Zakładki ── */
 .tabs{display:flex;gap:28px;padding-top:12px}
 .tab{display:flex;align-items:center;gap:8px;min-height:44px;color:var(--muted);user-select:none;text-decoration:underline transparent;text-decoration-thickness:1.5px;text-underline-offset:8px;transition:color .15s}
@@ -213,22 +232,24 @@ summary::-webkit-details-marker{display:none}
 .pnl{display:none}
 .pnl.on{display:block}
 /* ── Nawigacja dni ── */
-.day-nav{position:sticky;top:0;z-index:10;display:flex;margin:4px calc(var(--pad)*-1) 0;padding:max(6px,env(safe-area-inset-top)) var(--pad) 0;background:var(--bg);border-bottom:1px solid var(--line)}
-.day-nav a{flex:1;text-align:center;text-decoration:none;color:var(--muted);padding:4px 0 7px;margin-bottom:-1px;border-bottom:2px solid transparent;transition:color .15s}
+.day-nav{position:sticky;top:0;z-index:10;display:flex;margin:4px calc(var(--pad)*-1) 0;padding-top:env(safe-area-inset-top);background:var(--bg)}
+.day-nav a{flex:1;text-align:center;text-decoration:none;color:var(--muted);padding:5px 0 9px;box-shadow:inset 0 -4px 0 var(--dc);}
 .day-nav a span{display:block;font-size:.75rem;line-height:1.3}
 .day-nav a b{display:block;font-family:var(--font-serif);font-weight:500;font-size:1.35rem;line-height:1.15}
 .day-nav a:hover{color:var(--text)}
-.day-nav a.on{color:var(--text);border-bottom-color:var(--clay)}
-.day-nav a.today span{color:var(--clay-ink);font-weight:600}
+.day-nav a.on{background:var(--dc);color:var(--di)}
+.day-nav a.today span{font-weight:700;text-decoration:underline;text-underline-offset:2px}
 /* ── Dzień ── */
 .dc{scroll-margin-top:58px;padding-bottom:72px}
-.dc.nophoto{padding-top:8px}
 .day-collage{display:flex;gap:3px;height:250px;margin:0 calc(var(--pad)*-1)}
 .day-collage img{flex:1 1 0;min-width:0;height:100%;object-fit:cover;display:block;cursor:zoom-in}
 html.dark .day-collage img{filter:brightness(.88)}
-.dh{padding-top:26px}
+.dh{margin:0 calc(var(--pad)*-1);padding:24px var(--pad) 0;background:var(--dc);color:var(--di);--cut:var(--dc);--eye:var(--dc);--pup:var(--di)}
+.dfoot{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-top:14px}
+.dfoot .dd{flex-direction:column;padding-bottom:20px}
+.dfoot .fig{height:96px;width:auto;flex:none}
 .dn{font-family:var(--font-serif);font-weight:400;font-size:2.15rem;line-height:1.12;letter-spacing:-.01em;text-wrap:balance}
-.dd{display:flex;flex-wrap:wrap;gap:2px 16px;margin-top:10px;font-size:.88rem;color:var(--muted)}
+.dd{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:.92rem}
 .dd .i{margin-right:4px}
 .ds{margin-top:18px;font-size:1.06rem;line-height:1.6;max-width:64ch;text-wrap:pretty}
 .tbd .ds{color:var(--muted)}
@@ -249,7 +270,7 @@ html.dark .day-collage img{filter:brightness(.88)}
 .vsel-btns{display:flex;gap:26px;margin-top:8px;border-bottom:1px solid var(--line)}
 .vbtn{padding:8px 0 9px;margin-bottom:-1px;border-bottom:2px solid transparent;font-family:var(--font-serif);font-size:1.5rem;line-height:1.2;color:var(--muted);transition:color .15s}
 .vbtn:hover{color:var(--text)}
-.vbtn.on{color:var(--text);border-bottom-color:var(--clay)}
+.vbtn.on{color:var(--text);border-bottom-color:var(--clay-ink)}
 .vbtn i{font-style:normal;color:var(--clay-ink);margin-right:8px}
 .vsel-d{margin-top:14px;font-size:.95rem;color:var(--muted);max-width:66ch}
 .vsel-d b{color:var(--text);font-weight:500}
@@ -277,7 +298,7 @@ html.dark .day-collage img{filter:brightness(.88)}
 .tip-s .pm{color:var(--clay-ink)}
 .tip-b{padding:2px 0 8px;max-width:66ch}
 /* ── Tryb „TERAZ" ── */
-.today-pill{font-family:var(--font);font-size:.95rem;letter-spacing:0;color:var(--clay-ink);font-weight:500;margin-left:10px;white-space:nowrap}
+.today-pill{font-family:var(--font);font-size:.95rem;letter-spacing:0;font-weight:500;margin-left:10px;white-space:nowrap}
 .sr-past{opacity:.5}
 .sr-now::before{content:'';position:absolute;inset:-9px -12px 12px;border-radius:6px;background:var(--tint);z-index:0}
 .sr-now>*{position:relative;z-index:1}
@@ -345,16 +366,19 @@ html.dark .now-pill{background:#2e241d}
 .foot{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
 .print-btn{font-size:.88rem;color:var(--muted);text-decoration:underline var(--line);text-underline-offset:4px}
 .print-btn:hover{color:var(--text)}
-@media(min-width:700px){.day-collage{height:380px;margin:0}.day-nav{margin-left:0;margin-right:0;padding-left:0;padding-right:0}.dn{font-size:2.7rem}.hdr .it{margin-top:26px}.dh{padding-top:32px}.dc{padding-bottom:96px}.day-collage{margin-top:20px}}
+@media(min-width:700px){.day-collage{height:380px;margin:0}.day-nav{margin-left:0;margin-right:0}.dn{font-size:2.7rem}.hdr .it{margin-top:28px}.dh{margin:0;padding:30px 30px 0}.dfoot .fig{height:128px}.dc{padding-bottom:96px}.dc.nophoto{padding-top:20px}.day-collage{margin-top:20px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.dog-egg,.dog-egg img{animation-duration:.01s!important}}
 /* ── Druk / PDF ── */
 @media print{
-  :root,html.dark{--bg:#fff;--text:#000;--muted:#333;--clay-ink:#000;--hdr-h1:#000;--line:#bbb;--tint:#fff}
+  :root,html.dark{--bg:#fff;--text:#000;--muted:#333;--clay-ink:#000;--line:#bbb;--tint:#fff}
   body{font-size:10.5pt;padding:0}
-  .tabs,.day-nav,.noprint,.day-collage,.img-credits,.meander,.pm{display:none!important}
+  .tabs,.day-nav,.noprint,.day-collage,.img-credits,.meander,.frieze,.fig,.pm{display:none!important}
   .wrap,.pnl{max-width:none;padding:0}
   .pnl{display:block!important}
   .pnl#pfood{page-break-before:always}
+  .hdr,.dh{background:none!important;color:#000!important;padding-left:0;padding-right:0;margin-left:0;margin-right:0}
+  .dfoot .dd{flex-direction:row;padding:0}
+  .dc,.d-5{--clay-ink:#000!important}
   .hdr h1{font-size:34pt}
   .dc{padding-bottom:20pt}
   .sr,.dnt-i,.tip-d,.vsel{break-inside:avoid}
@@ -375,11 +399,12 @@ html.dark .now-pill{background:#2e241d}
 
 <header class="hdr">
   <div class="wrap">
-    <div class="hdr-top"><span class="emblem"><svg viewBox="0 0 512 512" width="50" height="50" aria-hidden="true"><rect width="512" height="512" fill="#cf7a35"/><path fill="#1f1915" d="M72 512V236C72 186 62 128 84 78 132 88 172 106 202 130Q256 116 310 130C340 106 380 88 428 78 450 128 440 186 440 236V512Z"/><circle cx="172" cy="236" r="78" fill="#f2eae1"/><circle cx="340" cy="236" r="78" fill="#f2eae1"/><circle cx="180" cy="236" r="44" fill="#1f1915"/><circle cx="332" cy="236" r="44" fill="#1f1915"/><circle cx="196" cy="220" r="12" fill="#f2eae1"/><circle cx="348" cy="220" r="12" fill="#f2eae1"/><path fill="#cf7a35" d="M256 262 226 306 256 368 286 306Z"/><g fill="none" stroke="#cf7a35" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><path d="M166 410l30 22 30-22"/><path d="M286 410l30 22 30-22"/><path d="M106 446l30 22 30-22"/><path d="M226 446l30 22 30-22"/><path d="M346 446l30 22 30-22"/><path d="M166 482l30 22 30-22"/><path d="M286 482l30 22 30-22"/></g></svg></span><button class="theme-btn noprint" id="themeBtn" onclick="toggleTheme()" title="Przełącz tryb jasny/ciemny" aria-label="Przełącz motyw"></button></div>
+    <button class="theme-btn noprint" id="themeBtn" onclick="toggleTheme()" title="Przełącz tryb jasny/ciemny" aria-label="Przełącz motyw"></button>
     <h1>Ateny</h1>
     <div class="it" lang="el">Αθήνα, Ιανουάριος 2027</div>
     <div class="hdr-info"><span id="subtitle"></span><span class="cd-head" id="cdHead"></span></div>
   </div>
+  <div class="frieze" id="frieze"></div>
   <div class="meander"></div>
 </header>
 <div class="tabs wrap" role="tablist">
@@ -515,6 +540,20 @@ const EMO={'🛫':'plane','🛬':'plane','✈':'plane','🛄':'bag','🧳':'bag'
 function ico(k){return `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICO[k]||ICO.dot}</svg>`}
 // „🚕 Tytuł" → {k:'taxi', t:'Tytuł'}
 function splitEmo(s){const m=/^(\p{Extended_Pictographic})\uFE0F?\s*/u.exec(s||'');return m?{k:EMO[m[1]]||'dot',t:s.slice(m[0].length)}:{k:'dot',t:s||''}}
+// ── Figury z wazy (fryz w nagłówku, pola dni) ── stoją na linii y=100; F = kolor figury (currentColor), C = nacięcia (--cut, kolor tła pola)
+const FIG={
+  owl:[84,'<path class="F" d="M8 100V52C8 40 5 28 10 18 20 20 28 24 34 29Q42 26 50 29C56 24 64 20 74 18 79 28 76 40 76 52V100Z"/><circle class="E" cx="29" cy="48" r="14"/><circle class="E" cx="55" cy="48" r="14"/><circle class="P" cx="31" cy="48" r="7"/><circle class="P" cx="53" cy="48" r="7"/><path class="C" d="M42 53 36 62 42 73 48 62Z"/><path class="CL" d="M20 82l7 5 7-5M50 82l7 5 7-5M35 90l7 5 7-5"/>'],
+  temple:[120,'<path class="F" d="M0 40 60 12 120 40ZM4 43H116V49H4ZM0 94H120V100H0ZM10 52h11l1 40H9ZM32 52h11l1 40H31ZM54 52h11l1 40H53ZM76 52h11l1 40H75ZM98 52h11l1 40H97Z"/><path class="C" d="M60 19 36 33H84Z"/><circle class="F" cx="60" cy="28" r="4"/>'],
+  ship:[142,'<path class="F" d="M4 66C16 78 26 80 40 80H112C126 80 134 70 134 48 140 58 142 74 132 88 126 96 116 98 104 98H40C22 98 10 86 4 66ZM34 16H106C112 34 110 48 104 60H36C42 46 42 32 34 16ZM68 10h4v72h-4Z"/><path class="CL" d="M52 18c5 14 5 28 1 40M88 18c5 14 4 28 0 40"/><circle class="E" cx="24" cy="84" r="5"/><circle class="P" cx="24" cy="84" r="2.2"/><path class="FL" d="M50 88 43 100M66 88 59 100M82 88 75 100M98 88 91 100"/>'],
+  amphora:[64,'<path class="F" d="M20 12H44V18H40V32C54 38 60 48 60 58 60 76 46 86 41 95H46V100H18V95H23C18 86 4 76 4 58 4 48 10 38 24 32V18H20Z"/><path class="FL" d="M23 22C8 18 4 30 11 42M41 22C56 18 60 30 53 42"/><path class="CL" d="M5 54H59M6 67H58M9 63l5-6 5 6 5-6 5 6 5-6 5 6 5-6 5 6 5-6"/>'],
+  olive:[48,'<path class="FL" d="M23 100C25 70 22 45 27 14"/><path class="F" d="M24 80C8 80 2 70 0 62 14 62 22 68 24 80ZM25 74C40 72 46 62 47 54 34 56 26 62 25 74ZM24 58C10 56 6 46 6 38 18 40 24 46 24 58ZM25 50C38 48 44 38 44 30 32 32 26 40 25 50ZM26 34C16 32 12 22 14 14 24 18 27 24 26 34ZM27 26C28 16 32 8 40 4 42 14 36 22 27 26Z"/>'],
+  fish:[112,'<path class="F" d="M6 78C24 56 62 52 90 76L110 60C106 74 106 84 110 98L90 84C62 106 24 102 6 78Z"/><circle class="E" cx="24" cy="76" r="4.500"/><circle class="P" cx="24" cy="76" r="2"/><path class="CL" d="M40 62c7 10 7 22 0 32M54 66c5 8 5 17 0 25M68 70c3 5 3 12 0 18"/>'],
+  bird:[120,'<path class="F" d="M2 48C8 40 18 38 27 43 34 22 52 8 78 4 68 16 62 28 60 42 78 46 94 58 118 62 100 66 90 66 80 64 92 72 100 80 106 92 84 86 66 76 54 64 36 66 20 60 14 50Z"/><circle class="E" cx="17" cy="46" r="3"/><path class="CL" d="M40 40C46 28 54 18 66 11M48 42C52 32 57 24 64 17"/>']
+};
+// fig(['owl','olive']) → jeden SVG, figury obok siebie
+function fig(names,gap){let x=0,h='';names.forEach(n=>{const f=FIG[n];if(!f)return;h+=`<g transform="translate(${x} 0)">${f[1]}</g>`;x+=f[0]+(gap||16)});return `<svg class="fig" viewBox="0 0 ${x-(gap||16)} 101" aria-hidden="true">${h}</svg>`}
+// Figury dnia; brak wpisu = samo kolorowe pole. Kolory dni: --dc/--di w CSS (.d-N)
+const DAY_FIG={1:['owl','olive'],2:['temple'],3:['ship'],4:['olive','amphora'],5:['bird']};
 function mapUrl(q){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)}
 function mapChip(mq,label){return `<a class="mchip" href="${mapUrl(mq)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${PIN_SVG}${label||'mapa'}</a>`}
 
@@ -700,6 +739,7 @@ function dayMetaLine(dnum){
   if(wx&&wx.pp!=null&&!wxHours(n))h+=`<span title="Szansa opadów">${ico('drop')}${Math.round(wx.pp)}%</span>`; // przy pasku godzinowym byłoby zdublowane
   return h;
 }
+document.getElementById('frieze').innerHTML=fig(['olive','temple','owl','ship','amphora'],22);
 function renderPlanTab(){
   let h1='',nav='<nav class="day-nav noprint" aria-label="Dni">';
   D.parts.forEach(part=>{
@@ -708,13 +748,13 @@ function renderPlanTab(){
     if(D.parts.length>1)h1+=`<div class="pdiv">${esc(pm?pm[1]:part.title)}</div>`;
     part.days.forEach(od=>{
       const dnum=String(dayNumOf(od)),anchor='d'+dnum;
-      const wd=od.ds.split(' ');nav+=`<a href="#${anchor}" data-d="${dnum}" aria-label="Dzień ${dnum}, ${esc(od.ds)}"><span>${esc(wd[0])}</span><b>${esc((wd[1]||dnum).split('.')[0])}</b></a>`;
+      const wd=od.ds.split(' ');nav+=`<a class="d-${dnum}" href="#${anchor}" data-d="${dnum}" aria-label="Dzień ${dnum}, ${esc(od.ds)}"><span>${esc(wd[0])}</span><b>${esc((wd[1]||dnum).split('.')[0])}</b></a>`;
       const vrs=od.vr||[],act=activeVariant(dnum,vrs);
       const rows=vrs.length?od.sc.filter(s=>!s.v||act==='ALL'||s.v===act):od.sc;
       const has=rows.length>0,tbd=has?'':'tbd',dtitle=od.ts||od.lb;
       const dimgs=(DAY_IMG[+dnum]||[]).map((im,ix)=>({im,ix})).filter(o=>!o.im.v||act==='ALL'||o.im.v===act);
       const collage=dimgs.length?`<div class="day-collage">${dimgs.map(({im,ix})=>`<img src="${im.f}"${im.pos?` style="object-position:${esc(im.pos)}"`:''} alt="${esc(im.t)}" title="${esc(im.t)}" loading="lazy" onclick="openPhoto(${+dnum},${ix})">`).join('')}</div>`:'';
-      h1+=`<section class="dc${collage?'':' nophoto'}" id="${anchor}">${collage}<div class="dh"><h2 class="dn">${esc(dtitle)}</h2><div class="dd"><span>${esc(od.lb)}, ${esc(od.ds)}</span>${dayMetaLine(dnum)}</div></div>${dayWxStrip(dnum)}<div class="db ${tbd}"><p class="ds">${esc(od.sm)}</p>${dayNotes(od)}`;
+      h1+=`<section class="dc d-${dnum}${collage?'':' nophoto'}" id="${anchor}">${collage}<div class="dh"><h2 class="dn">${esc(dtitle)}</h2><div class="dfoot"><div class="dd"><span>${esc(od.lb)}, ${esc(od.ds)}</span>${dayMetaLine(dnum)}</div>${DAY_FIG[+dnum]?fig(DAY_FIG[+dnum]):''}</div></div>${dayWxStrip(dnum)}<div class="db ${tbd}"><p class="ds">${esc(od.sm)}</p>${dayNotes(od)}`;
       if(vrs.length)h1+=variantBar(dnum,od,act);
       if(has){
         h1+='<div class="sch">';
@@ -831,7 +871,7 @@ window.addEventListener('afterprint',()=>{document.querySelectorAll('details[dat
 // ── Przełącznik motywu (jasny/ciemny, zapamiętany w localStorage) ──
 function applyTheme(t){
   document.documentElement.classList.toggle('dark',t==='dark');
-  const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='dark'?'#161210':'#ece2d8';
+  const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='dark'?'#0c0a09':'#cf7a35';
   const b=document.getElementById('themeBtn');if(b)b.innerHTML=ico(t==='dark'?'sun':'moon');
 }
 function toggleTheme(){const t=document.documentElement.classList.contains('dark')?'light':'dark';try{localStorage.setItem('ateny27_theme',t)}catch(e){}applyTheme(t)}
