@@ -194,11 +194,11 @@ Kierunek: ceramika attycka. Nagłówek to pas z wazy z meandrem nad i pod: w try
 - Kolory części: `--p1` glazura, `--p2` glina, `--p3` błękit egejski (klasa `.p-N` ustawia `--pc`; `.p-1` ustawia też `--tile-fg` = glina).
 - `.tile` — okrągły kafelek jak moneta, z glinianą obwódką. W trybie jasnym czerwonofigurowy (czarne tło, gliniana cyfra), w ciemnym czarnofigurowy (gliniane tło, czarna cyfra).
 - `.tiles` — fryz z meandrem (wzór SVG w `--tile-img`, osobny w `:root` i `html.dark`): w nagłówku na górze i na dole (`.hdr-tiles-b`) oraz pod stopką.
-- Warianty dnia (`.vsel`, `.vbtn`, `.vbadge`) i notki-akcje (`>!`) są w glinie, nie w błękicie — błękit egejski zostaje dla godzin, linków i pogody.
+- Warianty dnia (`.vsel`, `.vbtn`, `.vbadge`) i notki-akcje (`>!`) są w glinie, nie w błękicie — błękit egejski zostaje tylko dla deszczu i grupy „Z morza”.
 - Przy druku `@media print` zdejmuje tło i przełącza teksty na czarne.
 - Oś dnia: romby zamiast kropek, kropkowana linia. Pulsowanie w trybie TERAZ musi zachować `rotate(45deg)` w keyframes.
 - Ikona zakładki Jedzenie to lód w rożku. Ikony zakładek: inline SVG 24×24, obrys `currentColor`.
-- Ikona aplikacji `icon.svg` = sowa Ateny z tetradrachmy (gałązka oliwna, napis ΑΘΕ), ta sama grafika jest inline w nagłówku jako emblemat. PNG (`icon-192`, `icon-512`, `apple-touch-icon` 180) renderowane z niej headless Chrome + `sips`.
+- Ikona aplikacji `icon.svg` = sowa Ateny z bliska (czarna sowa na glinie, kremowe oczy), ta sama grafika jest inline w nagłówku jako emblemat. PNG (`icon-192`, `icon-512`, `apple-touch-icon` 180) renderowane z niej headless Chrome + `sips`. `icon-maskable-512.png` to ta sama sowa w skali 0,84 od dolnej krawędzi, żeby okrągła maska Androida nie ucięła uszu.
 
 ## Pozostałe funkcje
 
