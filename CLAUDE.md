@@ -18,7 +18,7 @@ Sekcje rozdzielone nagłówkami `###`: `META`, `JEDZENIE`, `PLAN`, `CIEKAWOSTKI`
 
 ```
 title: Ateny 2027
-subtitle: 3 osoby · 2.01 → 6.01 · 5 dni w Atenach
+subtitle: 2–6 stycznia, 3 osoby
 updated: grudzień 2026
 start: 2027-01-02        ← data DNIA 1 (nie ma dnia 0)
 ```
@@ -33,8 +33,7 @@ Checklista „spróbowane" (stan w `localStorage['ateny27_food']`).
 GRUPA :: NAZWA | OPIS | OPCJONALNY_MAP_QUERY | OPCJONALNE_LOKALE
 ```
 
-- `GRUPA` — nagłówek grupy. Wygląd bierze się z mapy `FOOD_MON` w JS: `'Na szybko':['skewer','p-1']` — pierwszy element to klucz ikony z `FOOD_ICON` (inline SVG, kreska w `currentColor`), drugi to klasa koloru (`p-1` glazura, `p-2` glina, `p-3` błękit egejski). Nowa grupa bez wpisu dostanie ikonę `plate` i kobalt.
-- **Nagłówki grup nie używają emoji** — w kolorowym kwadracie wyglądały źle. Wzór to: monoliniowa ikona, tytuł serifem, kropkowana linia jak w karcie menu i licznik po prawej.
+- `GRUPA` — nagłówek grupy. Ikona bierze się z mapy `FOOD_MON` w JS: `'Na szybko':'skewer'` (klucz z `FOOD_ICON`). Nowa grupa bez wpisu dostanie ikonę `plate`. Wszystkie grupy mają ten sam kolor.
 - `OPCJONALNE_LOKALE` — lista `Nazwa @ map query`, rozdzielana `;;` → chipy z linkiem do Google Maps.
 
 ```
@@ -52,11 +51,11 @@ Opis dnia — wolny tekst, renderowany jako intro.
 
 - Numer dnia (`Dzień N`) = kotwica `#dN`, klucz w `DAY_IMG`, `DAY_GEO`, `DAY_CITY` i w ciekawostkach (`DN`).
 - 4. pole nagłówka dnia to nocleg → link do mapy. Wyjątki (zwykły tekst): zaczyna się od `Lot` (ikona ✈️) albo zawiera `do ustalenia`.
-- Części: kolor i cyfra rzymska z kolejności (`# ` pierwsza = glazura, druga = glina, trzecia = błękit egejski). Linia `# ` jest wymagana (dni bez części nie trafiają do planu), ale **nagłówek części renderuje się tylko przy ≥2 częściach**. Obecnie jedna część, więc nagłówka nie widać.
+- Części: linia `# ` jest wymagana (dni bez części nie trafiają do planu), ale **nagłówek części renderuje się tylko przy ≥2 częściach**. Obecnie jedna część, więc nagłówka nie widać.
 
 Format punktu harmonogramu: `- CZAS | EMOJI TYTUŁ | OPIS | OPCJONALNY_MAP_QUERY`
 - Map query (po ostatnim `|`) — trafia do linku Google Maps (`maps/search/?api=1&query=...`)
-- Emoji na początku tytułu to ikona punktu. Punkt jedzeniowy (emoji z `FOOD_EMO`) bez map query dostaje automatyczny link „restauracje <miasto>" z `DAY_CITY`.
+- Emoji na początku tytułu to **znacznik ikony**: na stronie zastępuje je rysunek jedną kreską z tablic `EMO` (emoji → klucz) i `ICO` (rysunek SVG 24×24). Nowe emoji trzeba dopisać w `EMO`, inaczej pokaże się romb. Punkt jedzeniowy (emoji z `FOOD_EMO`) bez map query dostaje automatyczny link „restauracje <miasto>" z `DAY_CITY`.
 
 ⚠️ **Segment `🕐` musi być OSTATNIĄ rzeczą w opisie.** `fmtNote()` owija wszystko od pierwszego `🕐` do końca opisu w `<span class="hrs">` („twarde ograniczenie czasowe"). Zdanie dopisane po godzinach zostanie pomalowane jak godziny otwarcia.
 
@@ -83,8 +82,9 @@ Opis dnia to **wyłącznie narracja: max 3 zdania o tym, czym jest ten dzień**.
 ```
 
 Format: `> EMOJI ETYKIETA | treść`
-- `>!` zamiast `>` = **akcja do wykonania** (nie informacja) — kreska w kolorze Adriatyku + delikatne tło
-- Etykieta opcjonalna: bez ` | ` cała reszta linii jest treścią
+- `>!` zamiast `>` = **akcja do wykonania** — na górze listy, zawsze rozwinięta, etykieta w glinie
+- Zwykła notka jest zwinięta do samej etykiety (rozwija się po dotknięciu, w druku otwarta), dlatego etykieta musi mówić, o czym jest
+- Etykieta opcjonalna: bez ` | ` cała reszta linii jest treścią, a notka nie ma ikony i się nie zwija
 - Emoji na początku = ikona notki; **emoji nie rozsypujemy po zdaniach** wewnątrz treści
 - Segment `🕐` działa jak w punktach — musi być ostatni
 
@@ -142,7 +142,7 @@ D2 | A>16:00; B>6:00 | 🎭 | ... | Ta sama ciekawostka na punkcie w obu wariant
 
 - `DNUM` — numer dnia z prefiksem `D`
 - `CZAS` — musi dokładnie zgadzać się z czasem punktu (z prefiksem wariantu, jeśli punkt go ma)
-- Ikony: `💡` = praktyczna porada, `🎭` = historia/kultura, `📖` = legenda/opowieść, `⚙️` = inżynieria/architektura (Kuba jest inżynierem, syn w technikum — te wpisy mają mieć konkretne liczby i zasadę działania, a nie ogólniki „imponująca budowla")
+- Ikony (porządkują źródło, na stronie się nie pokazują): `💡` = praktyczna porada, `🎭` = historia/kultura, `📖` = legenda/opowieść, `⚙️` = inżynieria/architektura (Kuba jest inżynierem, syn w technikum — te wpisy mają mieć konkretne liczby i zasadę działania, a nie ogólniki „imponująca budowla")
 - Treść — jeden ciągły akapit, bez łamania linii
 
 ⚠️ **Przed dodaniem ciekawostki sprawdź, co już wisi na tym punkcie** (duplikaty). Test w konsoli:
@@ -165,7 +165,7 @@ if(d&&!d.sc.some(s=>s.tm===k.tm&&(s.v||'')===(k.v||'')))orphan.push('D'+t.day+' 
 
 Przy dodaniu/usunięciu dnia albo zmianie jego bazy zaktualizuj:
 
-- `DAY_IMG` — zdjęcie w nagłówku karty dnia: `{f:'img/...', t:'Tytuł'}`, opcjonalnie `pos` (CSS `object-position`, np. `'center 22%'` — gdy w wąskim kadrze ucieka najważniejsza część zdjęcia) oraz `by`, `lic`, `u` (autor/licencja/link) — gdy są, pokazują się w lightboxie i w „Źródła zdjęć".
+- `DAY_IMG` — zdjęcie w nagłówku karty dnia: `{f:'img/...', t:'Tytuł'}`, opcjonalnie `v` (klucz wariantu — zdjęcie pokazuje się tylko przy nim, a przy „Oba” są wszystkie), `pos` (CSS `object-position`, np. `'center 22%'` — gdy w wąskim kadrze ucieka najważniejsza część zdjęcia) oraz `by`, `lic`, `u` (autor/licencja/link) — gdy są, pokazują się w lightboxie i w „Źródła zdjęć".
   - Zdjęcia pochodzą z **Wikimedia Commons** (wolne licencje, zawsze z autorem i licencją w `DAY_IMG`). Szukanie: API Commons (`generator=search`, `gsrnamespace=6`; `incategory:Quality_images` daje najlepsze ujęcia), poziome, ≥1600 px szerokości.
   - Pobieramy miniaturę 1600 px (`iiurlwidth=1600`) i przepakowujemy: `sips -s format jpeg -s formatOptions 78 --resampleWidth 1600 plik.jpg --out plik.jpg` (docelowo ~200–500 KB — plik trafia do cache offline).
   - Nazwy plików od miejsca (`img/delfy.jpg`), nie od numeru dnia — dni się przesuwają.
@@ -178,34 +178,35 @@ Jedno zapytanie do Open-Meteo (`fetchWx()`, bez klucza, `timezone` z `TZ`) pobie
 
 ⚠️ **Zmieniasz kształt zapisu w cache → podbij `WX_V`.** `fetchWx()` przerywa, gdy cache jest młodszy niż 3 h, więc bez podbicia wersji przeglądarki ze świeżym zapisem w starym formacie czekają z odświeżeniem do wygaśnięcia TTL — i wygląda to tak, jakby zmiana w ogóle nie weszła. Niezgodna wersja wymusza pobranie od razu.
 
-- `dayWxStrip(dnum)` — pasek pod nagłówkiem dnia. Wysokość słupka = szansa opadów, ciemniejszy rdzeń = mm/h (skala do 4 mm/h). Gdy max <20% **i** max <0,2 mm → „☀️ Bez opadów w prognozie".
+- `dayWxStrip(dnum)` — pasek pod nagłówkiem dnia. Wysokość słupka = szansa opadów, ciemniejszy rdzeń = mm/h (skala do 4 mm/h). Gdy max <20% **i** max <0,2 mm → „Bez opadów w prognozie".
 - Pod paskiem linijka `.wxs-out` z odczytem (szczyt dnia albo wybrana godzina — dotyk/przeciągnięcie, hover na desktopie). Obsługa delegowana na `document`, przeżywa przerysowanie przez `renderPlanTab()`. `.wxs-bars` ma `touch-action:pan-y`.
-- `wxMark(dnum, tm, nextTm)` — parasolka w kolumnie godziny: maksimum z okna do następnego punktu, przycięte do 3 h (brak następnego / czas cofnięty przy wariancie ALL → okno 2 h).
-- Progi (`wxLevel`): <40% nic · 40–69% niebieskie · ≥70% albo ≥2 mm/h czerwone. Druga linijka z mm tylko od 0,5 mm/h.
+- `wxMark(dnum, tm, nextTm)` — parasolka po prawej stronie tytułu punktu: maksimum z okna do następnego punktu, przycięte do 3 h (brak następnego / czas cofnięty przy wariancie ALL → okno 2 h).
+- Progi (`wxLevel`): <40% nic · 40–69% niebieskie · ≥70% albo ≥2 mm/h czerwone. Milimetry są tylko w pasku dnia i w dymku, bo na osi ściskały tytuły.
 - Horyzont prognozy Open-Meteo to 16 dni — wcześniej pasków po prostu nie ma. Oba elementy mają klasę `noprint`.
 - Gdy pasek się renderuje, `dayMetaLine()` pomija dzienne `☔ X%` (byłoby zdublowane).
 
-## Wygląd — „Waza attycka"
+## Wygląd — „Waza attycka", wersja spokojna
 
-Kierunek: ceramika attycka. Nagłówek to pas z wazy z meandrem nad i pod: w trybie jasnym jasny (czarny tytuł, meander czarny na glinianym pasie, jak waza czarnofigurowa), w ciemnym czarna glazura z glinianym tytułem i glinianym meandrem. Reszta strony jest spokojna: ciepły kamień w tle, jasne karty. Fonty: Noto Serif Display (nagłówki, numery — nawiązanie do greckiego Didota) + Commissioner (tekst; krój greckiego projektanta, ma polskie i greckie znaki).
+Zasada: **jedna płaszczyzna, jeden ornament, jeden akcent.** Bez kart, ramek, cieni i kolorowych emoji. Zanim coś dodasz, sprawdź, czy nie wystarczy odstęp albo cienka linia `--line`.
 
-- Tło strony `--bg` = ciepły wapień `#e6dfd6` (szaro-beżowy, pod brązy gliny; zimna szarość gryzła się z gliną), karty `--card` `#fcfaf7`. Nie idziemy dalej w żółty krem — glina ma zostać akcentem.
-- Tokeny w `:root` (tryb ciemny nadpisuje je w `html.dark`): `--glaze` czarna glazura (nagłówek, kafelki), `--clay` glina `#cf7a35` (meander, obwódki kafelków, ornament, tryb TERAZ), `--indigo` błękit egejski (tylko deszcz w pogodzie i kolor części `--p3`; godziny, linki, chipy i zakładki są gliniane, pasek postępu oliwkowy — nazwa zmiennej historyczna), `--gold` ochra, `--red` ostrzeżenia i ulewa, `--teal` oliwka (godziny otwarcia `🕐`, odhaczone — nazwa historyczna), `--tint` ciepły kamień (pogoda, warianty, akcje), `--clay-ink` ciemniejsza glina do drobnego tekstu (warianty, badge), `--hdr-*` kolory nagłówka per tryb, `--r` promień kart.
-- Kolory części: `--p1` glazura, `--p2` glina, `--p3` błękit egejski (klasa `.p-N` ustawia `--pc`; `.p-1` ustawia też `--tile-fg` = glina).
-- `.tile` — okrągły kafelek jak moneta, z glinianą obwódką. W trybie jasnym czerwonofigurowy (czarne tło, gliniana cyfra), w ciemnym czarnofigurowy (gliniane tło, czarna cyfra).
-- `.tiles` — fryz z meandrem (wzór SVG w `--tile-img`, osobny w `:root` i `html.dark`): w nagłówku na górze i na dole (`.hdr-tiles-b`) oraz pod stopką.
-- Warianty dnia (`.vsel`, `.vbtn`, `.vbadge`) i notki-akcje (`>!`) są w glinie, nie w błękicie — błękit egejski zostaje tylko dla deszczu i grupy „Z morza”.
-- Przy druku `@media print` zdejmuje tło i przełącza teksty na czarne.
-- Oś dnia: romby zamiast kropek, kropkowana linia. Pulsowanie w trybie TERAZ musi zachować `rotate(45deg)` w keyframes.
-- Ikona zakładki Jedzenie to lód w rożku. Ikony zakładek: inline SVG 24×24, obrys `currentColor`.
-- Ikona aplikacji `icon.svg` = sowa Ateny z bliska (czarna sowa na glinie, kremowe oczy), ta sama grafika jest inline w nagłówku jako emblemat. PNG (`icon-192`, `icon-512`, `apple-touch-icon` 180) renderowane z niej headless Chrome + `sips`. `icon-maskable-512.png` to ta sama sowa w skali 0,84 od dolnej krawędzi, żeby okrągła maska Androida nie ucięła uszu.
+- **Ornament:** jeden meander rysowany kreską pod nagłówkiem (`.meander`, maska SVG w kolorze `--clay`). Nie powtarzamy go w stopce ani między dniami.
+- **Fonty:** Noto Serif Display 400 tylko w dużych rozmiarach (tytuł, tytuły dni, grupy jedzenia, warianty, numery dni) — w małym stopniu cienkie kreski znikają. Reszta to Commissioner 400/500.
+- **Kolory:** `--bg` ciepły kamień `#ece2d8` (szaro-beżowy pod brązy; nie idziemy w żółty krem), `--clay` glina na linie i zaznaczenia, `--clay-ink` ciemniejsza glina do tekstu i ikon osi, `--olive` tylko odhaczone jedzenie, `--rain` niebieski tylko deszcz, `--red` tylko ulewa. Tryb ciemny nadpisuje tokeny w `html.dark` (czarna glazura, gliniany tytuł).
+- **Nagłówek:** sowa, tytuł „Ateny" wpisany w HTML, greka z rokiem, podtytuł z META i odliczanie. W trybie jasnym jest jasny.
+- **Nawigacja dni** (`.day-nav`): dzień tygodnia i data z nagłówka dnia; `spyDays()` podkreśla dzień widoczny na ekranie, `.today` oznacza dzisiejszy.
+- **Oś dnia:** ikona punktu siedzi na cienkiej linii (`.si`), obok godzina i tytuł, opis pod spodem na pełną szerokość.
+- **Ciekawostki i notki:** wiersz z plusem (`.pm`), bez tła i obwódek.
+- **Telefon:** zdjęcia dni na całą szerokość ekranu; od 700 px w kolumnie 760 px.
+- Ikony zakładek: inline SVG 24×24, obrys `currentColor`. Jedzenie to lód w rożku.
+- Przy druku `@media print` przełącza tokeny na czerń i biel.
+- Ikona aplikacji `icon.svg` = sowa Ateny z bliska (czarna sowa na glinie, kremowe oczy), ta sama grafika jest inline w nagłówku. PNG (`icon-192`, `icon-512`, `apple-touch-icon` 180) renderowane z niej headless Chrome + `sips`. `icon-maskable-512.png` to ta sama sowa w skali 0,84 od dolnej krawędzi, żeby okrągła maska Androida nie ucięła uszu.
 
 ## Pozostałe funkcje
 
-- **Tryb TERAZ** (`updateNowMode`) — w trakcie wycieczki karta dzisiejszego dnia dostaje glinianą obwódkę (`.dc-today`) i znaczek `DZIŚ`, bieżący punkt gliniane tło i pulsujący romb, a w rogu pigułka „▶ TERAZ" z następnym punktem. Przy starcie strona przewija do bieżącego punktu (przed pierwszym punktem — do początku karty). Styl w kolorach wazy (glina + glazura); czerwień/terakota zostaje tylko dla ostrzeżeń pogodowych.
+- **Tryb TERAZ** (`updateNowMode`) — w trakcie wycieczki przy tytule dnia pojawia się „dziś”, bieżący punkt dostaje tło `--tint` i ikonę w glinianym kole, minione punkty bledną, a w rogu jest pigułka „Teraz” z bieżącym i następnym punktem. Przy starcie strona przewija do bieżącego punktu (przed pierwszym punktem — do początku dnia).
 - **Podgląd dowolnego momentu:** `index.html?now=2027-01-03T10:50` w adresie (albo `window.__testNow='…';renderPlanTab()` w konsoli).
 - **Odliczanie** w nagłówku (`cdHead`); **3× klik w odliczanie** → easter egg z psem (`img/dog.png`).
-- **Motyw** jasny/ciemny (`ateny27_theme`), **druk/PDF** (rozwija ciekawostki na czas wydruku).
+- **Motyw** jasny/ciemny (`ateny27_theme`), **druk/PDF** (rozwija ciekawostki i notki na czas wydruku).
 - Wszystkie klucze `localStorage` mają prefiks `ateny27_` — strona żyje na tym samym originie (`github.io`) co plany Japonii (`jp26_*`) i Bari (`bari26_*`), więc prefiksów nie wolno mieszać.
 
 ## Git i deploy

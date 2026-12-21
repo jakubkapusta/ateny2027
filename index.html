@@ -2,11 +2,11 @@
 <html lang="pl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Ateny 2027</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,500;0,600;1,400&family=Commissioner:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,400;0,500;1,400&family=Commissioner:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="manifest" href="./manifest.webmanifest">
-<meta name="theme-color" content="#fcfaf7">
+<meta name="theme-color" content="#ece2d8">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -26,7 +26,7 @@ try{if(localStorage.getItem('ateny27_theme')==='dark')document.documentElement.c
 const PLAN_DATA = `
 ### META
 title: Ateny 2027
-subtitle: 3 osoby · 2.01 → 6.01 · 5 dni w Atenach
+subtitle: 2–6 stycznia, 3 osoby
 updated: grudzień 2026
 start: 2027-01-02
 
@@ -54,7 +54,7 @@ Do picia :: Wina greckie | Savatiano to biały szczep z okolic Aten, assyrtiko p
 ### PLAN
 # Część 1: Ateny
 
-== Dzień 1 | sob 2.01 | Przylot → Plaka | Parthenon Retreat, Parthenonos 10, Ateny
+== Dzień 1 | sob 2.01 | Przylot i wieczór na Place | Parthenon Retreat, Parthenonos 10, Ateny
 Lot w południe z Katowic, w Atenach jesteście tuż przed zmrokiem. Taksówką prosto pod mieszkanie w Makrygianni, zakupy na śniadania, potem świąteczne światła i zmiana warty na Syntagmie, a na koniec pierwszy wieczór w uliczkach Plaki pod podświetlonym Akropolem.
 > ⏰ Zegarek godzinę do przodu | Ateny są w strefie UTC+2. Godziny w planie są lokalne, poza wyjazdem z Polski.
 > 🏨 Parthenon Retreat | Apartament 55 m² na Parthenonos 10 w Makrygianni: sypialnia z podwójnym łóżkiem i rozkładana sofa w salonie, kuchnia, pralka, balkon. 450 m do Muzeum Akropolu, 600 m do wejścia na Akropol, metro Akropoli i Syngrou-Fix (linia 2) 5 minut pieszo. Zameldowanie od 15:00, wymeldowanie do 11:00.
@@ -127,7 +127,7 @@ Dzień nad morzem bez długich dojazdów. Do wyboru wybrzeże Riwiery Ateńskiej
 - 20:00 | 🛒 Zakupy na ostatnie śniadania | Dziś sklepy są otwarte do ok. 21:00 — dokupcie śniadania na wtorek i środę, bo 6.01 wszystko jest zamknięte. | supermarket Koukaki Athens
 - 20:30 | 🍽️ Kolacja w Koukaki | Po całym dniu na nogach — coś kilka minut od mieszkania. | tavernas Koukaki Athens
 
-== Dzień 4 | wt 5.01 | Stadion, Ogród Narodowy, Muzeum Narodowe, Likabettos | Parthenon Retreat, Parthenonos 10, Ateny
+== Dzień 4 | wt 5.01 | Stadion, Muzeum Narodowe i Likabettos | Parthenon Retreat, Parthenonos 10, Ateny
 Ostatni pełny dzień. Rano spacer od świątyni Zeusa przez marmurowy stadion olimpijski i Ogród Narodowy na Syntagmę i Ermou, po południu najważniejsze muzeum archeologiczne Grecji — we wtorki zimą otwierane dopiero o 13:00. Na koniec zachód słońca z najwyższego wzgórza miasta i pożegnalna kolacja.
 >! 🏺 Muzeum Narodowe we wtorek od 13:00 | W sezonie zimowym 2025/26 muzeum było otwarte we wtorki 13:00–20:00, a w pozostałe dni 8:30–15:30 (namuseum.gr). Sprawdźcie godziny na ten sezon — gdyby we wtorek otwierali rano, poranny spacer i muzeum można zamienić miejscami. Bilety warto kupić online.
 >! 🚕 Taksówka na rano | Zamówcie na jutro na 8:30 pod Parthenonos 10 — przez gospodarza albo w aplikacji FREENOW lub Uber.
@@ -178,220 +178,191 @@ D5 | 8:30 | 🎭 | Krzyż w morzu | 6 stycznia w portach całej Grecji kapłan w
 </script>
 
 <style>
-:root{--bg:#e6dfd6;--card:#fcfaf7;--tint:#f2eae1;--clay-ink:#a3501d;--hdr-bg:var(--card);--hdr-h1:var(--glaze);--hdr-it:#a3501d;--hdr-sub:var(--muted);--hdr-cd:#a3501d;--hdr-line:var(--line);--hdr-btn:var(--border);--red:#b23a24;--gold:#9a6a12;--kin:#9a6a12;--clay:#cf7a35;--glaze:#1f1915;--teal:#56662a;--indigo:#1b5a85;--text:#221d19;--muted:#6c6259;--border:#ddd3c8;--line:#cabdaf;--shadow:0 6px 20px rgba(60,40,25,.08);--p1:#1f1915;--p2:#b4592a;--p3:#1b5a85;--r:14px;--font:'Commissioner',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--font-serif:'Noto Serif Display',Georgia,'Times New Roman',serif;--tile-img:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' fill='%23cf7a35'/%3E%3Cpath d='M0 17.5H20M15.5 17.5V2.5H4.5V13.5H11.5V6.5H8' fill='none' stroke='%231f1915' stroke-width='1.8' stroke-linecap='square'/%3E%3C/svg%3E")}
+/* Zasada: jedna płaszczyzna, jeden ornament (meander pod nagłówkiem), jeden akcent (glina). Bez ramek, kart i cieni. */
+:root{--bg:#ece2d8;--tint:#e0d2c5;--text:#221d19;--muted:#675c52;--line:#d2c3b5;--clay:#cf7a35;--clay-ink:#9c4b1a;--glaze:#1f1915;--hdr-h1:var(--glaze);--olive:#56662a;--rain:#1b5a85;--red:#b23a24;--wx0:#c9bcab;--pad:20px;--font:'Commissioner',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--font-serif:'Noto Serif Display',Georgia,'Times New Roman',serif}
+html.dark{color-scheme:dark;--bg:#161210;--tint:#2a211b;--text:#eee6dc;--muted:#a99e92;--line:#3a3029;--clay:#e08b4c;--clay-ink:#e8a065;--glaze:#0c0a09;--hdr-h1:var(--clay);--olive:#adb86e;--rain:#86b8dc;--red:#e07a5c;--wx0:#54493f}
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:var(--font);background:var(--bg);color:var(--text);padding:20px;min-height:100vh;font-variant-numeric:lining-nums}
-/* ── Fryz z meandrem (nagłówek i stopka) ── */
-.tiles{height:18px;background:var(--tile-img) repeat-x left center/18px 18px}
-/* Nagłówek jak pas na wazie: czarna glazura, gliniana litera, meander nad i pod */
-.hdr{text-align:center;padding:0 16px;margin:-20px -20px 0;background:var(--hdr-bg);color:var(--text);border-bottom:1px solid var(--border)}
-.hdr .tiles{margin:0 -16px 22px}
-.hdr .hdr-tiles-b{margin:20px -16px 0}
-.hdr-row{display:flex;align-items:center;justify-content:center;gap:15px}
-.hdr .emblem{width:50px;height:50px;border-radius:50%;overflow:hidden;flex:none;line-height:0;outline:2px solid var(--clay);outline-offset:2px}
-.hdr-titles{text-align:left}
-.hdr h1{font-family:var(--font-serif);font-weight:600;font-size:2.6em;color:var(--hdr-h1);line-height:.95;letter-spacing:.01em}
-.hdr h1 span{font-weight:500}
-.hdr .it{font-family:var(--font-serif);font-style:italic;font-size:1.02em;color:var(--hdr-it);margin-top:5px}
-.hdr-rule{position:relative;height:10px;max-width:220px;margin:14px auto 0;background:linear-gradient(var(--hdr-line),var(--hdr-line)) center/100% 1px no-repeat}
-.hdr-rule::after{content:'';position:absolute;left:50%;top:50%;width:8px;height:8px;background:var(--clay);border:1.5px solid var(--glaze);transform:translate(-50%,-50%) rotate(45deg)}
-.hdr .sub{font-size:.88em;color:var(--hdr-sub);margin-top:10px}
-.hdr-info-row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:8px}
-.cd-head{font-size:.9em;color:var(--hdr-cd);font-weight:500;cursor:pointer;user-select:none}
-.theme-btn{background:transparent;border:1px solid var(--hdr-btn);border-radius:8px;padding:3px 11px;cursor:pointer;font-size:.8em;line-height:1.5;transition:.15s}
-.theme-btn:hover{border-color:var(--clay)}
-.tabs{max-width:880px;margin:0 auto 20px;display:flex;gap:2px;border-bottom:1px solid var(--border)}
-.tab{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 6px;margin-bottom:-1px;font-weight:500;font-size:.8em;letter-spacing:.02em;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent;transition:.18s;user-select:none}
-.tab .tic{width:20px;height:20px;display:block}
-.tab.on{color:var(--clay-ink);border-bottom-color:var(--clay)}
-.tab:hover:not(.on){color:var(--text)}
-.pnl{display:none;max-width:880px;margin:0 auto}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--font);font-size:16px;line-height:1.55;background:var(--bg);color:var(--text);min-height:100vh;font-variant-numeric:lining-nums;padding-bottom:40px}
+.wrap,.pnl{max-width:760px;margin:0 auto;padding:0 var(--pad)}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+summary{cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+:focus-visible{outline:2px solid var(--clay);outline-offset:3px;border-radius:3px}
+/* Ikony: jedna kreska, 24×24, kolor z tekstu */
+.i{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;display:inline-block;vertical-align:-.25em}
+/* ── Nagłówek ── */
+.hdr{padding-top:max(22px,env(safe-area-inset-top))}
+.hdr-top{display:flex;align-items:center;justify-content:space-between}
+.emblem{width:44px;height:44px;border-radius:50%;overflow:hidden;line-height:0}
+.emblem svg{width:100%;height:100%}
+.theme-btn{width:44px;height:44px;margin-right:-11px;display:grid;place-items:center;color:var(--muted);font-size:1.05em}
+.theme-btn:hover{color:var(--text)}
+.hdr h1{font-family:var(--font-serif);font-weight:400;font-size:clamp(4.4rem,21vw,7rem);line-height:.95;letter-spacing:-.02em;color:var(--hdr-h1);margin:20px 0 0 -.04em}
+.hdr .it{font-family:var(--font-serif);font-style:italic;font-size:1.6rem;line-height:1.2;color:var(--clay-ink);margin-top:14px}
+.hdr-info{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 20px;margin-top:20px;font-size:.95rem;color:var(--muted)}
+.cd-head{color:var(--text);font-weight:500;cursor:pointer;user-select:none}
+/* Meander: maska, więc kolor bierze się z tokenu w obu trybach */
+.meander{height:14px;margin-top:22px;background:var(--clay);-webkit-mask:var(--mnd) repeat-x left center/14px 14px;mask:var(--mnd) repeat-x left center/14px 14px;--mnd:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M0 18H20M16 18V2.5H4V13.5H11.5V7H8' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='square'/%3E%3C/svg%3E")}
+/* ── Zakładki ── */
+.tabs{display:flex;gap:28px;padding-top:12px}
+.tab{display:flex;align-items:center;gap:8px;min-height:44px;color:var(--muted);user-select:none;text-decoration:underline transparent;text-decoration-thickness:1.5px;text-underline-offset:8px;transition:color .15s}
+.tab .tic{width:19px;height:19px}
+.tab.on{color:var(--text);font-weight:500;text-decoration-color:var(--clay)}
+.tab:hover{color:var(--text)}
+.pnl{display:none}
 .pnl.on{display:block}
-/* ── Kafelek: numer dnia, cyfra części, ikona grupy ── */
-.tile{display:flex;align-items:center;justify-content:center;flex:none;background:var(--pc,var(--indigo));color:var(--tile-fg,#fff);border-radius:50%;outline:1.5px solid var(--clay);outline-offset:2px;font-family:var(--font-serif);font-weight:600;line-height:1}
-/* Kafelek p-1 jak waza czerwonofigurowa: czarna glazura, gliniana cyfra */
-.p-1{--pc:var(--p1);--tile-fg:var(--clay)}.p-2{--pc:var(--p2)}.p-3{--pc:var(--p3)}
-.pdiv{display:flex;align-items:center;gap:15px;margin:24px 0 18px}
-.pdiv .tile{width:40px;height:40px;font-size:1.25em}
-.pdiv .pk{font-size:.64em;letter-spacing:.24em;font-weight:500;color:var(--gold)}
-.pdiv .pn{font-family:var(--font-serif);font-weight:600;font-size:1.45em;color:var(--text);line-height:1.1}
-.pdiv::after{content:'';flex:1;height:1px;background:var(--line)}
-.dc{background:var(--card);border-radius:var(--r);margin-bottom:20px;overflow:hidden;border:1.5px solid color-mix(in srgb,var(--pc,var(--indigo)) 22%,var(--border));box-shadow:var(--shadow);scroll-margin-top:60px}
-.day-collage{display:flex;gap:2px;height:220px;background:var(--tint);position:relative}
-.day-collage img{flex:1 1 0;min-width:0;height:100%;object-fit:cover;display:block;cursor:zoom-in;transition:filter .15s}
-.day-collage img:hover{filter:brightness(1.06)}
-.dh{display:flex;align-items:center;gap:15px;padding:14px 18px;border-bottom:1px solid var(--border)}
-.dh .tile{width:40px;height:40px;font-size:1.5em}
-.dh .dt{flex:1;min-width:0}
-.dh .dn{font-family:var(--font-serif);font-weight:600;font-size:1.32em;color:var(--text);line-height:1.15}
-.dh .dd{font-size:.78em;color:var(--muted);margin-top:2px;letter-spacing:.02em}
-.db{padding:15px 18px}
-.ds{font-size:.92em;line-height:1.6}
-.dht{margin-top:14px;padding-top:10px;border-top:1px dashed var(--line);font-size:.8em;color:var(--muted);display:flex;align-items:center;gap:5px}
-.tbd .ds{color:var(--muted);font-style:italic}
-/* ── Notki dnia (wątki wyjęte z opisu) ── */
-.dnt{margin-top:13px;display:flex;flex-direction:column;gap:6px}
-.dnt-i{display:grid;grid-template-columns:21px minmax(0,1fr);gap:9px;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--text) 4%,var(--card));font-size:.84em;line-height:1.5}
-.dnt-i.act{background:var(--tint);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--clay) 35%,transparent)}
-.dnt-ic{text-align:center;line-height:1.4}
-.dnt-b{color:var(--muted)}
-.dnt-b b{color:var(--text);font-weight:500}
-/* ── Oś dnia: romby zamiast kropek ── */
-.sch{position:relative;margin-top:14px}
-.sch::before{content:'';position:absolute;left:58px;top:10px;bottom:10px;border-left:2px dotted var(--line)}
-.sr{display:grid;grid-template-columns:44px 14px 1fr;gap:8px;padding:7px 0;align-items:start}
-.st{text-align:right;font-weight:500;font-size:.84em;color:var(--clay-ink);padding-top:2px;font-variant-numeric:tabular-nums}
-.sdot{display:flex;justify-content:center;padding-top:7px;position:relative;z-index:1}
-.sdot::before{content:'';width:8px;height:8px;background:var(--pc,var(--indigo));transform:rotate(45deg);box-shadow:0 0 0 3px var(--card)}
-.sc{font-size:.88em;line-height:1.5}
-.sc strong{font-weight:500}
-.sc .n{color:var(--muted);font-size:.93em}
-.mlink{color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--clay-ink) 40%,transparent)}
-.mlink:hover{color:var(--clay-ink);border-bottom-color:var(--clay-ink)}
-.hrs{color:var(--teal);font-weight:500}
-.ft{text-align:center;margin-top:36px;font-size:.78em;color:var(--muted);line-height:1.6}
-.ft-tiles{margin:22px -20px -20px}
-@media(max-width:520px){body{padding:12px}.hdr{margin:-12px -12px 0}.ft-tiles{margin:22px -12px -12px}.hdr h1{font-size:1.95em}.tab{font-size:.74em;padding:9px 3px}.dh{padding:12px 13px}.day-collage{height:160px}.db{padding:13px 14px}.sr{grid-template-columns:40px 14px 1fr}.sch::before{left:54px}.wxs{padding:9px 13px 7px}.wxs-bars{gap:2px}.wxs.dry{padding:7px 13px}.wxs-b{height:28px}.dnt-i{padding:7px 10px;gap:7px;grid-template-columns:19px minmax(0,1fr)}}
-/* ── Jedzenie — karty z checkboxami ── */
-.ck-top{display:flex;align-items:center;gap:12px;margin:2px 0 18px}
-.ck-bar{flex:1;height:8px;border-radius:99px;background:var(--tint);overflow:hidden}
-.ck-bar-f{height:100%;background:var(--teal);border-radius:99px;transition:width .25s}
-.ck-top-l{font-size:.8em;font-weight:500;color:var(--muted);white-space:nowrap}
-.ck-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);margin-bottom:6px;overflow:hidden;box-shadow:var(--shadow)}
-.ck-row{display:flex;align-items:flex-start;gap:11px;padding:11px 16px;cursor:pointer;transition:background .12s}
-.ck-row+.ck-row{border-top:1px solid var(--border)}
-.ck-row:hover{background:color-mix(in srgb,var(--text) 4%,var(--card))}
-.ck-cb{flex:0 0 auto;width:19px;height:19px;border:1.5px solid var(--line);border-radius:5px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:600;margin-top:1px;transition:.15s}
-.ck-on .ck-cb{background:var(--teal);border-color:var(--teal)}
-.ck-tx{font-size:.9em;line-height:1.5;padding-top:1px;flex:1;min-width:0}
-.ck-tx b{font-weight:500}
-.ck-on .ck-tx{text-decoration:line-through;opacity:.5}
-.ck-d{color:var(--muted);font-weight:400}
-/* Nagłówek grupy jak sekcja w karcie menu: ikona, tytuł serifem, kropkowana linia, licznik */
-/* padding jak w wierszach karty — ikona w jednej linii z nazwami dań, licznik z prawą krawędzią tekstu */
-.ck-grp{display:flex;align-items:center;gap:11px;margin:30px 0 12px;padding:0 16px;color:var(--pc,var(--indigo))}
-.ck-grp:first-of-type{margin-top:6px}
-.ck-grp .gi{flex:none;width:24px;height:24px;display:block}
-.ck-gt2{flex:0 1 auto;min-width:0;font-family:var(--font-serif);font-weight:600;font-size:1.4em;color:var(--text)}
-.ck-grp .gl{flex:1;min-width:16px;height:0;border-bottom:1.5px dotted color-mix(in srgb,currentColor 45%,transparent)}
-.ck-gc2{order:1;flex:none;font-size:.72em;font-weight:500;letter-spacing:.06em;color:var(--pc,var(--muted))}
-.food-recs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.mchip{display:inline-flex;align-items:center;gap:5px;padding:2px 10px;border-radius:99px;font-size:.9em;font-weight:500;color:var(--clay-ink);border:1px solid color-mix(in srgb,var(--clay-ink) 30%,transparent);background:var(--tint);text-decoration:none;white-space:normal;transition:.15s;vertical-align:1px}
-.mchip:hover{border-color:var(--clay-ink)}
-.mchip svg{flex:none}
-.ck-on .mchip{color:var(--muted);border-color:var(--border);background:none}
-/* ── Zdjęcia dni — lightbox ── */
-.lightbox{position:fixed;inset:0;background:rgba(20,16,13,.88);z-index:100;display:none;align-items:center;justify-content:center;padding:20px}
-.lb-inner{max-width:94vw;max-height:92vh;display:flex;flex-direction:column;gap:14px;align-items:center}
-.lb-inner img{max-width:94vw;max-height:76vh;border-radius:10px;box-shadow:0 12px 44px rgba(0,0,0,.5);object-fit:contain;background:#fff}
-.lb-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-.lb-btn{padding:10px 20px;border:none;border-radius:8px;font-family:var(--font);font-weight:500;font-size:.9em;cursor:pointer;background:#fff;color:var(--text)}
-.lb-btn:hover{filter:brightness(.96)}
-.lb-cap{color:#e6ebf3;font-size:.82em;text-align:center;max-width:640px;line-height:1.5}
-.lb-cap a{color:var(--clay);text-decoration:underline}
-.img-credits{margin:8px 0 4px;font-size:.76em;color:var(--muted)}
-.img-credits summary{cursor:pointer;font-weight:500;padding:6px 2px;list-style:none}
-.img-credits summary::-webkit-details-marker{display:none}
-.img-credits-b{padding:6px 4px 4px;line-height:1.7}
-.img-credits-b a{color:var(--clay-ink);text-decoration:none}
 /* ── Nawigacja dni ── */
-.day-nav{position:sticky;top:0;z-index:10;display:flex;gap:6px;overflow-x:auto;padding:10px 2px;margin:0 0 10px;background:var(--bg);-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none}
-.day-nav::-webkit-scrollbar{display:none;height:0;width:0}
-.day-nav a{flex:0 0 auto;min-width:30px;text-align:center;font-family:var(--font-serif);font-size:.95em;font-weight:600;text-decoration:none;padding:3px 9px;border-radius:8px;border:1px solid transparent;transition:.15s}
-.day-nav a:hover{transform:translateY(-1px);filter:brightness(.97)}
-.dn-top{flex:0 0 auto;position:sticky;left:0;z-index:2;font-size:.8em;font-weight:500;padding:4px 10px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--muted);cursor:pointer;font-family:var(--font);transition:.15s;box-shadow:2px 0 6px rgba(0,0,0,.05)}
-.dn-top:hover{color:var(--text)}
-.dn-1{background:var(--card);color:#1f1915;border-color:var(--border)}
-.dn-2{background:#f6e3d6;color:#8f421c;border-color:#ecd0bd}
-.dn-3{background:#e0ecf4;color:#1b5a85;border-color:#c8dceb}
-/* Print button */
-.print-btn{font-family:var(--font);background:var(--card);border:1px solid var(--border);color:var(--muted);cursor:pointer;font-size:.82em;font-weight:500;padding:8px 16px;border-radius:8px;transition:.2s}
-.print-btn:hover{border-color:var(--clay-ink);color:var(--clay-ink)}
-/* Print / PDF */
+.day-nav{position:sticky;top:0;z-index:10;display:flex;margin:4px calc(var(--pad)*-1) 0;padding:max(6px,env(safe-area-inset-top)) var(--pad) 0;background:var(--bg);border-bottom:1px solid var(--line)}
+.day-nav a{flex:1;text-align:center;text-decoration:none;color:var(--muted);padding:4px 0 7px;margin-bottom:-1px;border-bottom:2px solid transparent;transition:color .15s}
+.day-nav a span{display:block;font-size:.75rem;line-height:1.3}
+.day-nav a b{display:block;font-family:var(--font-serif);font-weight:500;font-size:1.35rem;line-height:1.15}
+.day-nav a:hover{color:var(--text)}
+.day-nav a.on{color:var(--text);border-bottom-color:var(--clay)}
+.day-nav a.today span{color:var(--clay-ink);font-weight:600}
+/* ── Dzień ── */
+.dc{scroll-margin-top:58px;padding-bottom:72px}
+.dc.nophoto{padding-top:8px}
+.day-collage{display:flex;gap:3px;height:250px;margin:0 calc(var(--pad)*-1)}
+.day-collage img{flex:1 1 0;min-width:0;height:100%;object-fit:cover;display:block;cursor:zoom-in}
+html.dark .day-collage img{filter:brightness(.88)}
+.dh{padding-top:26px}
+.dn{font-family:var(--font-serif);font-weight:400;font-size:2.15rem;line-height:1.12;letter-spacing:-.01em;text-wrap:balance}
+.dd{display:flex;flex-wrap:wrap;gap:2px 16px;margin-top:10px;font-size:.88rem;color:var(--muted)}
+.dd .i{margin-right:4px}
+.ds{margin-top:18px;font-size:1.06rem;line-height:1.6;max-width:64ch;text-wrap:pretty}
+.tbd .ds{color:var(--muted)}
+/* ── Notki: zadania na wierzchu, reszta zwinięta do jednej linii ── */
+.dnt{margin-top:24px;border-bottom:1px solid var(--line)}
+.dnt-i{border-top:1px solid var(--line);font-size:.95rem}
+.dnt-h{display:flex;align-items:center;gap:12px;min-height:46px;padding:9px 0;font-weight:500;line-height:1.35}
+.dnt-h .i{color:var(--muted)}
+.dnt-b{padding:0 0 14px calc(1.25em + 12px);color:var(--muted);max-width:66ch}
+.act .dnt-h,.act .dnt-h .i{color:var(--clay-ink)}
+.act .dnt-h{padding-bottom:2px}
+/* Plus przechodzi w minus po rozwinięciu — wspólny dla notek i ciekawostek */
+.pm{margin-left:auto;flex:none;width:11px;height:11px;background:linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 100% no-repeat;color:var(--muted);transition:background-size .2s}
+[open]>summary .pm{background-size:100% 1.5px,1.5px 0}
+/* ── Warianty A/B ── */
+.vsel{margin-top:30px}
+.vsel-h{color:var(--muted);font-size:.95rem;max-width:66ch}
+.vsel-btns{display:flex;gap:26px;margin-top:8px;border-bottom:1px solid var(--line)}
+.vbtn{padding:8px 0 9px;margin-bottom:-1px;border-bottom:2px solid transparent;font-family:var(--font-serif);font-size:1.5rem;line-height:1.2;color:var(--muted);transition:color .15s}
+.vbtn:hover{color:var(--text)}
+.vbtn.on{color:var(--text);border-bottom-color:var(--clay)}
+.vbtn i{font-style:normal;color:var(--clay-ink);margin-right:8px}
+.vsel-d{margin-top:14px;font-size:.95rem;color:var(--muted);max-width:66ch}
+.vsel-d b{color:var(--text);font-weight:500}
+.vsel-c{color:var(--text)}
+.vbadge{color:var(--clay-ink);margin-right:7px}
+/* ── Oś dnia: ikona siedzi na linii ── */
+.sch{position:relative;margin-top:30px}
+.sch::before{content:'';position:absolute;left:10px;top:14px;bottom:20px;border-left:1px solid var(--line)}
+.sr{position:relative;display:grid;grid-template-columns:21px minmax(0,1fr);gap:15px;padding:0 0 24px}
+.si{position:relative;height:30px;margin-top:-3px;display:grid;place-items:center;background:var(--bg);color:var(--clay-ink)}
+.si .i{width:21px;height:21px}
+.sh{display:flex;align-items:baseline;gap:10px}
+.st{flex:none;min-width:2.75em;color:var(--clay-ink);font-variant-numeric:tabular-nums lining-nums}
+.sh strong{font-weight:500;line-height:1.4}
+.n{margin-top:3px;font-size:.95rem;color:var(--muted);max-width:66ch}
+.hrs{color:var(--text)}
+.hrs .i{color:var(--muted);margin-right:4px}
+.mlink{color:inherit;text-decoration:underline var(--line);text-decoration-thickness:1px;text-underline-offset:4px;transition:text-decoration-color .15s}
+.mlink:hover{text-decoration-color:var(--clay)}
+.dht{margin-top:2px;display:grid;grid-template-columns:21px 1fr;gap:15px;font-size:.95rem;color:var(--muted)}
+.dht .i{width:21px;height:21px}
+/* ── Ciekawostki ── */
+.tip-d{margin-top:6px;font-size:.95rem}
+.tip-s{display:flex;align-items:center;gap:12px;min-height:36px;color:var(--clay-ink);line-height:1.35}
+.tip-s .pm{color:var(--clay-ink)}
+.tip-b{padding:2px 0 8px;max-width:66ch}
+/* ── Tryb „TERAZ" ── */
+.today-pill{font-family:var(--font);font-size:.95rem;letter-spacing:0;color:var(--clay-ink);font-weight:500;margin-left:10px;white-space:nowrap}
+.sr-past{opacity:.5}
+.sr-now::before{content:'';position:absolute;inset:-9px -12px 12px;border-radius:6px;background:var(--tint);z-index:0}
+.sr-now>*{position:relative;z-index:1}
+.sr-now .si{background:var(--clay);color:var(--glaze);border-radius:50%;box-shadow:0 0 0 5px var(--clay);height:21px;margin-top:2px}
+.sr-now .si .i{width:17px;height:17px}
+.now-pill{position:fixed;right:14px;bottom:max(14px,env(safe-area-inset-bottom));z-index:60;display:none;align-items:baseline;gap:12px;max-width:min(86vw,420px);background:#1f1915;color:#ece2d8;border-radius:8px;padding:11px 16px;cursor:pointer;line-height:1.35}
+html.dark .now-pill{background:#2e241d}
+.np-k{color:#e8a065;font-weight:500;font-size:.88rem;flex:none}
+.np-body{display:flex;flex-direction:column;min-width:0}
+.np-t,.np-n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.88rem}
+.np-n{color:#b9ab9b;font-size:.8rem}
+/* ── Opady: pasek godzinowy i parasolka na osi ── */
+.wxs{margin-top:16px}
+.wxs.dry{font-size:.88rem;color:var(--muted);margin-top:4px}
+.wxs-bars{display:flex;align-items:flex-end;gap:3px;cursor:pointer;touch-action:pan-y}
+.wxs-c{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:5px}
+.wxs-b{position:relative;height:26px;border-bottom:1px solid var(--line)}
+.wxs-b i{position:absolute;left:0;right:0;bottom:0;display:block;min-height:1px}
+.wxs-b .wxs-p{opacity:.45}
+.wxs-b.lv0 i{background:var(--wx0)}
+.wxs-b.lv1 i{background:var(--rain)}
+.wxs-b.lv2 i{background:var(--red)}
+.wxs-c.sel .wxs-b{border-bottom-color:var(--clay);box-shadow:0 1px 0 var(--clay)}
+.wxs-c.sel .wxs-h{color:var(--clay-ink)}
+.wxs-h{font-size:.68rem;color:var(--muted);text-align:center;line-height:1;height:11px;overflow:visible;white-space:nowrap}
+.wxs-out{margin-top:5px;font-size:.82rem;color:var(--muted);min-height:1.55em}
+.wxs-out.on{color:var(--text)}
+.stw{margin-left:auto;flex:none;font-size:.85rem;white-space:nowrap}
+.stw svg{width:1em;height:1em;vertical-align:-.12em;margin-right:3px}
+.stw.lv1{color:var(--rain)}
+.stw.lv2{color:var(--red)}
+/* ── Jedzenie: karta dań ── */
+.ck-top{display:flex;align-items:center;gap:14px;margin-top:18px;font-size:.88rem;color:var(--muted)}
+.ck-bar{flex:1;height:2px;background:var(--line)}
+.ck-bar-f{height:100%;background:var(--olive);transition:width .25s}
+.ck-grp{display:flex;align-items:baseline;gap:12px;margin:46px 0 4px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.ck-grp .gi{flex:none;width:23px;height:23px;align-self:center;color:var(--clay-ink)}
+.ck-gt2{font-family:var(--font-serif);font-weight:400;font-size:1.9rem;line-height:1.15}
+.ck-gc2{margin-left:auto;font-size:.88rem;color:var(--muted)}
+.ck-row{display:flex;gap:12px;padding:13px 0;cursor:pointer}
+.ck-cb{flex:none;width:23px;height:23px;border:1.5px solid color-mix(in srgb,var(--muted) 55%,transparent);border-radius:50%;display:grid;place-items:center;color:var(--bg);transition:.15s}
+.ck-cb .i{width:14px;height:14px;stroke-width:2.4}
+.ck-row:hover .ck-cb{border-color:var(--olive)}
+.ck-on .ck-cb{background:var(--olive);border-color:var(--olive)}
+.ck-tx{flex:1;min-width:0;max-width:66ch}
+.ck-tx b{font-weight:500}
+.ck-d{display:block;font-size:.95rem;color:var(--muted)}
+.ck-on .ck-tx{opacity:.5}
+.ck-on b{text-decoration:line-through}
+.food-recs{display:flex;flex-wrap:wrap;gap:2px 20px;margin-top:5px}
+.mchip{display:inline-flex;align-items:center;gap:6px;min-height:32px;font-size:.95rem;color:var(--clay-ink);text-decoration:underline transparent;text-underline-offset:4px}
+.mchip:hover{text-decoration-color:currentColor}
+/* ── Części planu (tylko przy ≥2 częściach) ── */
+.pdiv{margin:40px 0 24px;font-family:var(--font-serif);font-size:1.5rem}
+/* ── Zdjęcia: lightbox i źródła ── */
+.lightbox{position:fixed;inset:0;background:rgba(18,14,11,.93);z-index:100;display:none;align-items:center;justify-content:center;padding:20px}
+.lb-inner{display:flex;flex-direction:column;gap:14px;align-items:center}
+.lb-inner img{max-width:94vw;max-height:78vh;object-fit:contain}
+.lb-btn{min-height:44px;padding:0 18px;color:#ece2d8;text-decoration:underline;text-underline-offset:4px}
+.lb-cap{color:#d8ccbf;font-size:.88rem;text-align:center;max-width:640px}
+.lb-cap a{color:#e8a065}
+.img-credits,.ft{font-size:.88rem;color:var(--muted)}
+.img-credits-b{padding-top:8px;line-height:1.7}
+.img-credits-b a{color:var(--clay-ink)}
+.foot{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
+.print-btn{font-size:.88rem;color:var(--muted);text-decoration:underline var(--line);text-underline-offset:4px}
+.print-btn:hover{color:var(--text)}
+@media(min-width:700px){.day-collage{height:380px;margin:0}.day-nav{margin-left:0;margin-right:0;padding-left:0;padding-right:0}.dn{font-size:2.7rem}.hdr .it{margin-top:26px}.dh{padding-top:32px}.dc{padding-bottom:96px}.day-collage{margin-top:20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.dog-egg,.dog-egg img{animation-duration:.01s!important}}
+/* ── Druk / PDF ── */
 @media print{
-  body{padding:0;background:#fff;color:#000;font-size:11pt}
-  .tabs,.day-nav,.noprint,.print-btn,.day-collage,.img-credits,.tiles{display:none!important}
-  .pnl{display:block!important;max-width:none;margin:0}
+  :root,html.dark{--bg:#fff;--text:#000;--muted:#333;--clay-ink:#000;--hdr-h1:#000;--line:#bbb;--tint:#fff}
+  body{font-size:10.5pt;padding:0}
+  .tabs,.day-nav,.noprint,.day-collage,.img-credits,.meander,.pm{display:none!important}
+  .wrap,.pnl{max-width:none;padding:0}
+  .pnl{display:block!important}
   .pnl#pfood{page-break-before:always}
-  .dc{box-shadow:none;border:1px solid #ccc;background:transparent}
-  .sr{break-inside:avoid}
+  .hdr h1{font-size:34pt}
+  .dc{padding-bottom:20pt}
+  .sr,.dnt-i,.tip-d,.vsel{break-inside:avoid}
   .dh{break-after:avoid}
-  .pdiv{break-after:avoid;margin:14px 0 10px}
-  .hdr{margin:0 0 12px;padding:0 0 10px;background:none;color:#000}
-  .hdr h1{color:#000}
-  .hdr .it,.hdr .sub,.cd-head{color:#333}
-  .tile,.sdot::before{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  a{color:#000;text-decoration:none}
-  .tip-d{display:block;background:transparent!important;border:none;border-left:2px solid #bbb;border-radius:0;break-inside:avoid}
-  .tip-s{color:#000;cursor:default;font-size:9.5pt}
-  .tip-s::before{content:'•';color:#000}
-  .tip-b{color:#222;font-size:9.5pt}
-  .vsel{border:1px solid #ccc;background:transparent!important;break-inside:avoid}
-  .vsel-h{color:#000}
-  .vsel-d,.vsel-c{color:#222}
-  .vbadge{background:transparent!important;color:#000;border-color:#999}
-  .dnt-i{background:transparent!important;box-shadow:none!important;padding-left:0}
+  .sr{padding-bottom:9pt}
+  a{text-decoration:none!important}
   .dog-egg{display:none!important}
 }
-/* ── Ciekawostki (rozwijane detale w planie) ── */
-.tip-d{margin:7px 0 2px;border:1px dashed color-mix(in srgb,var(--clay) 55%,transparent);border-radius:10px;background:#faf1e9}
-.tip-d[open]{background:#f5e4d5}
-.tip-s{cursor:pointer;padding:6px 11px;color:#8c4a1c;font-weight:500;font-size:.84em;list-style:none;display:flex;align-items:center;gap:7px;user-select:none}
-.tip-s::-webkit-details-marker{display:none}
-.tip-s::marker{display:none;content:''}
-.tip-s::after{content:'';margin-left:auto;flex:none;width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid var(--clay);transition:transform .2s}
-.tip-d[open] .tip-s::after{transform:rotate(180deg)}
-.tip-b{padding:2px 11px 10px;font-size:.9em;color:var(--muted);line-height:1.6}
-/* ── Warianty dnia (A/B) — przełącznik i opis kryteriów ── */
-.vsel{margin:12px 0 2px;border:1.5px solid color-mix(in srgb,var(--clay) 30%,var(--border));border-radius:12px;background:var(--tint)}
-.vsel-h{font-size:.82em;font-weight:500;color:var(--clay-ink);padding:10px 12px 0;line-height:1.45}
-.vsel-btns{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px}
-.vbtn{font:inherit;font-size:.82em;font-weight:500;cursor:pointer;padding:5px 12px;border-radius:8px;border:1.5px solid color-mix(in srgb,var(--clay) 35%,transparent);background:var(--card);color:var(--clay-ink);transition:.15s}
-.vbtn:hover{border-color:var(--clay)}
-.vbtn.on{background:var(--clay-ink);border-color:var(--clay-ink);color:#fff}
-.vbtn b{font-family:var(--font-serif);font-weight:600;font-size:1.1em;margin-right:5px}
-.vsel-d{font-size:.84em;line-height:1.55;color:var(--muted);padding:0 12px 10px}
-.vsel-d b{color:var(--text);font-weight:500}
-.vsel-c{margin-top:4px;color:var(--teal);font-weight:500}
-.vbadge{display:inline-block;font-size:.76em;font-weight:600;font-family:var(--font-serif);background:var(--tint);color:var(--clay-ink);border:1px solid color-mix(in srgb,var(--clay) 35%,transparent);border-radius:5px;padding:0 6px;margin-right:6px;vertical-align:1px}
-/* ── Tryb „TERAZ" — bieżący dzień i punkt planu ── */
-.dc.dc-today{border-color:var(--clay);box-shadow:0 0 0 3px color-mix(in srgb,var(--clay) 35%,transparent),var(--shadow)}
-.today-pill{display:inline-block;font-family:var(--font);font-size:.55em;font-weight:600;background:var(--clay);color:#1f1915;border-radius:6px;padding:2px 8px;margin-left:8px;vertical-align:middle;letter-spacing:.1em}
-.sr-past{opacity:.5}
-.sr-now{background:linear-gradient(90deg,color-mix(in srgb,var(--clay) 26%,transparent),transparent 80%);border-radius:10px}
-.sr-now .sdot::before{background:var(--clay);box-shadow:0 0 0 2px var(--glaze),0 0 0 4px var(--card);animation:nowPulse 2.2s ease-in-out infinite}
-@keyframes nowPulse{0%,100%{transform:rotate(45deg) scale(1)}50%{transform:rotate(45deg) scale(1.35)}}
-.now-pill{position:fixed;right:14px;bottom:14px;z-index:60;display:none;align-items:center;gap:10px;max-width:min(80vw,420px);background:var(--card);border:1.5px solid var(--clay);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.16);padding:9px 14px;cursor:pointer;font-family:var(--font)}
-.now-pill:hover{filter:brightness(1.03)}
-.now-pill .np-k{font-size:.6em;font-weight:600;color:#1f1915;background:var(--clay);border-radius:6px;padding:3px 7px;letter-spacing:.1em;white-space:nowrap;flex:none}
-.now-pill .np-body{display:flex;flex-direction:column;min-width:0}
-.now-pill .np-t{font-size:.8em;font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.now-pill .np-n{font-size:.7em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-/* ── Pogoda + słońce w nagłówku dnia ── */
-.dwx{font-size:.74em;color:var(--muted);margin-top:3px;letter-spacing:.01em}
-/* ── Pasek godzinowy opadów (pod nagłówkiem dnia) ── */
-.wxs{padding:10px 18px 8px;background:var(--tint);border-bottom:1px solid var(--border)}
-.wxs.dry{padding:7px 18px;font-size:.74em;color:var(--muted);letter-spacing:.01em}
-.wxs-bars{display:flex;align-items:flex-end;gap:3px;cursor:pointer;touch-action:pan-y}
-.wxs-out{margin-top:6px;font-size:.7em;color:var(--muted);letter-spacing:.01em;line-height:1.25;min-height:1.25em}
-.wxs-out.on{color:var(--text);font-weight:500}
-.wxs-c{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:4px}
-.wxs-c.sel .wxs-b{outline:1.5px solid var(--gold)}
-.wxs-c.sel .wxs-h{color:var(--gold);font-weight:600}
-.wxs-b{position:relative;height:34px;border-bottom:1px solid var(--line)}
-.wxs-b i{position:absolute;left:0;right:0;bottom:0;display:block;min-height:2px;border-radius:2px 2px 0 0}
-.wxs-b .wxs-p{opacity:.38}
-.wxs-b.lv0 i{background:#b9b4ac}
-.wxs-b.lv1 i{background:var(--indigo)}
-.wxs-b.lv2 i{background:var(--red)}
-.wxs-h{font-size:.56em;color:var(--muted);text-align:center;line-height:1;height:8px;letter-spacing:0}
-/* ── Parasolka przy godzinie na osi dnia ── */
-.stw{display:block;margin-top:3px;font-size:.82em;font-weight:500;line-height:1.3;white-space:nowrap;letter-spacing:-.02em}
-.stw svg{width:1em;height:1em;vertical-align:-.15em;margin-right:2px}
-.stw i{display:block;font-style:normal;font-weight:400;font-size:.9em;opacity:.8}
-.stw.lv1{color:var(--indigo)}
-.stw.lv2{color:var(--red)}
 /* ── Easter egg: pies (3× klik w odliczanie) ── */
 .dog-egg{position:fixed;right:max(6px,env(safe-area-inset-right));bottom:0;z-index:300;width:min(64vw,460px);pointer-events:none;transform:translateY(112%) rotate(2deg);transition:transform .1s}
 .dog-egg.in{animation:dogIn .8s cubic-bezier(.34,1.56,.64,1) forwards}
@@ -400,54 +371,29 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);padding:20px
 @keyframes dogOut{0%{transform:translateY(6%) rotate(0)}100%{transform:translateY(112%) rotate(3deg)}}
 .dog-egg img{width:100%;height:auto;display:block;filter:drop-shadow(-6px 8px 14px rgba(0,0,0,.32));animation:dogWag 1.6s ease-in-out .8s infinite}
 @keyframes dogWag{0%,100%{transform:rotate(0)}25%{transform:rotate(-1.2deg)}75%{transform:rotate(1.2deg)}}
-/* ── Tryb ciemny — waza czarnofigurowa: gliniane kafelki z czarną cyfrą ── */
-html.dark{color-scheme:dark;--bg:#151210;--card:#1f1a17;--tint:#2a211b;--clay-ink:#e8a065;--hdr-bg:#0c0a09;--hdr-h1:var(--clay);--hdr-it:#b9a894;--hdr-sub:#b3a596;--hdr-cd:#e39a5f;--hdr-line:#5a4535;--hdr-btn:#4a3b30;--tile-img:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' fill='%230c0a09'/%3E%3Cpath d='M0 17.5H20M15.5 17.5V2.5H4.5V13.5H11.5V6.5H8' fill='none' stroke='%23cf7a35' stroke-width='1.8' stroke-linecap='square'/%3E%3C/svg%3E");--red:#e07a5c;--gold:#d8a94a;--kin:#d8a94a;--clay:#e08b4c;--glaze:#0c0a09;--teal:#adb86e;--indigo:#86b8dc;--text:#eee6dc;--muted:#a59b90;--border:#302823;--line:#43392f;--shadow:0 6px 20px rgba(0,0,0,.35);--p1:#e08b4c;--p2:#d9785a;--p3:#86b8dc}
-html.dark .tile,html.dark .vbtn.on{color:#0c0a09}
-html.dark .vbtn.on{background:var(--clay);border-color:var(--clay)}
-html.dark .day-collage img{filter:brightness(.85)}
-html.dark .tip-d{background:#2a1f17;border-color:#6a4a2a}
-html.dark .tip-d[open]{background:#30241a}
-html.dark .tip-s{color:#e8a065}
-html.dark .dn-1{background:#2b2420;color:#eaa06a;border-color:#3d332c}
-html.dark .dn-2{background:#3a2419;color:#eba28c;border-color:#4d3024}
-html.dark .dn-3{background:#1b2a35;color:#9cc6e4;border-color:#263a48}
-html.dark .wxs-b.lv0 i{background:#5f5750}
-html.dark .hrs{color:#bfc982}
-html.dark .now-pill{box-shadow:0 8px 24px rgba(0,0,0,.55)}
-html.dark .dog-egg img{filter:drop-shadow(-6px 8px 16px rgba(0,0,0,.55))}
 </style>
 
-<div class="hdr">
-  <div class="tiles"></div>
-  <div class="hdr-row">
-    <span class="emblem"><svg viewBox="0 0 512 512" width="50" height="50" aria-hidden="true"><rect width="512" height="512" fill="#cf7a35"/><path fill="#1f1915" d="M72 512V236C72 186 62 128 84 78 132 88 172 106 202 130Q256 116 310 130C340 106 380 88 428 78 450 128 440 186 440 236V512Z"/><circle cx="172" cy="236" r="78" fill="#f2eae1"/><circle cx="340" cy="236" r="78" fill="#f2eae1"/><circle cx="180" cy="236" r="44" fill="#1f1915"/><circle cx="332" cy="236" r="44" fill="#1f1915"/><circle cx="196" cy="220" r="12" fill="#f2eae1"/><circle cx="348" cy="220" r="12" fill="#f2eae1"/><path fill="#cf7a35" d="M256 262 226 306 256 368 286 306Z"/><g fill="none" stroke="#cf7a35" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><path d="M166 410l30 22 30-22"/><path d="M286 410l30 22 30-22"/><path d="M106 446l30 22 30-22"/><path d="M226 446l30 22 30-22"/><path d="M346 446l30 22 30-22"/><path d="M166 482l30 22 30-22"/><path d="M286 482l30 22 30-22"/></g></svg></span>
-    <div class="hdr-titles">
-      <h1>Ateny <span>2027</span></h1>
-      <div class="it">Αθήνα, Ιανουάριος</div>
-    </div>
+<header class="hdr">
+  <div class="wrap">
+    <div class="hdr-top"><span class="emblem"><svg viewBox="0 0 512 512" width="50" height="50" aria-hidden="true"><rect width="512" height="512" fill="#cf7a35"/><path fill="#1f1915" d="M72 512V236C72 186 62 128 84 78 132 88 172 106 202 130Q256 116 310 130C340 106 380 88 428 78 450 128 440 186 440 236V512Z"/><circle cx="172" cy="236" r="78" fill="#f2eae1"/><circle cx="340" cy="236" r="78" fill="#f2eae1"/><circle cx="180" cy="236" r="44" fill="#1f1915"/><circle cx="332" cy="236" r="44" fill="#1f1915"/><circle cx="196" cy="220" r="12" fill="#f2eae1"/><circle cx="348" cy="220" r="12" fill="#f2eae1"/><path fill="#cf7a35" d="M256 262 226 306 256 368 286 306Z"/><g fill="none" stroke="#cf7a35" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><path d="M166 410l30 22 30-22"/><path d="M286 410l30 22 30-22"/><path d="M106 446l30 22 30-22"/><path d="M226 446l30 22 30-22"/><path d="M346 446l30 22 30-22"/><path d="M166 482l30 22 30-22"/><path d="M286 482l30 22 30-22"/></g></svg></span><button class="theme-btn noprint" id="themeBtn" onclick="toggleTheme()" title="Przełącz tryb jasny/ciemny" aria-label="Przełącz motyw"></button></div>
+    <h1>Ateny</h1>
+    <div class="it" lang="el">Αθήνα, Ιανουάριος 2027</div>
+    <div class="hdr-info"><span id="subtitle"></span><span class="cd-head" id="cdHead"></span></div>
   </div>
-  <div class="hdr-rule"></div>
-  <div class="sub" id="subtitle"></div>
-  <div class="hdr-info-row">
-    <div class="cd-head" id="cdHead"></div>
-    <button class="theme-btn noprint" id="themeBtn" onclick="toggleTheme()" title="Przełącz tryb jasny/ciemny" aria-label="Przełącz motyw">🌙</button>
-  </div>
-  <div class="tiles hdr-tiles-b"></div>
-</div>
-<div class="tabs">
-  <div class="tab on" onclick="selectTab(0)"><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg>Plan</div>
-  <div class="tab" onclick="selectTab(1)"><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.2 12.5 12 21.5l3.8-9"/><path d="M6.6 12.5a5.4 4.6 0 0 1 10.8 0Z"/><circle cx="12" cy="5.4" r="2.8"/></svg>Jedzenie</div>
+  <div class="meander"></div>
+</header>
+<div class="tabs wrap" role="tablist">
+  <button class="tab on" role="tab" onclick="selectTab(0)"><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg>Plan</button>
+  <button class="tab" role="tab" onclick="selectTab(1)"><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.2 12.5 12 21.5l3.8-9"/><path d="M6.6 12.5a5.4 4.6 0 0 1 10.8 0Z"/><circle cx="12" cy="5.4" r="2.8"/></svg>Jedzenie</button>
 </div>
 <div class="pnl on" id="pplan"></div>
 <div class="pnl" id="pfood"></div>
-<div class="noprint" style="text-align:center;margin:26px auto 0;max-width:740px"><button class="print-btn" onclick="window.print()">🖨️ Drukuj / zapisz PDF</button></div>
-<div class="ft" id="footer"></div>
-<div class="tiles ft-tiles"></div>
+<div class="wrap"><div class="foot"><span class="ft" id="footer"></span><button class="print-btn noprint" onclick="window.print()">Drukuj albo zapisz PDF</button></div></div>
 
 <script>
 const TAB_NAMES=['plan','jedzenie'];
 const TZ='Europe/Athens';
-function sw(i){document.querySelectorAll('.tab').forEach((t,j)=>t.classList.toggle('on',j===i));document.querySelectorAll('.pnl').forEach((p,j)=>p.classList.toggle('on',j===i));const np=document.getElementById('nowPill');if(np)np.style.display=(i===0&&np.dataset.has==='1')?'flex':'none'}
+function sw(i){document.querySelectorAll('.tab').forEach((t,j)=>{t.classList.toggle('on',j===i);t.setAttribute('aria-selected',j===i)});document.querySelectorAll('.pnl').forEach((p,j)=>p.classList.toggle('on',j===i));const np=document.getElementById('nowPill');if(np)np.style.display=(i===0&&np.dataset.has==='1')?'flex':'none'}
 function selectTab(i){sw(i);try{history.replaceState(null,'','#'+TAB_NAMES[i])}catch(e){location.hash=TAB_NAMES[i]}}
 function tabFromHash(){const h=decodeURIComponent(location.hash.slice(1));if(/^d\d+$/.test(h))return 0;const i=TAB_NAMES.indexOf(h);return i>=0?i:0}
 function esc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML}
@@ -518,14 +464,62 @@ const D=parse(PLAN_DATA);
 function dayNumOf(d){const m=d.lb.match(/\d+/);return m?+m[0]:0}
 const TRIP_DAYS=Math.max(0,...D.parts.flatMap(p=>p.days).map(dayNumOf));
 document.getElementById('subtitle').textContent=D.meta.subtitle||'';
-document.getElementById('footer').innerHTML=`Ateny 2027 · Ostatnia aktualizacja: ${esc(D.meta.updated||'?')}`;
+document.getElementById('footer').innerHTML=`Ostatnia aktualizacja: ${esc(D.meta.updated||'?')}`;
 
 const PIN_SVG='<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>';
-const PLANE_SVG='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px"><path d="M16 10h4a2 2 0 0 1 0 4h-4l-4 7h-3l2 -7h-4l-2 2h-3l2 -4l-2 -4h3l2 2h4l-2 -7h3z"/></svg>';
-function mapChip(mq,label){return `<a class="mchip" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mq)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${PIN_SVG}${label||'mapa'}</a>`}
+// ── Ikony ── emoji zostają w PLAN_DATA jako znaczniki, na stronie zastępuje je rysunek jedną kreską.
+// Nowe emoji w planie → dopisz je w EMO (i ewentualnie rysunek w ICO); bez wpisu pokaże się romb.
+const ICO={
+  dot:'<path d="m12 7 5 5-5 5-5-5Z"/>',
+  plane:'<path d="M16 10h4a2 2 0 0 1 0 4h-4l-4 7H9l2-7H7l-2 2H2l2-4-2-4h3l2 2h4L9 3h3Z"/>',
+  bag:'<rect x="5.5" y="8" width="13" height="12" rx="1.5"/><path d="M9.5 8V4h5v4M10 11.5v5M14 11.5v5"/>',
+  passport:'<rect x="5" y="3" width="14" height="18" rx="1.5"/><circle cx="12" cy="10.5" r="3.4"/><path d="M9 17.3h6"/>',
+  key:'<circle cx="8" cy="16" r="4"/><path d="M11 13 20 4M16 8l3 3"/>',
+  basket:'<path d="M3 10h18l-2 10H5ZM8 10l3-6M16 10l-3-6M9.5 13.5v3M14.5 13.5v3"/>',
+  walk:'<circle cx="13.2" cy="4.3" r="1.7"/><path d="m8.5 21 3-6L10 12l1-4.2 3.2 1.4 1.3 2.4 2.5 1M11 7.8 7.8 9.6 7 12.8M11.7 14.8l2.6 2.4 1.2 3.8"/>',
+  fez:'<path d="M5.5 16 7 7h8l1.5 9ZM15 7c3 0 4.5 1.5 4.5 5v4M18.5 16h2l.3 4h-2.6ZM11 7V5.2"/>',
+  houses:'<path d="M2.5 20h19M3.5 20v-8L8 8l4.5 4v8M12.5 12V8.5L16.5 5l4 3.5V20M7 20v-4h2v4M16.5 11.5v0M16.5 15.5v0"/>',
+  fork:'<path d="M7.5 11v10M4.5 3v5a3 3 0 0 0 6 0V3M7.5 3v8M17 14v7M17 14c-2 0-2.7-2-2.7-5S15.500 3 17 3Z"/>',
+  glass:'<path d="M7.5 3.5h9l-.7 5.8a3.8 3.8 0 0 1-7.6 0ZM12 13v7.500M8.500 20.500h7"/>',
+  cup:'<path d="M4.500 9h12v5.500a4.500 4.500 0 0 1-4.500 4.500H9a4.500 4.500 0 0 1-4.500-4.500ZM16.500 10.500h1.300a2.500 2.500 0 0 1 0 5h-1.500M8.500 3.500v2.500M12.500 3.500v2.500"/>',
+  ticket:'<path d="M3 6.500h18v3a2.500 2.500 0 0 0 0 5v3H3v-3a2.500 2.500 0 0 0 0-5ZM14.500 9.500v5"/>',
+  theatre:'<path d="M2.500 7a9.500 9.500 0 0 0 19 0M6 7a6 6 0 0 0 12 0M9.500 7a2.500 2.500 0 0 0 5 0M2.500 7H21.500M8 11.500l-2.500 3.600M16 11.500l2.500 3.600M12 13v3.500"/>',
+  temple:'<path d="M3 9 12 4l9 5ZM5.500 9v8.500M9.800 9v8.500M14.200 9v8.500M18.500 9v8.500M4.500 17.500h15M3 20.500h18"/>',
+  rock:'<path d="M2.500 19 9 7.500l3.700 6L15.200 10l6.300 9Z"/>',
+  amphora:'<path d="M9.500 3h5M10.300 3v3.700C7.700 8 6.800 10 6.800 12.300c0 3.400 2.700 5.700 3.700 8.700h3c1-3 3.700-5.300 3.700-8.700 0-2.300-.9-4.300-3.500-5.600V3M10.300 4.700c-3.600-.8-5.600 1.200-4 5M13.700 4.700c3.600-.8 5.600 1.200 4 5M7 12.500h10"/>',
+  shop:'<path d="M5.500 8.500h13l1 12h-15ZM9 11.500V7a3 3 0 0 1 6 0v4.500"/>',
+  sun2:'<path d="M2.500 17h19M6.500 20.500h11M6.500 17a5.500 5.500 0 0 1 11 0M12 5v3.500M4.600 9.600l2 2M19.400 9.600l-2 2"/>',
+  tree:'<path d="M12 3 7 10h2.500L5 16.500h14L14.500 10H17ZM12 16.500V21"/>',
+  car:'<path d="M4 17v-4.500L6.200 7h11.600l2.200 5.500V17ZM4 12.500h16M6 17v2.500M18 17v2.500M7.500 14.800h1M15.500 14.800h1"/>',
+  taxi:'<path d="M4 17v-4.500L6.200 7h11.600l2.200 5.500V17ZM4 12.500h16M6 17v2.500M18 17v2.500M7.500 14.800h1M15.500 14.800h1M9.500 7V4h5v3"/>',
+  spring:'<path d="M3 15c1.500-1.300 3-1.300 4.500 0s3 1.300 4.500 0 3-1.300 4.500 0 3 1.300 4.500 0M3 19.500c1.500-1.300 3-1.300 4.500 0s3 1.300 4.500 0 3-1.300 4.500 0 3 1.300 4.500 0M8 11c-1.300-1.800 1.300-2.700 0-4.800M12 11c-1.300-1.800 1.300-3.700 0-6.300M16 11c-1.300-1.800 1.300-2.700 0-4.800"/>',
+  fish:'<path d="M21.500 12c-2.300 3.300-5.300 5-8.500 5-3 0-5.700-1.700-8-5 2.300-3.300 5-5 8-5 3.200 0 6.200 1.700 8.500 5ZM5 12 2 8.500v7ZM16.800 10.800v0M12.500 9.500c1 1.600 1 3.400 0 5"/>',
+  metro:'<rect x="5.500" y="3.500" width="13" height="13.500" rx="3"/><path d="M5.500 11h13M8.500 17l-2 3.500M15.500 17l2 3.500M9 14v0M15 14v0"/>',
+  ship:'<path d="M2.500 14h19l-2.300 5.500H4.800ZM5.500 14v-4H16l2.500 4M8.500 10V6h4.500v4"/>',
+  church:'<path d="M12 2.500v4M10.200 4.200h3.600M7.500 12a4.500 4.500 0 0 1 9 0ZM7.500 12 5 14.500V20.500M16.500 12l2.500 2.500v6M3 20.500h18M10.300 20.500V17a1.700 1.700 0 0 1 3.400 0v3.500"/>',
+  nut:'<path d="M12 3.500c4 2.700 6 6 6 9.500a6 6 0 0 1-12 0c0-3.500 2-6.800 6-9.500ZM12 3.500c2 5 2 10.500 0 15.500"/>',
+  stadium:'<path d="M4 20.500V11a8 8 0 0 1 16 0v9.500h-4V11a4 4 0 0 0-8 0v9.500ZM6 20.500V11a6 6 0 0 1 12 0v9.500"/>',
+  cable:'<path d="M3 7.500l18-4M12 5.500V10"/><rect x="5.500" y="10" width="13" height="10" rx="2"/><path d="M5.500 15h13M12 10v5"/>',
+  clock:'<circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/>',
+  bed:'<path d="M3 19.500V6M3 16.500h18v3M21 16.500V14a3.500 3.500 0 0 0-3.500-3.500H10v6"/><circle cx="6.500" cy="12.800" r="1.600"/>',
+  mail:'<rect x="3" y="5.500" width="18" height="13" rx="1.500"/><path d="m3.500 7 8.500 6.500L20.500 7"/>',
+  thermo:'<path d="M14.500 13.500v-8a2.500 2.500 0 0 0-5 0v8a4.500 4.500 0 1 0 5 0ZM12 9.500v7.500"/>',
+  euro:'<circle cx="12" cy="12" r="8.500"/><path d="M15.200 8.800a4 4 0 1 0 0 6.400M7.200 11h5.300M7.200 13.200h4.800"/>',
+  shoe:'<path d="M3 16.500V8l3.500 2L9.500 8l4 5 5 1c1.700.4 2.500 1 2.500 2.500ZM3 19.500h18M10.700 12l1.500-1.300M12.700 14.200l1.300-1.300"/>',
+  drop:'<path d="M12 3.500c3.700 4.500 5.700 7.200 5.700 10.300a5.700 5.700 0 0 1-11.400 0c0-3.100 2-5.800 5.700-10.300Z"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2.500M12 18.500V21M3 12h2.500M18.500 12H21M5.600 5.600l1.800 1.800M16.600 16.600l1.800 1.800M18.400 5.600l-1.800 1.800M7.400 16.600l-1.800 1.800"/>',
+  moon:'<path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500Z"/>',
+  check:'<path d="m5 12.500 4.500 4.500L19 7.500"/>'
+};
+const EMO={'🛫':'plane','🛬':'plane','✈':'plane','🛄':'bag','🧳':'bag','🛂':'passport','🔑':'key','🛒':'basket','🚶':'walk','💂':'fez','🏘':'houses','🍽':'fork','🍸':'glass','🥃':'glass','🍷':'glass','🍳':'cup','☕':'cup','🎟':'ticket','🎫':'ticket','🎭':'theatre','🏛':'temple','🗿':'rock','🏺':'amphora','🛍':'shop','🌇':'sun2','🌅':'sun2','🌲':'tree','🌳':'tree','🚗':'car','🚕':'taxi','♨':'spring','🐟':'fish','🚇':'metro','⛴':'ship','⛪':'church','🥜':'nut','🏟':'stadium','🚡':'cable','⏰':'clock','🕐':'clock','🏨':'bed','✉':'mail','🌡':'thermo','💶':'euro','👟':'shoe','💧':'drop'};
+function ico(k){return `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICO[k]||ICO.dot}</svg>`}
+// „🚕 Tytuł" → {k:'taxi', t:'Tytuł'}
+function splitEmo(s){const m=/^(\p{Extended_Pictographic})\uFE0F?\s*/u.exec(s||'');return m?{k:EMO[m[1]]||'dot',t:s.slice(m[0].length)}:{k:'dot',t:s||''}}
+function mapUrl(q){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)}
+function mapChip(mq,label){return `<a class="mchip" href="${mapUrl(mq)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${PIN_SVG}${label||'mapa'}</a>`}
 
 // Format a schedule note: emphasise the opening-hours (🕐) segment
-function fmtNote(n){const e=esc(n);const i=e.indexOf('🕐');return i<0?e:e.slice(0,i)+'<span class="hrs">'+e.slice(i)+'</span>'}
+function fmtNote(n){const e=esc(n);const i=e.indexOf('🕐');return i<0?e:e.slice(0,i)+'<span class="hrs">'+ico('clock')+e.slice(i+2).trim()+'</span>'}
 
 // Render plan
 const tipMap={};D.tips.forEach(t=>{(t.keys||[{v:'',tm:t.tm}]).forEach(k=>{const key=tipKey(t.day,k.v,k.tm);(tipMap[key]=tipMap[key]||[]).push(t)})});
@@ -541,14 +535,14 @@ function foodMq(title,dnum){
   if(area)return 'restauracje '+area+(city&&area.toLowerCase()!==city.toLowerCase()?' '+city:'');
   return city?'restauracje '+city:'';
 }
-// Zdjęcia dni — nagłówek karty dnia (Wikimedia Commons). {f:plik, t:tytuł} + opcjonalnie {pos:object-position kadru, by:autor, lic:licencja, u:link do źródła}
+// Zdjęcia dni — nagłówek karty dnia (Wikimedia Commons). {f:plik, t:tytuł} + opcjonalnie {v:klucz wariantu — zdjęcie tylko przy tym wariancie, pos:object-position kadru, by:autor, lic:licencja, u:link do źródła}
 const DAY_IMG={
  1:[{f:'img/ateny.jpg',t:'Akropol widziany z Likabettosu',by:'Jakub Hałun',lic:'CC BY 4.0',u:'https://commons.wikimedia.org/wiki/File:View_of_the_Acropolis_of_Athens_from_Lycabettus,_20240531_1922_9902.jpg'}],
  2:[{f:'img/partenon.jpg',t:'Wschodnia fasada Partenonu',by:'Jebulon',lic:'CC0',u:'https://commons.wikimedia.org/wiki/File:Parthenon_east_side_Acropolis_Athens,_Greece.jpg'}],
- 3:[{f:'img/sunion.jpg',t:'Świątynia Posejdona na przylądku Sunion',by:'Berthold Werner',lic:'CC BY-SA 3.0',u:'https://commons.wikimedia.org/wiki/File:Greece_Cape_Sounion_BW_2017-10-09_10-54-42.jpg'},{f:'img/egina.jpg',t:'Świątynia Afai na Eginie',by:'Diego Delso',lic:'CC BY-SA 4.0',u:'https://commons.wikimedia.org/wiki/File:Templo_de_Afaya,_Egina,_Grecia,_2025-08-16,_DD_08.jpg'}],
+ 3:[{v:'A',f:'img/sunion.jpg',t:'Świątynia Posejdona na przylądku Sunion',by:'Berthold Werner',lic:'CC BY-SA 3.0',u:'https://commons.wikimedia.org/wiki/File:Greece_Cape_Sounion_BW_2017-10-09_10-54-42.jpg'},{v:'B',f:'img/egina.jpg',t:'Świątynia Afai na Eginie',by:'Diego Delso',lic:'CC BY-SA 4.0',u:'https://commons.wikimedia.org/wiki/File:Templo_de_Afaya,_Egina,_Grecia,_2025-08-16,_DD_08.jpg'}],
  4:[{f:'img/stadion.jpg',t:'Stadion Panatenajski',by:'Jebulon',lic:'CC0',u:'https://commons.wikimedia.org/wiki/File:Panathenaic_stadium_Athens_Greece.jpg'}]
 };
-function imgCredit(im){return im.by?` · fot. ${esc(im.by)} — <a href="${im.u}" target="_blank" rel="noopener">${esc(im.lic||'źródło')}</a>`:''}
+function imgCredit(im){return im.by?`, fot. ${esc(im.by)}, <a href="${im.u}" target="_blank" rel="noopener">${esc(im.lic||'źródło')}</a>`:''}
 function openPhoto(dnum,ix){const im=(DAY_IMG[dnum]||[])[ix];if(!im)return;
   let ov=document.getElementById('imgLightbox');
   if(!ov){ov=document.createElement('div');ov.id='imgLightbox';ov.className='lightbox';document.body.appendChild(ov);ov.addEventListener('click',e=>{if(e.target===ov)closeLightbox()});}
@@ -574,12 +568,12 @@ function setVariant(key,v){
 }
 function variantBar(key,od,act){
   let h='<div class="vsel">';
-  if(od.vh)h+=`<div class="vsel-h">${esc(od.vh)}</div>`;
+  if(od.vh)h+=`<div class="vsel-h">${esc(splitEmo(od.vh).t)}</div>`;
   h+='<div class="vsel-btns noprint">';
-  od.vr.forEach(v=>{h+=`<button class="vbtn${act===v.k?' on':''}" onclick="setVariant('${esc(key)}','${esc(v.k)}')"><b>${esc(v.k)}</b>${esc(v.lb)}</button>`});
-  h+=`<button class="vbtn${act==='ALL'?' on':''}" onclick="setVariant('${esc(key)}','ALL')">Oba</button></div>`;
+  od.vr.forEach(v=>{h+=`<button class="vbtn${act===v.k?' on':''}" aria-pressed="${act===v.k}" onclick="setVariant('${esc(key)}','${esc(v.k)}')"><i>${esc(v.k)}</i>${esc(splitEmo(v.lb).t)}</button>`});
+  h+=`<button class="vbtn${act==='ALL'?' on':''}" aria-pressed="${act==='ALL'}" onclick="setVariant('${esc(key)}','ALL')">Oba</button></div>`;
   (act==='ALL'?od.vr:od.vr.filter(v=>v.k===act)).forEach(v=>{
-    h+=`<div class="vsel-d"><b>${esc(v.k)} · ${esc(v.lb)}</b> — ${esc(v.sh)}${v.cond?`<div class="vsel-c">✔ ${esc(v.cond)}</div>`:''}</div>`;
+    h+=`<div class="vsel-d">${act==='ALL'?`<b>${esc(v.k)}, ${esc(splitEmo(v.lb).t)}.</b> `:''}${esc(v.sh)}${v.cond?` <span class="vsel-c">${esc(v.cond)}</span>`:''}</div>`;
   });
   return h+'</div>';
 }
@@ -623,10 +617,10 @@ function fmtMm(v){return(Math.round(v*10)/10).toFixed(1).replace('.',',')}
 function hhmmToMin(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());return m?+m[1]*60+ +m[2]:null}
 function dayWxStrip(dnum){
   const n=+dnum,wx=dnum?wxHours(n):null;if(!wx)return'';
-  if(Math.max.apply(null,wx.hp)<20&&Math.max.apply(null,wx.hm)<0.2)return'<div class="wxs dry noprint">☀️ Bez opadów w prognozie</div>';
+  if(Math.max.apply(null,wx.hp)<20&&Math.max.apply(null,wx.hm)<0.2)return'<div class="wxs dry noprint">Bez opadów w prognozie</div>';
   let bi=0;for(let i=1;i<WX_HN;i++)if((wx.hp[i]||0)>(wx.hp[bi]||0))bi=i;
   const rd=i=>{const p=Math.round(wx.hp[i]||0),mm=wx.hm[i]||0;return(WX_H0+i)+':00 · '+p+'%'+(mm>=0.1?' · '+fmtMm(mm)+' mm':' · bez opadów')};
-  const def='szczyt '+rd(bi);
+  const def='Deszcz, szczyt '+rd(bi);
   let h='<div class="wxs noprint"><div class="wxs-bars" title="Prognoza godzinowa opadów 6:00–23:00 (Open-Meteo). Wysokość słupka = szansa opadów, ciemniejszy rdzeń = ilość mm/h. Dotknij paska (albo przeciągnij palcem), żeby zobaczyć wartości.">';
   for(let i=0;i<WX_HN;i++){
     const hr=WX_H0+i,p=Math.round(wx.hp[i]||0),mm=wx.hm[i]||0,lv=wxLevel(p,mm);
@@ -685,62 +679,74 @@ function wxMark(dnum,tm,nextTm){
   }
   const lv=bp<0?0:wxLevel(bp,bmm);
   if(!lv)return'';
-  return`<span class="stw lv${lv} noprint" title="szczyt ${bh}:00 · ${bp}%${bmm>=0.1?' · '+fmtMm(bmm)+' mm':''}">${WX_UMB}${bp}%${bmm>=0.5?'<i>'+fmtMm(bmm)+' mm</i>':''}</span>`;
+  return`<span class="stw lv${lv} noprint" title="szczyt ${bh}:00 · ${bp}%${bmm>=0.1?' · '+fmtMm(bmm)+' mm':''}">${WX_UMB}${bp}%</span>`;
 }
-// Notki dnia — wątki wyjęte z opisu: kontekst (kreska neutralna) i akcje do wykonania (kreska indygo)
+// Notki dnia: akcje (`>!`) na górze i zawsze otwarte, informacje zwinięte do samej etykiety
 function dayNotes(od){
   const ns=od.nt||[];if(!ns.length)return'';
-  return'<div class="dnt">'+ns.map(n=>
-    `<div class="dnt-i${n.act?' act':''}">${n.ic?`<span class="dnt-ic">${esc(n.ic)}</span>`:'<span class="dnt-ic"></span>'}`
-    +`<div class="dnt-b">${n.lb?`<b>${esc(n.lb)}</b> `:''}${fmtNote(n.tx)}</div></div>`
+  const head=n=>ico(splitEmo(n.ic).k)+'<span>'+esc(n.lb)+'</span>';
+  return'<div class="dnt">'+[...ns.filter(n=>n.act),...ns.filter(n=>!n.act)].map(n=>
+    n.act||!n.lb?`<div class="dnt-i${n.act?' act':''}">${n.lb?`<div class="dnt-h">${head(n)}</div>`:''}<div class="dnt-b">${fmtNote(n.tx)}</div></div>`
+    :`<details class="dnt-i"><summary class="dnt-h">${head(n)}<span class="pm"></span></summary><div class="dnt-b">${fmtNote(n.tx)}</div></details>`
   ).join('')+'</div>';
 }
 function dayMetaLine(dnum){
   const n=+dnum;const g=DAY_GEO[n];if(!g||!dnum)return'';
   const ds=dayDate(n);if(!ds)return'';
   const sun=sunTimes(ds,g[0],g[1]);
-  let h=sun?`🌅 ${sun.rise} · 🌇 ${sun.set}`:'';
+  let h=sun?`<span title="Wschód i zachód słońca">${ico('sun')}${sun.rise}–${sun.set}</span>`:'';
   const wx=(getWxCache().d||{})[n];
-  const pp=(wx&&wx.pp!=null&&!wxHours(n))?' · ☔ '+Math.round(wx.pp)+'%':''; // przy pasku godzinowym dzienne % byłoby zdublowane
-  if(wx&&wx.tx!=null)h+=`${h?' &nbsp;·&nbsp; ':''}🌡️ ${Math.round(wx.tx)}°/${Math.round(wx.tn)}°${pp}`;
-  return h?`<div class="dwx" title="Wschód i zachód słońca (obliczane) · prognoza: Open-Meteo, odświeżana gdy jest internet">${h}</div>`:'';
+  if(wx&&wx.tx!=null)h+=`<span title="Prognoza: Open-Meteo">${ico('thermo')}${Math.round(wx.tn)}–${Math.round(wx.tx)}°C</span>`;
+  if(wx&&wx.pp!=null&&!wxHours(n))h+=`<span title="Szansa opadów">${ico('drop')}${Math.round(wx.pp)}%</span>`; // przy pasku godzinowym byłoby zdublowane
+  return h;
 }
-const ROMAN=['I','II','III','IV','V','VI'];
 function renderPlanTab(){
-  let h1='',nav='<div class="day-nav"><button class="dn-top noprint" onclick="scrollToTop()" title="Przewiń na górę" aria-label="Przewiń na górę">↑</button>';
-  D.parts.forEach((part,pi)=>{
-    const c=String(pi%3+1);
-    const pm=part.title.match(/^\s*(Część\s*\d+)\s*[:：]\s*(.+)$/i);
-    const pk=(pm?pm[1]:part.title).toUpperCase();
-    const pn=pm?pm[2]:part.title;
+  let h1='',nav='<nav class="day-nav noprint" aria-label="Dni">';
+  D.parts.forEach(part=>{
+    const pm=part.title.match(/^\s*Część\s*\d+\s*[:：]\s*(.+)$/i);
     // Nagłówek części tylko przy kilku częściach — przy jednej byłby pustym ozdobnikiem
-    if(D.parts.length>1)h1+=`<div class="pdiv p-${c}"><div class="tile">${ROMAN[pi]||pi+1}</div><div class="pt"><div class="pk">${esc(pk)}</div><div class="pn">${esc(pn)}</div></div></div>`;
+    if(D.parts.length>1)h1+=`<div class="pdiv">${esc(pm?pm[1]:part.title)}</div>`;
     part.days.forEach(od=>{
       const dnum=String(dayNumOf(od)),anchor='d'+dnum;
-      nav+=`<a class="dn-${c}" href="#${anchor}">${dnum}</a>`;
+      const wd=od.ds.split(' ');nav+=`<a href="#${anchor}" data-d="${dnum}" aria-label="Dzień ${dnum}, ${esc(od.ds)}"><span>${esc(wd[0])}</span><b>${esc((wd[1]||dnum).split('.')[0])}</b></a>`;
       const vrs=od.vr||[],act=activeVariant(dnum,vrs);
       const rows=vrs.length?od.sc.filter(s=>!s.v||act==='ALL'||s.v===act):od.sc;
       const has=rows.length>0,tbd=has?'':'tbd',dtitle=od.ts||od.lb;
-      const dimgs=DAY_IMG[+dnum]||null;
-      const collage=dimgs?`<div class="day-collage${dimgs.length===1?' single':''}">${dimgs.map((im,ix)=>`<img src="${im.f}"${im.pos?` style="object-position:${esc(im.pos)}"`:''} alt="${esc(im.t)}" title="${esc(im.t)}" loading="lazy" onclick="openPhoto(${+dnum},${ix})">`).join('')}</div>`:'';
-      h1+=`<div class="dc p-${c}" id="${anchor}">${collage}<div class="dh"><div class="tile">${dnum}</div><div class="dt"><div class="dn">${esc(dtitle)}</div><div class="dd">${esc(od.ds)}</div>${dayMetaLine(dnum)}</div></div>${dayWxStrip(dnum)}<div class="db ${tbd}"><div class="ds">${esc(od.sm)}</div>${dayNotes(od)}`;
+      const dimgs=(DAY_IMG[+dnum]||[]).map((im,ix)=>({im,ix})).filter(o=>!o.im.v||act==='ALL'||o.im.v===act);
+      const collage=dimgs.length?`<div class="day-collage">${dimgs.map(({im,ix})=>`<img src="${im.f}"${im.pos?` style="object-position:${esc(im.pos)}"`:''} alt="${esc(im.t)}" title="${esc(im.t)}" loading="lazy" onclick="openPhoto(${+dnum},${ix})">`).join('')}</div>`:'';
+      h1+=`<section class="dc${collage?'':' nophoto'}" id="${anchor}">${collage}<div class="dh"><h2 class="dn">${esc(dtitle)}</h2><div class="dd"><span>${esc(od.lb)}, ${esc(od.ds)}</span>${dayMetaLine(dnum)}</div></div>${dayWxStrip(dnum)}<div class="db ${tbd}"><p class="ds">${esc(od.sm)}</p>${dayNotes(od)}`;
       if(vrs.length)h1+=variantBar(dnum,od,act);
-      if(has){h1+='<div class="sch">';rows.forEach((s,si)=>{const emq=s.mq||(isFood(s.ti)?foodMq(s.ti,dnum):'');const ti=emq?`<a class="mlink" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(emq)}" target="_blank" rel="noopener">${esc(s.ti)}</a>`:esc(s.ti);const stips=tipMap[tipKey(dnum,s.v,s.tm)]||[];let th='';stips.forEach(tip=>{th+=`<details class="tip-d"><summary class="tip-s">${esc(tip.icon)} ${esc(tip.ti)}</summary><div class="tip-b">${esc(tip.dx)}</div></details>`});const bdg=(s.v&&act==='ALL')?`<span class="vbadge">${esc(s.v)}</span>`:'';h1+=`<div class="sr" data-tm="${esc(s.tm)}"><div class="st">${esc(s.tm)}${wxMark(dnum,s.tm,rows[si+1]&&rows[si+1].tm)}</div><div class="sdot"></div><div class="sc"><strong>${bdg}${ti}</strong>${s.nt?'<br><span class="n">'+fmtNote(s.nt)+'</span>':''}${th}</div></div>`});h1+='</div>'}
+      if(has){
+        h1+='<div class="sch">';
+        rows.forEach((s,si)=>{
+          const e=splitEmo(s.ti),q=s.mq||(isFood(s.ti)?foodMq(s.ti,dnum):'');
+          const ti=q?`<a class="mlink" href="${mapUrl(q)}" target="_blank" rel="noopener">${esc(e.t)}</a>`:esc(e.t);
+          const th=(tipMap[tipKey(dnum,s.v,s.tm)]||[]).map(tip=>`<details class="tip-d"><summary class="tip-s">${esc(tip.ti)}<span class="pm"></span></summary><div class="tip-b">${esc(tip.dx)}</div></details>`).join('');
+          const bdg=(s.v&&act==='ALL')?`<span class="vbadge">${esc(s.v)}</span>`:'';
+          h1+=`<div class="sr" data-tm="${esc(s.tm)}"><div class="si">${ico(e.k)}</div><div class="sc"><div class="sh"><span class="st">${esc(s.tm)}</span><strong>${bdg}${ti}</strong>${wxMark(dnum,s.tm,rows[si+1]&&rows[si+1].tm)}</div>${s.nt?`<div class="n">${fmtNote(s.nt)}</div>`:''}${th}</div></div>`;
+        });
+        h1+='</div>';
+      }
       // Nocleg: link do mapy; lot albo „do ustalenia" — zwykły tekst
       const isFlight=/^lot/i.test(od.ht),plainHt=isFlight||/do ustalenia/i.test(od.ht);
-      const htLink=plainHt?esc(od.ht):`<a class="mlink" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(od.ht)}" target="_blank" rel="noopener">${esc(od.ht)}</a>`;
-      if(od.ht)h1+=`<div class="dht">${isFlight?'✈️':'🏨'} ${htLink}</div>`;
-      h1+='</div></div>';
+      if(od.ht)h1+=`<div class="dht">${ico(isFlight?'plane':'bed')}<span>${plainHt?esc(od.ht):`<a class="mlink" href="${mapUrl(od.ht)}" target="_blank" rel="noopener">${esc(od.ht)}</a>`}</span></div>`;
+      h1+='</div></section>';
     });
   });
   if(!imgCredits){
     const credited=Object.values(DAY_IMG).flat().filter(im=>im.by);
-    if(credited.length)imgCredits='<details class="img-credits"><summary>📷 Źródła zdjęć — Wikimedia Commons</summary><div class="img-credits-b">'+credited.map(im=>`${esc(im.t)}${imgCredit(im)}`).join('<br>')+'</div></details>';
+    if(credited.length)imgCredits='<details class="img-credits"><summary class="mlink">Źródła zdjęć</summary><div class="img-credits-b">'+credited.map(im=>`${esc(im.t)}${imgCredit(im)}`).join('<br>')+'</div></details>';
   }
-  document.getElementById('pplan').innerHTML=nav+'</div>'+h1+imgCredits;
-  updateNowMode();
+  document.getElementById('pplan').innerHTML=nav+'</nav>'+h1+imgCredits;
+  updateNowMode();spyDays();
 }
-function scrollToTop(){window.scrollTo({top:0,behavior:'smooth'})}
+// Podkreślenie dnia, który jest właśnie na ekranie
+function spyDays(){
+  let on='';
+  document.querySelectorAll('.dc').forEach(d=>{if(d.getBoundingClientRect().top<innerHeight*.35)on=d.id.slice(1)});
+  document.querySelectorAll('.day-nav a').forEach(a=>a.classList.toggle('on',a.dataset.d===on));
+}
+addEventListener('scroll',spyDays,{passive:true});
 
 // ── Jedzenie: checklista „spróbowane" (localStorage) ──
 function getChk(store){try{return JSON.parse(localStorage.getItem(store)||'{}')}catch(e){return{}}}
@@ -758,23 +764,22 @@ const FOOD_ICON={
   wine:'<path d="M7.8 3.5h8.4l-.7 5.3a3.5 3.5 0 0 1-7 0Z"/><path d="M12 12.3V20M8.8 20h6.4"/>'
 };
 function foodIcon(k){return `<svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${FOOD_ICON[k]||FOOD_ICON.plate}</svg>`}
-const FOOD_MON={'Na szybko':['skewer','p-1'],'Meze i tawerna':['plate','p-2'],'Z morza':['fish','p-3'],'Słodkie i kawa':['coffee','p-1'],'Do picia':['wine','p-2']};
+const FOOD_MON={'Na szybko':'skewer','Meze i tawerna':'plate','Z morza':'fish','Słodkie i kawa':'coffee','Do picia':'wine'};
 function toggleFood(key){const s=getChk(FOOD_STORE);s[key]=!s[key];saveChk(FOOD_STORE,s);renderFood()}
 function renderFood(){
   const s=getChk(FOOD_STORE),items=D.food;
   const groups=[],map={};
   items.forEach(it=>{const g=it.grp;if(!map[g]){map[g]={grp:g,items:[]};groups.push(map[g])}map[g].items.push(it)});
   const totalDone=items.filter(it=>s[slug(it.lb)]).length;
-  let h=`<div class="ck-top"><div class="ck-bar"><div class="ck-bar-f" style="width:${items.length?Math.round(totalDone/items.length*100):0}%"></div></div><div class="ck-top-l">${totalDone} / ${items.length}</div></div>`;
+  let h=`<div class="ck-top"><div class="ck-bar"><div class="ck-bar-f" style="width:${items.length?Math.round(totalDone/items.length*100):0}%"></div></div><div>Spróbowane ${totalDone} z ${items.length}</div></div>`;
   groups.forEach(g=>{
     const gd=g.items.filter(it=>s[slug(it.lb)]).length;
-    const mon=FOOD_MON[g.grp]||['plate','p-1'];
-    h+=`<div class="ck-grp ${mon[1]}">${foodIcon(mon[0])}<span class="ck-gt2">${esc(g.grp)}</span><span class="gl"></span><span class="ck-gc2">${gd}/${g.items.length}</span></div><div class="ck-card">`;
+    h+=`<div class="ck-grp">${foodIcon(FOOD_MON[g.grp])}<h2 class="ck-gt2">${esc(g.grp)}</h2><span class="ck-gc2">${gd} z ${g.items.length}</span></div><div>`;
     g.items.forEach(it=>{const key=slug(it.lb),ck=!!s[key];
-      let txt='<b>'+esc(it.lb)+'</b>'+(it.dt?'<span class="ck-d"> — '+esc(it.dt)+'</span>':'');
+      let txt='<b>'+esc(it.lb)+'</b>'+(it.dt?'<span class="ck-d">'+esc(it.dt)+'</span>':'');
       if(it.mq)txt+=' '+mapChip(it.mq);
       if(it.recs.length)txt+='<span class="food-recs">'+it.recs.map(r=>mapChip(r.mq,esc(r.nm))).join('')+'</span>';
-      h+=`<div class="ck-row ${ck?'ck-on':''}" onclick="toggleFood('${key}')"><span class="ck-cb">${ck?'✓':''}</span><span class="ck-tx">${txt}</span></div>`;
+      h+=`<div class="ck-row ${ck?'ck-on':''}" onclick="toggleFood('${key}')"><span class="ck-cb">${ck?ico('check'):''}</span><span class="ck-tx">${txt}</span></div>`;
     });
     h+='</div>';
   });
@@ -784,7 +789,7 @@ renderFood();
 
 // ── Odliczanie w nagłówku ──
 function daysUntil(dateStr){const d=new Date(dateStr+'T00:00:00'),t=new Date();t.setHours(0,0,0,0);return Math.round((d-t)/86400000)}
-(function(){const el=document.getElementById('cdHead');if(!el||!D.meta.start)return;const diff=daysUntil(D.meta.start);if(diff>0)el.innerHTML=PLANE_SVG+' Do wylotu: '+diff+(diff===1?' dzień':' dni');else if(diff===0)el.innerHTML=PLANE_SVG+' Dziś wylot! 🇮🇹';else if(diff>-TRIP_DAYS)el.textContent='🇮🇹 Wycieczka trwa — buon viaggio!';else el.style.display='none';})();
+(function(){const el=document.getElementById('cdHead');if(!el||!D.meta.start)return;const diff=daysUntil(D.meta.start);if(diff>0)el.textContent=diff===1?'Wylot jutro':diff+' dni do wylotu';else if(diff===0)el.textContent='Dziś wylot';else if(diff>-TRIP_DAYS)el.textContent='Kaló taxídi!';else el.style.display='none';})();
 
 // ── Easter egg: 3× klik w odliczanie → pies żegna na drogę ──
 (function(){
@@ -820,14 +825,14 @@ function daysUntil(dateStr){const d=new Date(dateStr+'T00:00:00'),t=new Date();t
 })();
 
 // Print/PDF: rozwiń wszystkie ciekawostki, żeby trafiły do wydruku, potem przywróć stan na ekranie
-window.addEventListener('beforeprint',()=>{document.querySelectorAll('.tip-d:not([open])').forEach(d=>{d.open=true;d.dataset.printopen='1'})});
-window.addEventListener('afterprint',()=>{document.querySelectorAll('.tip-d[data-printopen]').forEach(d=>{d.open=false;d.removeAttribute('data-printopen')})});
+window.addEventListener('beforeprint',()=>{document.querySelectorAll('details.tip-d:not([open]),details.dnt-i:not([open])').forEach(d=>{d.open=true;d.dataset.printopen='1'})});
+window.addEventListener('afterprint',()=>{document.querySelectorAll('details[data-printopen]').forEach(d=>{d.open=false;d.removeAttribute('data-printopen')})});
 
 // ── Przełącznik motywu (jasny/ciemny, zapamiętany w localStorage) ──
 function applyTheme(t){
   document.documentElement.classList.toggle('dark',t==='dark');
-  const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='dark'?'#0c0a09':'#fcfaf7';
-  const b=document.getElementById('themeBtn');if(b)b.textContent=t==='dark'?'☀️':'🌙';
+  const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='dark'?'#161210':'#ece2d8';
+  const b=document.getElementById('themeBtn');if(b)b.innerHTML=ico(t==='dark'?'sun':'moon');
 }
 function toggleTheme(){const t=document.documentElement.classList.contains('dark')?'light':'dark';try{localStorage.setItem('ateny27_theme',t)}catch(e){}applyTheme(t)}
 applyTheme(document.documentElement.classList.contains('dark')?'dark':'light');
@@ -844,7 +849,7 @@ function ensureNowPill(){
   let p=document.getElementById('nowPill');
   if(!p){
     p=document.createElement('div');p.id='nowPill';p.className='now-pill noprint';
-    p.innerHTML='<span class="np-k">▶ TERAZ</span><span class="np-body"><span class="np-t"></span><span class="np-n"></span></span>';
+    p.innerHTML='<span class="np-k">Teraz</span><span class="np-body"><span class="np-t"></span><span class="np-n"></span></span>';
     p.onclick=()=>{if(p._target){p._target.scrollIntoView({block:'center',behavior:'smooth'})}};
     document.body.appendChild(p);
   }
@@ -853,16 +858,16 @@ function ensureNowPill(){
 function updateNowMode(){
   document.querySelectorAll('.sr-now,.sr-past').forEach(el=>el.classList.remove('sr-now','sr-past'));
   document.querySelectorAll('.today-pill').forEach(el=>el.remove());
-  document.querySelectorAll('.dc-today').forEach(el=>el.classList.remove('dc-today'));
+  document.querySelectorAll('.day-nav .today').forEach(el=>el.classList.remove('today'));
   const pill=ensureNowPill();
   const n=tripDayNum();
   const off=()=>{pill.dataset.has='0';pill.style.display='none'};
   if(n===null){off();return}
   const dc=document.getElementById('d'+n);
   if(!dc){off();return}
-  dc.classList.add('dc-today');
+  const na=document.querySelector(`.day-nav a[data-d="${n}"]`);if(na)na.classList.add('today');
   const dn=dc.querySelector('.dh .dn');
-  if(dn){const sp=document.createElement('span');sp.className='today-pill';sp.textContent='DZIŚ';dn.appendChild(sp)}
+  if(dn){const sp=document.createElement('span');sp.className='today-pill';sp.textContent='dziś';dn.appendChild(sp)}
   const cur=tzParts(TZ);
   if(!cur){off();return}
   const rows=[...dc.querySelectorAll('.sr')].map(el=>{const m=(el.dataset.tm||'').match(/^(\d{1,2}):(\d{2})/);return m?{el,min:+m[1]*60+ +m[2]}:null}).filter(Boolean);
@@ -871,9 +876,9 @@ function updateNowMode(){
   rows.forEach(r=>{if(curRow&&r.min<curRow.min)r.el.classList.add('sr-past')});
   if(curRow)curRow.el.classList.add('sr-now');
   const titleOf=r=>{const s=r.el.querySelector('.sc strong');return s?s.textContent.trim():''};
-  pill.querySelector('.np-t').textContent=curRow?(curRow.el.dataset.tm+' · '+titleOf(curRow)):('Dzień '+n+' — plan startuje o '+(rows[0]?rows[0].el.dataset.tm:'?'));
+  pill.querySelector('.np-t').textContent=curRow?(curRow.el.dataset.tm+' '+titleOf(curRow)):('Dzień '+n+' — plan startuje o '+(rows[0]?rows[0].el.dataset.tm:'?'));
   let nt='';
-  if(nextRow){const df=nextRow.min-cur.min,hh=Math.floor(df/60),mm=df%60;nt='za '+(hh?hh+' h ':'')+(mm||!hh?mm+' min':'')+' → '+titleOf(nextRow)}
+  if(nextRow){const df=nextRow.min-cur.min,hh=Math.floor(df/60),mm=df%60;nt='za '+(hh?hh+' h ':'')+(mm||!hh?mm+' min':'')+': '+titleOf(nextRow)}
   const npn=pill.querySelector('.np-n');npn.textContent=nt;npn.style.display=nt?'':'none';
   pill._target=curRow?curRow.el:dc;
   pill.dataset.has='1';
