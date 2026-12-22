@@ -1,6 +1,6 @@
 /* Service worker — tryb offline dla planu wycieczki Ateny 2027 */
 const CACHE_PREFIX = 'ateny2027-';
-const CACHE = CACHE_PREFIX + 'v16';
+const CACHE = CACHE_PREFIX + 'v17';
 const CORE = [
   './',
   './index.html',
@@ -52,7 +52,23 @@ self.addEventListener('fetch', e => {
     return;
   }
 
-  // Reszta (ikony, manifest, fonty Google): cache najpierw, w tle dociągamy i zapisujemy
+  // Manifest: sieć najpierw — z niego Android bierze kolor dolnej belki i ikonę zainstalowanej aplikacji
+  if (url.origin === location.origin && url.pathname.endsWith('/manifest.webmanifest')) {
+    e.respondWith(
+      fetch(req, { cache: 'no-cache' })
+        .then(res => {
+          if (res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE).then(c => c.put('./manifest.webmanifest', copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match('./manifest.webmanifest'))
+    );
+    return;
+  }
+
+  // Reszta (ikony, fonty Google): cache najpierw, w tle dociągamy i zapisujemy
   e.respondWith(
     caches.match(req).then(cached => {
       const fetched = fetch(req).then(res => {

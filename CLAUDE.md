@@ -5,7 +5,7 @@ Treść planu to blok tekstowy `PLAN_DATA` parsowany przez JS na sekcje, dni i p
 Strona powstała z szablonu planu Bari 2026 (`~/Documents/bari`) — mechanika ta sama, treść ateńska.
 
 Wycieczka: Ateny, 2–6.01.2027 (sob–śr), 3 osoby. Wylot sob 2.01 Ryanair KTW 12:35 → ATH 16:05, powrót śr 6.01 Wizz Air ATH 11:00 → KTW 12:35 (dwa osobne bilety).
-Logistyka: bez auta, jedna baza w centrum — nocleg: **Parthenon Retreat, Parthenonos 10 (Makrygianni)**, zarezerwowany na Bookingu z bezpłatnym odwołaniem do 19.12.2026.
+Logistyka: bez auta, jedna baza w centrum — nocleg: **Parthenon Retreat, Parthenonos 10 (Makrygianni)**, zarezerwowany na Bookingu.
 Szkielet: D1 przylot + Plaka · D2 Akropol, Muzeum Akropolu, Agora (pierwsza niedziela miesiąca = darmowe stanowiska) · D3 wariant A Sunion autem (z jeziorem Vouliagmeni) / B Egina promem · D4 stadion, Ogród Narodowy, Ermou, Muzeum Narodowe (we wtorki zimą od 13:00), Likabettos · D5 Teofania, lot.
 Tempo: to urlop — **z mieszkania nie wychodzimy przed 8:30** (śniadanie w mieszkaniu ok. 8:00). Dzień 5: śniadanie 7:45, taksówka na lotnisko 8:30.
 Strefa czasowa w kodzie: `TZ='Europe/Athens'` — **Ateny są godzinę przed Polską**. Wszystkie godziny w planie są lokalne ateńskie; wyjątek to punkty na lotnisku w Katowicach w dniu 1 (opisane jako czas polski).
@@ -193,7 +193,7 @@ Zasada: **charakter niosą dwa miejsca — fryz w nagłówku i kolorowe pole tyt
 - **Pole dnia** (`.dh`): kolor z klasy `.d-N` (`--dc` pole, `--di` litera i figura, `--clay-ink` ikony i akcenty w tekście tego dnia, osobno dla `html.dark`), figury z `DAY_FIG`. Sowa potrzebuje osobnych kolorów oczu (`--eye`, `--pup`) — jednokolorowa wygląda dziwnie, dlatego D1 ma gliniane figury. D1 wino, D2 glina, D3 oliwka, D4 ochra, D5 czerń. Nowy dzień = nowa klasa `.d-N` i wpis w `DAY_FIG`.
 - **Fonty:** Noto Serif Display 400 tylko w dużych rozmiarach (tytuł, tytuły dni, grupy jedzenia, warianty, numery dni) — w małym stopniu cienkie kreski znikają. Reszta to Commissioner 400/500.
 - **Kolory:** `--bg` ciepły kamień `#ece2d8` (szaro-beżowy pod brązy; nie idziemy w żółty krem), `--clay` glina na zaznaczenia, `--clay-ink` akcent tekstu i ikon (w dniach nadpisany kolorem dnia), `--olive` tylko odhaczone jedzenie, `--rain` niebieski tylko deszcz, `--red` tylko ulewa. Tryb ciemny nadpisuje tokeny w `html.dark` (czarna glazura).
-- **Nagłówek:** tytuł „Ateny" i greka z rokiem wpisane w HTML, podtytuł z META i odliczanie. `theme-color` = kolor nagłówka (glina / czerń).
+- **Nagłówek:** tytuł „Ateny" i greka z rokiem wpisane w HTML, podtytuł z META i odliczanie. `theme-color` = kolor nagłówka (glina / czerń). Dolna belka Androida w zainstalowanej aplikacji bierze kolor z `theme_color` w manifeście (nowsze Androidy mogą pokazywać `background_color`), a manifest jest zapisany w instalacji — po zmianie odświeża się dopiero po aktualizacji przez Chrome albo ponownej instalacji. Dlatego `sw.js` podaje manifest z sieci, nie z cache.
 - **Nawigacja dni** (`.day-nav`): dzień tygodnia i data z nagłówka dnia; każdy dzień ma pasek w swoim kolorze, `spyDays()` wypełnia dzień widoczny na ekranie, `.today` podkreśla dzisiejszy.
 - **Oś dnia:** ikona punktu siedzi na cienkiej linii (`.si`), obok godzina i tytuł, opis pod spodem na pełną szerokość.
 - **Ciekawostki i notki:** wiersz z plusem (`.pm`), bez tła i obwódek.
