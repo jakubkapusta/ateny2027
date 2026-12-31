@@ -6,7 +6,7 @@ Strona powstała z szablonu planu Bari 2026 (`~/Documents/bari`) — mechanika t
 
 Wycieczka: Ateny, 2–6.01.2027 (sob–śr), 3 osoby. Wylot sob 2.01 Ryanair KTW 12:35 → ATH 16:05, powrót śr 6.01 Wizz Air ATH 11:00 → KTW 12:35 (dwa osobne bilety).
 Logistyka: bez auta, jedna baza w centrum — nocleg: **Parthenon Retreat, Parthenonos 10 (Makrygianni)**, zarezerwowany na Bookingu.
-Szkielet: D1 przylot + Plaka · D2 Akropol, Muzeum Akropolu, Agora (pierwsza niedziela miesiąca = darmowe stanowiska) · D3 wariant A Sunion autem (z jeziorem Vouliagmeni) / B Egina promem · D4 stadion, Ogród Narodowy, Ermou, Muzeum Narodowe (we wtorki zimą od 13:00), Likabettos · D5 Teofania, lot.
+Szkielet: D1 przylot + Plaka · D2 Akropol, Muzeum Akropolu, Agora (pierwsza niedziela miesiąca = darmowe stanowiska) · D3 dzień pod dachem z powodu deszczu: Muzeum Narodowe (pon 8:30–15:30, wt 13:00–20:00), hala Varvakios, muzeum techniki Kotsanas, Ermou · D4 świątynia Zeusa, stadion, Ogród Narodowy, Pnyks, Filopappos, Likabettos · D5 Teofania, lot. Wycieczka za miasto (Sunion / Egina) odpadła 31.12.2026 przez prognozę — treść jest w historii gita (`e8fc352`).
 Tempo: to urlop — **z mieszkania nie wychodzimy przed 8:30** (śniadanie w mieszkaniu ok. 8:00). Dzień 5: śniadanie 7:45, taksówka na lotnisko 8:30.
 Strefa czasowa w kodzie: `TZ='Europe/Athens'` — **Ateny są godzinę przed Polską**. Wszystkie godziny w planie są lokalne ateńskie; wyjątek to punkty na lotnisku w Katowicach w dniu 1 (opisane jako czas polski).
 
@@ -122,7 +122,7 @@ Punkt należący do wariantu dostaje prefiks przed czasem:
 2. W źródle pisz **całą gałąź A, potem całą gałąź B**. W obrębie jednej gałęzi czasy muszą rosnąć — dzięki temu po wybraniu wariantu oś czasu jest chronologiczna.
 3. Każdy wariant musi mieć wypełnione pole „kiedy go wybrać" — realne kryterium decyzji w terenie.
 
-Dni z wariantami: **D3** (A* Sunion / B Egina).
+Dni z wariantami: obecnie żaden (mechanizm zostaje w kodzie).
 
 ⚠️ `DAY_GEO` i `DAY_CITY` mają jeden wpis na dzień i nie znają wariantów — wartości odpowiadają wariantowi domyślnemu.
 
