@@ -1,6 +1,6 @@
 /* Service worker — tryb offline dla planu wycieczki Ateny 2027 */
 const CACHE_PREFIX = 'ateny2027-';
-const CACHE = CACHE_PREFIX + 'v22';
+const CACHE = CACHE_PREFIX + 'v25';
 const CORE = [
   './',
   './index.html',
@@ -15,10 +15,37 @@ const CORE = [
   './img/maska.jpg',
   './img/stadion.jpg',
   './img/dog.png',
-  './img/g-partenon.jpg',
+  './img/g-asklepiejon.jpg',
+  './img/g-bebny.jpg',
+  './img/g-kariatydy.jpg',
+  './img/g-kolory.jpg',
   './img/g-krzywizna.jpg',
+  './img/g-lata.jpg',
   './img/g-naroznik.jpg',
-  './audio/p8.m4a'
+  './img/g-nike.jpg',
+  './img/g-oblezenie.jpg',
+  './img/g-odeon.jpg',
+  './img/g-oliwka.jpg',
+  './img/g-partenon.jpg',
+  './img/g-propyleje.jpg',
+  './img/g-rachunki.jpg',
+  './img/g-sandal.jpg',
+  './img/g-sufit.jpg',
+  './img/g-teatr.jpg',
+  './img/g-widok.jpg',
+  './img/g-zachod.jpg',
+  './audio/p1.m4a',
+  './audio/p2.m4a',
+  './audio/p3.m4a',
+  './audio/p4.m4a',
+  './audio/p5.m4a',
+  './audio/p6.m4a',
+  './audio/p7.m4a',
+  './audio/p8.m4a',
+  './audio/p9.m4a',
+  './audio/p10.m4a',
+  './audio/p11.m4a',
+  './audio/p12.m4a'
 ];
 
 self.addEventListener('install', e => {

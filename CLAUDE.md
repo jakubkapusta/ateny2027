@@ -53,8 +53,9 @@ Opis dnia — wolny tekst, renderowany jako intro.
 - 4. pole nagłówka dnia to nocleg → link do mapy. Wyjątki (zwykły tekst): zaczyna się od `Lot` (ikona ✈️) albo zawiera `do ustalenia`.
 - Części: linia `# ` jest wymagana (dni bez części nie trafiają do planu), ale **nagłówek części renderuje się tylko przy ≥2 częściach**. Obecnie jedna część, więc nagłówka nie widać.
 
-Format punktu harmonogramu: `- CZAS | EMOJI TYTUŁ | OPIS | OPCJONALNY_MAP_QUERY`
-- Map query (po ostatnim `|`) — trafia do linku Google Maps (`maps/search/?api=1&query=...`)
+Format punktu harmonogramu: `- CZAS | EMOJI TYTUŁ | OPIS | OPCJONALNY_MAP_QUERY | OPCJONALNY_NUMER_W_PRZEWODNIKU`
+- Numer w przewodniku (piąte pole) — przycisk „Posłuchaj w przewodniku” otwierający ten punkt zakładki Przewodnik
+- Map query (czwarte pole) — trafia do linku Google Maps (`maps/search/?api=1&query=...`)
 - Emoji na początku tytułu to **znacznik ikony**: na stronie zastępuje je rysunek jedną kreską z tablic `EMO` (emoji → klucz) i `ICO` (rysunek SVG 24×24). Nowe emoji trzeba dopisać w `EMO`, inaczej pokaże się romb. Punkt jedzeniowy (emoji z `FOOD_EMO`) bez map query dostaje automatyczny link „restauracje <miasto>" z `DAY_CITY`.
 
 ⚠️ **Segment `🕐` musi być OSTATNIĄ rzeczą w opisie.** `fmtNote()` owija wszystko od pierwszego `🕐` do końca opisu w `<span class="hrs">` („twarde ograniczenie czasowe"). Zdanie dopisane po godzinach zostanie pomalowane jak godziny otwarcia.
@@ -174,6 +175,7 @@ Akapit opisu.
 - Punkt bez akapitów pokazuje się jako „w przygotowaniu” i nie da się go otworzyć.
 - Znacznik na zdjęciu w procentach jego wymiarów: `O` = kółko, `L` = prosta kreska. Może być pusty.
 - **Po każdej zmianie tekstu:** `python3 tools/nagraj.py` (macOS, głos Zosia; inny głos jako argument). Nagrywa tylko zmienione punkty i wpisuje początki zdań do `GAUDIO` w `index.html`. Potem nowe pliki do `CORE` i nowa wersja `CACHE` w `sw.js`.
+- `[[1687|tysiąc sześćset osiemdziesiątego siódmego]]` w akapicie: na ekranie pierwsza część, lektor czyta drugą (lata, obce nazwiska).
 - **Teksty są pod lektora:** 150–250 słów, krótkie zdania, liczby i jednostki słownie, bez skrótów z kropką („ok.”, „m.in.”), bo kropka kończy zdanie, a czytanie idzie zdanie po zdaniu. Zaskoczenie na start, trochę architektury i techniki, na koniec ciekawostka. Fakty sprawdzać w źródłach.
 - `GMAP` to obrysy i trasa z OpenStreetMap w metrach od rogu 37.97262 N, 23.72400 E (`x = (lon−23.72400)·cos(37.971°)·111320`, `y = (37.97262−lat)·110990`). Współrzędne pinezek są w tym samym układzie, ale lekko rozsunięte, żeby się nie nakładały. Podpis „© autorzy OpenStreetMap” musi zostać (licencja ODbL).
 - `sw.js` sam wycina fragmenty nagrań z cache (odpowiedzi 206 na `Range`), inaczej offline nie działa przewijanie, a Safari nie gra wcale. Podział na zdania w `gSent()` i w `nagraj.py` musi być identyczny.

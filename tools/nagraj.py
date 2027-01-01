@@ -29,6 +29,7 @@ for line in html.split('\n### PRZEWODNIK\n')[1].split('\n`;')[0].split('\n'):
         stops[cur].append(sentences(line))
 
 def say(text, out):
+    text = re.sub(r'\[\[.+?\|(.+?)\]\]', r'\1', text)  # [[tekst|wymowa]]
     subprocess.run(['say', '-v', VOICE, '-o', out, f'--data-format=LEI16@{RATE}', text], check=True)
     with wave.open(out) as w:
         return w.readframes(w.getnframes())
