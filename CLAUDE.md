@@ -163,7 +163,7 @@ if(d&&!d.sc.some(s=>s.tm===k.tm&&(s.v||'')===(k.v||'')))orphan.push('D'+t.day+' 
 
 ## Przewodnik audio (sekcja PRZEWODNIK, zakładka Przewodnik)
 
-Mapa Akropolu z numerowanymi punktami; dotknięcie otwiera kartę (`<dialog id="gd">`) i od razu czyta opis lektorem systemowym (`speechSynthesis`).
+Mapa Akropolu z numerowanymi punktami; dotknięcie otwiera kartę (`<dialog id="gd">`) i od razu odtwarza nagranie `audio/pN.m4a`. Lektor przeglądarki (`speechSynthesis`) odpadł: na Androidzie użytkownika nie odpowiadał.
 
 ```
 @ 8 | Tytuł | x,y na mapie | Gdzie stanąć
@@ -173,9 +173,10 @@ Akapit opisu.
 
 - Punkt bez akapitów pokazuje się jako „w przygotowaniu” i nie da się go otworzyć.
 - Znacznik na zdjęciu w procentach jego wymiarów: `O` = kółko, `L` = prosta kreska. Może być pusty.
+- **Po każdej zmianie tekstu:** `python3 tools/nagraj.py` (macOS, głos Zosia; inny głos jako argument). Nagrywa tylko zmienione punkty i wpisuje początki zdań do `GAUDIO` w `index.html`. Potem nowe pliki do `CORE` i nowa wersja `CACHE` w `sw.js`.
 - **Teksty są pod lektora:** 150–250 słów, krótkie zdania, liczby i jednostki słownie, bez skrótów z kropką („ok.”, „m.in.”), bo kropka kończy zdanie, a czytanie idzie zdanie po zdaniu. Zaskoczenie na start, trochę architektury i techniki, na koniec ciekawostka. Fakty sprawdzać w źródłach.
 - `GMAP` to obrysy i trasa z OpenStreetMap w metrach od rogu 37.97262 N, 23.72400 E (`x = (lon−23.72400)·cos(37.971°)·111320`, `y = (37.97262−lat)·110990`). Współrzędne pinezek są w tym samym układzie, ale lekko rozsunięte, żeby się nie nakładały. Podpis „© autorzy OpenStreetMap” musi zostać (licencja ODbL).
-- Pauza = `cancel()` i wznowienie od początku zdania, bo `pause()` na Androidzie nie działa pewnie. Ekran trzyma Wake Lock. Głos zapisany w telefonie ma pierwszeństwo przed sieciowym.
+- `sw.js` sam wycina fragmenty nagrań z cache (odpowiedzi 206 na `Range`), inaczej offline nie działa przewijanie, a Safari nie gra wcale. Podział na zdania w `gSent()` i w `nagraj.py` musi być identyczny.
 - Karta dokłada wpis do historii (`#przewodnik-8`), więc systemowe „wstecz” ją zamyka.
 - Zdjęcia `img/g-*.jpg` dopisać do `CORE` w `sw.js`. Odsłuchane: `ateny27_heard`, tempo: `ateny27_rate`.
 

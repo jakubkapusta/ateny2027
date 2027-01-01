@@ -1,6 +1,6 @@
 /* Service worker — tryb offline dla planu wycieczki Ateny 2027 */
 const CACHE_PREFIX = 'ateny2027-';
-const CACHE = CACHE_PREFIX + 'v21';
+const CACHE = CACHE_PREFIX + 'v22';
 const CORE = [
   './',
   './index.html',
@@ -17,7 +17,8 @@ const CORE = [
   './img/dog.png',
   './img/g-partenon.jpg',
   './img/g-krzywizna.jpg',
-  './img/g-naroznik.jpg'
+  './img/g-naroznik.jpg',
+  './audio/p8.m4a'
 ];
 
 self.addEventListener('install', e => {
@@ -66,6 +67,25 @@ self.addEventListener('fetch', e => {
           return res;
         })
         .catch(() => caches.match('./manifest.webmanifest'))
+    );
+    return;
+  }
+
+  // Nagrania przewodnika: cache najpierw. Odtwarzacz prosi o fragmenty (Range), a cache zna tylko cały plik,
+  // więc wycinamy fragment sami — bez odpowiedzi 206 Safari nie gra, a Chrome nie przewija
+  if (url.origin === location.origin && url.pathname.endsWith('.m4a')) {
+    e.respondWith(
+      caches.match(url.href).then(async cached => {
+        if (!cached) return fetch(req);
+        const m = /^bytes=(\d+)-(\d*)$/.exec(req.headers.get('range') || '');
+        if (!m) return cached;
+        const buf = await cached.arrayBuffer(), from = +m[1];
+        if (from >= buf.byteLength) return new Response(null, { status: 416, headers: { 'Content-Range': 'bytes */' + buf.byteLength } });
+        const to = m[2] ? Math.min(+m[2], buf.byteLength - 1) : buf.byteLength - 1;
+        return new Response(buf.slice(from, to + 1), { status: 206, headers: {
+          'Content-Type': 'audio/mp4', 'Accept-Ranges': 'bytes', 'Content-Length': String(to - from + 1),
+          'Content-Range': 'bytes ' + from + '-' + to + '/' + buf.byteLength } });
+      })
     );
     return;
   }
