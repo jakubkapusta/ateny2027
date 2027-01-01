@@ -380,6 +380,9 @@ html.dark .gp.heard circle+circle{fill:var(--olive)}
 .gp:focus-visible circle+circle{stroke:var(--clay);stroke-width:3}
 .gp:not(.ok){cursor:default}
 .gintro{margin-top:16px;max-width:62ch;text-wrap:pretty}
+.gvo{display:flex;align-items:center;gap:18px;margin-top:6px;font-size:.95rem;color:var(--muted)}
+.gvo button{min-height:44px;text-decoration:underline transparent;text-decoration-thickness:1.5px;text-underline-offset:6px}
+.gvo [aria-pressed=true]{color:var(--text);font-weight:500;text-decoration-color:var(--clay)}
 .glist{list-style:none;margin-top:20px}
 .glist button,.glist .gr{display:grid;grid-template-columns:1.9em 1fr auto;align-items:baseline;gap:10px;width:100%;min-height:50px;padding:11px 0;text-align:left;border-top:1px solid var(--line)}
 .glist .gr{color:var(--muted)}
@@ -1038,13 +1041,22 @@ function renderGuide(){
 <text class="gm-in" transform="translate(231 126) rotate(-13)" text-anchor="middle">Partenon</text>
 <text x="400" y="340" text-anchor="end">wejście</text>${pins.join('')}</svg></div>
 <p class="gintro">Akropol po kolei, od południowego wejścia aż po flagę. Dotknij numeru, żeby otworzyć opis i zacząć słuchać.</p>
+<div class="gvo" role="group" aria-label="Głos">Głos: <button aria-pressed="${gMode()==='tts'}" onclick="gSetMode('tts')">z telefonu</button><button aria-pressed="${gMode()==='rec'}" onclick="gSetMode('rec')">nagranie</button></div>
 <ol class="glist">${D.guide.map(s=>gReady(s)?`<li><button onclick="openStop(${s.n},true)"><i>${s.n}</i><b>${esc(s.ti)}</b><small>${heard.includes(s.n)?ico('check')+' ':''}${gLen(s)}</small></button></li>`:`<li class="gr"><i>${s.n}</i><b>${esc(s.ti)}</b><small>w przygotowaniu</small></li>`).join('')}</ol>
 <p class="gsrc">Obrysy i ścieżki: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">autorzy OpenStreetMap</a></p>`;
 }
 // Nagrania i początki zdań w sekundach — wpisuje tools/nagraj.py, nie edytować ręcznie
 const GAUDIO={"8":{"f":"audio/p8.m4a","d":93,"h":"78468f3013","t":[0.0,5.43,11.0,14.7,16.9,25.55,29.2,30.9,34.02,39.52,43.87,46.38,52.59,58.32,62.44,63.88,69.79,72.36,78.13,83.32,87.23]}};
 const GA=new Audio();GA.preload='auto';
-const GP={s:null,t:[],i:0,end:false,rate:1,msg:''};
+const TTS=window.speechSynthesis;
+const GP={s:null,sen:[],t:[],i:0,end:false,rate:1,msg:'',note:'',tts:false,on:false,id:0,wd:0,bad:false,lock:null,u:null};
+// Dwa głosy: lektor telefonu (na Androidzie przyjemniejszy) albo nagranie. Domyślnie Android = telefon, reszta = nagranie
+function gMode(){let v='';try{v=localStorage.getItem('ateny27_voice')}catch(e){}return v==='tts'||v==='rec'?v:/Android/i.test(navigator.userAgent)?'tts':'rec'}
+function gSetMode(v){try{localStorage.setItem('ateny27_voice',v)}catch(e){}GP.bad=false;renderGuide()}
+// Android podaje pl_PL, reszta pl-PL. Pusta lista głosów = jeszcze się nie wczytały, wtedy wystarczy sam język
+function gVoice(){const v=TTS.getVoices().filter(x=>/^pl([-_]|$)/i.test(x.lang));return v.find(x=>x.localService)||v[0]||null}
+function gCanTts(){return !!TTS&&!GP.bad&&(!TTS.getVoices().length||!!gVoice())}
+if(TTS)TTS.getVoices();
 const G_RATES=[1,1.15,1.3,.85];
 try{const r=+localStorage.getItem('ateny27_rate');if(G_RATES.includes(r))GP.rate=r}catch(e){}
 function gFig(b){
@@ -1062,8 +1074,9 @@ function openStop(n,play,fromPop){
   const s=D.guide.find(x=>x.n===n);if(!s||!gReady(s))return;
   const dlg=document.getElementById('gd'),was=dlg.open;
   const au=GAUDIO[n];
-  GA.pause();Object.assign(GP,{s,t:au?au.t:[],i:0,end:false,msg:au?'':'Ten opis nie ma jeszcze nagrania.'});
-  if(au){GA.src=au.f;gMedia()}else GA.removeAttribute('src');
+  gHalt();Object.assign(GP,{s,sen:s.body.filter(b=>b.tx).flatMap(b=>gSent(b.tx)).map(x=>x.trim()),t:au?au.t:[],i:0,end:false,note:'',tts:gMode()==='tts'&&gCanTts()});
+  GP.msg=au||GP.tts?'':'Ten opis nie ma jeszcze nagrania.';
+  if(au){GA.src=au.f;if(!GP.tts)gMedia()}else GA.removeAttribute('src');
   let k=0;
   const body=s.body.map(b=>{
     if(!b.tx)return gFig(b);
@@ -1080,7 +1093,7 @@ function openStop(n,play,fromPop){
 }
 function closeStop(){if(history.state&&history.state.g)history.back();else gClosed()}
 function gClosed(){
-  const dlg=document.getElementById('gd');GA.pause();
+  const dlg=document.getElementById('gd');gHalt();
   if(dlg.open)dlg.close();
   document.body.classList.remove('glock');
   if(/^#przewodnik-/.test(location.hash))history.replaceState(null,'','#przewodnik');
@@ -1090,36 +1103,86 @@ document.getElementById('gd').addEventListener('cancel',e=>{e.preventDefault();c
 window.addEventListener('popstate',e=>{if(e.state&&e.state.g)openStop(e.state.g,false,true);else if(document.getElementById('gd').open)gClosed()});
 function gUi(){
   const d=document.getElementById('gd');if(!d.open||!GP.s)return;
-  const on=!GA.paused&&!GA.ended,b=d.querySelector('.gpl-b'),len=GAUDIO[GP.s.n]?GAUDIO[GP.s.n].d:0;
+  const on=gOn(),beg=GP.tts?on||GP.i>0:GA.currentTime>0,b=d.querySelector('.gpl-b'),len=GAUDIO[GP.s.n]?GAUDIO[GP.s.n].d:0;
   if(b.dataset.on!==String(on)){b.dataset.on=on;b.innerHTML=ico(on?'pause':'play');b.setAttribute('aria-label',on?'Zatrzymaj':'Odtwórz')}
-  d.querySelector('.gpl-bar i').style.width=(GP.end?100:len?Math.min(100,GA.currentTime/len*100):0)+'%';
+  d.querySelector('.gpl-bar i').style.width=(GP.end?100:GP.tts?GP.i/GP.sen.length*100:len?Math.min(100,GA.currentTime/len*100):0)+'%';
   d.querySelector('.gpl-s').textContent=String(GP.rate).replace('.',',')+'×';
-  const tx=GP.msg||(GP.end?'Koniec. Możesz posłuchać jeszcze raz.':on?'Dotknij zdania, żeby do niego przeskoczyć.':GA.currentTime>0?'Zatrzymane':'Posłuchaj opisu'),te=d.querySelector('.gpl-t');
+  const tx=GP.msg||(GP.end?'Koniec. Możesz posłuchać jeszcze raz.':on?GP.note||'Dotknij zdania, żeby do niego przeskoczyć.':beg?'Zatrzymane':'Posłuchaj opisu'),te=d.querySelector('.gpl-t');
   if(te.textContent!==tx)te.textContent=tx;
-  d.querySelectorAll('.gs').forEach(x=>x.classList.toggle('on',!GP.end&&+x.dataset.i===GP.i&&(on||GA.currentTime>0)));
+  d.querySelectorAll('.gs').forEach(x=>x.classList.toggle('on',!GP.end&&+x.dataset.i===GP.i&&beg));
 }
 // play() musi pójść od razu w obsłudze dotknięcia, inaczej telefon zablokuje dźwięk
 function gStart(){
   GP.end=false;GP.msg='';GA.defaultPlaybackRate=GA.playbackRate=GP.rate;
   GA.play().catch(e=>{if(e.name==='AbortError')return;GP.msg=e.name==='NotAllowedError'?'Dotknij przycisku, żeby odtworzyć.':'Nie udało się wczytać nagrania. Otwórz aplikację raz z internetem.';gUi()});
 }
-function gPlay(i){if(!GP.t.length)return;GP.i=i;GA.currentTime=GP.t[i];gStart();gUi()}
-function gToggle(){if(!GP.t.length)return;if(!GA.paused)GA.pause();else if(GP.end)gPlay(0);else gStart()}
-function gRate(){GP.rate=G_RATES[(G_RATES.indexOf(GP.rate)+1)%G_RATES.length];try{localStorage.setItem('ateny27_rate',GP.rate)}catch(e){}GA.playbackRate=GP.rate;gUi()}
-GA.addEventListener('timeupdate',()=>{
-  let i=0;while(i+1<GP.t.length&&GP.t[i+1]<=GA.currentTime+.05)i++;
-  const moved=i!==GP.i;GP.i=i;gUi();
-  if(!moved||GA.paused)return;
-  const el=document.querySelector(`#gd .gs[data-i="${i}"]`);if(!el)return;
-  const r=el.getBoundingClientRect(),c=document.querySelector('.gd-sc').getBoundingClientRect();
-  if(r.bottom>c.bottom-20||r.top<c.top)el.scrollIntoView({block:'center'});
-});
-['play','pause'].forEach(x=>GA.addEventListener(x,gUi));
-GA.addEventListener('ended',()=>{
+function gOn(){return GP.tts?GP.on:!GA.paused&&!GA.ended}
+function gPlay(i){
+  if(GP.tts){gSpeak(i);return}
+  if(!GP.t.length)return;
+  GP.i=i;GA.currentTime=GP.t[i];gStart();gUi();
+}
+function gToggle(){if(gOn()){gHalt();gUi()}else if(GP.end)gPlay(0);else if(GP.tts)gSpeak(GP.i);else if(GP.t.length)gStart()}
+function gHalt(){
+  GA.pause();GP.on=false;GP.id++;clearTimeout(GP.wd);
+  if(TTS&&(TTS.speaking||TTS.pending))TTS.cancel();
+  if(GP.lock){GP.lock.release().catch(()=>{});GP.lock=null}
+}
+// ── Lektor telefonu ── czyta zdanie po zdaniu (długie wypowiedzi Chrome urywa, pause() na Androidzie nie działa).
+// Chrome na Androidzie gubi speak() wywołane w tej samej chwili co cancel(), stąd przerwa. Gdy głos mimo to milczy:
+// druga próba z samym językiem, potem przejście na nagranie od tego samego zdania.
+function gSpeak(i){
+  const busy=TTS.speaking||TTS.pending;
+  GP.id++;clearTimeout(GP.wd);GP.on=true;GP.i=i;GP.end=false;GP.msg='';gLock();
+  const id=GP.id;
+  if(busy){TTS.cancel();setTimeout(()=>{if(id===GP.id)gSay(id,0)},200)}else gSay(id,0);
+  gUi();
+}
+function gSay(id,tryNo){
+  if(GP.i>=GP.sen.length){gHalt();gDone();return}
+  const u=new SpeechSynthesisUtterance(GP.sen[GP.i]),v=tryNo?null:gVoice();
+  u.lang='pl-PL';if(v)u.voice=v;u.rate=GP.rate;GP.u=u; // referencja, bo bez niej Chrome gubi zdarzenie end
+  let over=false;
+  const live=()=>id===GP.id&&!over;
+  const fail=code=>{
+    if(!live())return;over=true;clearTimeout(GP.wd);
+    if(!tryNo){TTS.cancel();setTimeout(()=>{if(id===GP.id)gSay(id,1)},250);return}
+    gHalt();GP.bad=true;
+    if(!GP.t.length){GP.msg=`Głos telefonu nie odpowiada (${code}).`;gUi();return}
+    GP.tts=false;GP.note=`Głos telefonu nie odpowiada (${code}), więc gra nagranie.`;gMedia();gPlay(GP.i);
+  };
+  u.onstart=()=>{if(live())clearTimeout(GP.wd)};
+  u.onend=()=>{if(!live())return;over=true;clearTimeout(GP.wd);GP.i++;gUi();gShow();gSay(id,0)};
+  u.onerror=e=>fail(e.error||'błąd');
+  GP.wd=setTimeout(()=>fail('cisza'),4000);
+  TTS.resume();TTS.speak(u);
+}
+function gLock(){if(!('wakeLock' in navigator)||GP.lock)return;navigator.wakeLock.request('screen').then(l=>{if(!GP.on||GP.lock){l.release();return}GP.lock=l;l.addEventListener('release',()=>{if(GP.lock===l)GP.lock=null})}).catch(()=>{})}
+// Po odblokowaniu telefonu: jeśli system uciął lektora, dokończ od bieżącego zdania
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&GP.tts&&GP.on){gLock();if(!TTS.speaking)gSpeak(GP.i)}});
+window.addEventListener('pagehide',()=>{if(TTS&&GP.on)TTS.cancel()});
+function gRate(){
+  GP.rate=G_RATES[(G_RATES.indexOf(GP.rate)+1)%G_RATES.length];try{localStorage.setItem('ateny27_rate',GP.rate)}catch(e){}
+  GA.playbackRate=GP.rate;if(GP.tts&&GP.on)gSpeak(GP.i);gUi();
+}
+function gDone(){
   GP.end=true;const n=GP.s.n,h=gHeard();
   if(!h.includes(n)){h.push(n);try{localStorage.setItem('ateny27_heard',JSON.stringify(h))}catch(e){}}
   gUi();
+}
+function gShow(){
+  const el=document.querySelector(`#gd .gs[data-i="${GP.i}"]`);if(!el)return;
+  const r=el.getBoundingClientRect(),c=document.querySelector('.gd-sc').getBoundingClientRect();
+  if(r.bottom>c.bottom-20||r.top<c.top)el.scrollIntoView({block:'center'});
+}
+GA.addEventListener('timeupdate',()=>{
+  if(GP.tts)return;
+  let i=0;while(i+1<GP.t.length&&GP.t[i+1]<=GA.currentTime+.05)i++;
+  const moved=i!==GP.i;GP.i=i;gUi();
+  if(moved&&!GA.paused)gShow();
 });
+['play','pause'].forEach(x=>GA.addEventListener(x,gUi));
+GA.addEventListener('ended',gDone);
 // Sterowanie z ekranu blokady i słuchawek
 function gMedia(){
   if(!('mediaSession' in navigator)||!window.MediaMetadata)return;

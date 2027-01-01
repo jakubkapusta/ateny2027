@@ -163,7 +163,9 @@ if(d&&!d.sc.some(s=>s.tm===k.tm&&(s.v||'')===(k.v||'')))orphan.push('D'+t.day+' 
 
 ## Przewodnik audio (sekcja PRZEWODNIK, zakładka Przewodnik)
 
-Mapa Akropolu z numerowanymi punktami; dotknięcie otwiera kartę (`<dialog id="gd">`) i od razu odtwarza nagranie `audio/pN.m4a`. Lektor przeglądarki (`speechSynthesis`) odpadł: na Androidzie użytkownika nie odpowiadał.
+Mapa Akropolu z numerowanymi punktami; dotknięcie otwiera kartę (`<dialog id="gd">`) i od razu czyta: na Androidzie głosem telefonu (`speechSynthesis`, użytkownik woli go od Zosi), gdzie indziej z nagrania `audio/pN.m4a`. Wybór pod mapą, klucz `ateny27_voice`.
+
+**Pułapka:** Chrome na Androidzie gubi `speak()` wywołane w tej samej chwili co `cancel()`. Dlatego `cancel()` tylko, gdy coś mówi, a potem przerwa. Gdy głos milczy 4 s, idzie druga próba bez wskazania głosu, a potem nagranie od tego samego zdania z kodem błędu na pasku.
 
 ```
 @ 8 | Tytuł | x,y na mapie | Gdzie stanąć
