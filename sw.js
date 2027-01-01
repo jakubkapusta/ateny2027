@@ -1,6 +1,6 @@
 /* Service worker — tryb offline dla planu wycieczki Ateny 2027 */
 const CACHE_PREFIX = 'ateny2027-';
-const CACHE = CACHE_PREFIX + 'v25';
+const CACHE = CACHE_PREFIX + 'v26';
 const CORE = [
   './',
   './index.html',
@@ -50,7 +50,7 @@ const CORE = [
 
 self.addEventListener('install', e => {
   e.waitUntil(
-    caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting())
+    caches.open(CACHE).then(c => c.addAll(CORE.map(u => new Request(u, {cache: 'reload'})))  /* pomija cache HTTP: nagrania zmieniają się pod tą samą nazwą */).then(() => self.skipWaiting())
   );
 });
 
