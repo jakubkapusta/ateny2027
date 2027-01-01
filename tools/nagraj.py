@@ -21,7 +21,7 @@ def sentences(t):
 stops, cur = {}, None
 for line in html.split('\n### PRZEWODNIK\n')[1].split('\n`;')[0].split('\n'):
     line = line.strip()
-    if not line or line[0] in '#!':
+    if not line or line[0] in '#!=':
         continue
     if line.startswith('@ '):
         cur = line[2:].split('|')[0].strip(); stops[cur] = []

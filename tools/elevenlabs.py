@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Podmienia nagrania przewodnika na wygenerowane w ElevenLabs.
 Wejście: zapisana odpowiedź creative_get_flow_run_status (JSON z generacjami i czasami słów).
-Użycie: python3 tools/elevenlabs.py wynik.json            (podmienia, tylko gdy jest komplet punktów)
+Użycie: python3 tools/elevenlabs.py wynik.json            (podmienia nowe i zmienione punkty, tylko gdy są wszystkie)
         python3 tools/elevenlabs.py wynik.json --proba KATALOG   (pliki do katalogu, aplikacja bez zmian)"""
 import array, hashlib, json, os, re, subprocess, sys, tempfile, urllib.request
 
@@ -24,7 +24,7 @@ def norm(t):
 stops, cur = {}, None
 for line in html.split('\n### PRZEWODNIK\n')[1].split('\n`;')[0].split('\n'):
     line = line.strip()
-    if not line or line[0] in '#!':
+    if not line or line[0] in '#!=':
         continue
     if line.startswith('@ '):
         cur = line[2:].split('|')[0].strip(); stops[cur] = []
@@ -72,9 +72,14 @@ res, missing = {}, []
 for n, pars in stops.items():
     flat = [spoken(s) for p in pars for s in p]
     x = media.get(norm(''.join(flat)))
-    if not x:
-        missing.append(n); continue
     h = hashlib.sha1(('Zosia' + json.dumps(pars)).encode()).hexdigest()[:10]  # ten sam skrót co w nagraj.py
+    if not x:
+        o = old.get(n)   # punkt bez zmian zostaje ze starym nagraniem
+        if not TRIAL and o and o['h'] == h and os.path.exists(os.path.join(ROOT, o['f'])):
+            res[n] = o
+        else:
+            missing.append(n)
+        continue
     res[n] = {'f': f'audio/p{n}.m4a', 'd': round(x['duration_secs']), 'h': h, 'x': (x, flat)}
 
 print('Brakuje punktów:', ', '.join(missing) or 'żadnego')
@@ -82,6 +87,8 @@ if missing and not TRIAL:
     sys.exit('Nie podmieniam, dopóki nie ma kompletu.')
 with tempfile.TemporaryDirectory() as d:
     for n, r in res.items():
+        if 'x' not in r:
+            continue
         x, flat = r.pop('x')
         urllib.request.urlretrieve(x['url'], f'{d}/{n}.mp3')
         if x.get('words'):

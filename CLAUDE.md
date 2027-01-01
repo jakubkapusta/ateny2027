@@ -164,21 +164,23 @@ if(d&&!d.sc.some(s=>s.tm===k.tm&&(s.v||'')===(k.v||'')))orphan.push('D'+t.day+' 
 
 ## Przewodnik audio (sekcja PRZEWODNIK, zakładka Przewodnik)
 
-Mapa Akropolu z numerowanymi punktami; dotknięcie otwiera kartę (`<dialog id="gd">`) i od razu odtwarza nagranie `audio/pN.m4a`. Lektor przeglądarki (`speechSynthesis`) odpadł: na Androidzie użytkownika nie odpowiadał.
+Trzy miejsca z przełącznikiem nad mapą: Akropol (12 punktów), Agora (10), Narodowe Muzeum Archeologiczne (10 największych przebojów). Każde ma mapę z numerowanymi punktami; dotknięcie otwiera kartę (`<dialog id="gd">`) i od razu odtwarza nagranie `audio/pN.m4a`. Lektor przeglądarki (`speechSynthesis`) odpadł: na Androidzie użytkownika nie odpowiadał.
 
 ```
-@ 8 | Tytuł | x,y na mapie | Gdzie stanąć
+== Agora | 2 | Wstęp pod mapą            ← miejsce, numer dnia daje kolor
+@ 108 | Tytuł | x,y na mapie | Gdzie stanąć
 ! img/g-plik.jpg | Podpis | O x,y,r albo L x1,y1,x2,y2 | autor | licencja | link
 Akapit opisu.
 ```
 
+- **Numery:** 1–12 Akropol, 101–110 Agora, 201–210 Muzeum. Setki wskazują miejsce (`gOf`), na ekranie widać resztę (`gNo`). Kolejność miejsc w `GPL` musi być taka jak linii `==`. Ostatnio otwarte miejsce: `ateny27_place`.
 - Punkt bez akapitów pokazuje się jako „w przygotowaniu” i nie da się go otworzyć.
 - Znacznik na zdjęciu w procentach jego wymiarów: `O` = kółko, `L` = prosta kreska. Może być pusty.
-- **Nagrania są z ElevenLabs** (głos „Piotr - Engaging, Reassuring Storyteller”, `o2xdfKUpc1Bwq7RchZuW`, model `eleven_v4`), wstawione przez `python3 tools/elevenlabs.py wynik.json`, gdzie `wynik.json` to zapisana odpowiedź `creative_get_flow_run_status` z wszystkimi 12 punktami. Bez kompletu skrypt niczego nie podmienia, żeby nie mieszać głosów. Długie teksty wracają bez czasów słów, wtedy granice zdań liczy z pauz; `--proba KATALOG` sprawdza tę metodę bez zmian w aplikacji. Uwaga: `nagraj.py` nagra zmieniony punkt Zosią, więc zmianę tekstu lepiej przegenerować w ElevenLabs.
+- **Nagrania są z ElevenLabs** (głos „Piotr - Engaging, Reassuring Storyteller”, `o2xdfKUpc1Bwq7RchZuW`, model `eleven_v4`), wstawione przez `python3 tools/elevenlabs.py wynik.json`, gdzie `wynik.json` to zapisana odpowiedź `creative_get_flow_run_status` z nowymi i zmienionymi punktami (do 20 sesji na raz). Punkty bez zmian zostają ze starym nagraniem, a gdy któregoś zmienionego brakuje, skrypt niczego nie podmienia, żeby nie mieszać głosów. 1 znak = 1 kredyt (limit planu: 37 247), `generations_count` musi być 1. Długie teksty wracają bez czasów słów, wtedy granice zdań liczy z pauz; `--proba KATALOG` sprawdza tę metodę bez zmian w aplikacji. Uwaga: `nagraj.py` nagra zmieniony punkt Zosią, więc zmianę tekstu lepiej przegenerować w ElevenLabs.
 - **Wersja zapasowa, po zmianie tekstu:** `python3 tools/nagraj.py` (macOS, głos Zosia; inny głos jako argument). Nagrywa tylko zmienione punkty i wpisuje początki zdań do `GAUDIO` w `index.html`. Potem nowe pliki do `CORE` i nowa wersja `CACHE` w `sw.js`.
 - `[[1687|tysiąc sześćset osiemdziesiątego siódmego]]` w akapicie: na ekranie pierwsza część, lektor czyta drugą (lata, obce nazwiska).
-- **Teksty są pod lektora:** 150–250 słów, krótkie zdania, liczby i jednostki słownie, bez skrótów z kropką („ok.”, „m.in.”), bo kropka kończy zdanie, a czytanie idzie zdanie po zdaniu. Zaskoczenie na start, trochę architektury i techniki, na koniec ciekawostka. Fakty sprawdzać w źródłach.
-- `GMAP` to obrysy i trasa z OpenStreetMap w metrach od rogu 37.97262 N, 23.72400 E (`x = (lon−23.72400)·cos(37.971°)·111320`, `y = (37.97262−lat)·110990`). Współrzędne pinezek są w tym samym układzie, ale lekko rozsunięte, żeby się nie nakładały. Podpis „© autorzy OpenStreetMap” musi zostać (licencja ODbL).
+- **Teksty są pod lektora:** 100–250 słów (Agora i Muzeum ok. 110, niecała minuta), krótkie zdania, liczby i jednostki słownie, bez skrótów z kropką („ok.”, „m.in.”), bo kropka kończy zdanie, a czytanie idzie zdanie po zdaniu. Zaskoczenie na start, trochę architektury i techniki, na koniec ciekawostka. Fakty sprawdzać w źródłach.
+- `GMAP` to obrysy i trasa z OpenStreetMap w metrach od rogu 37.97262 N, 23.72400 E (`x = (lon−23.72400)·cos(37.971°)·111320`, `y = (37.97262−lat)·110990`). Współrzędne pinezek są w tym samym układzie, ale lekko rozsunięte, żeby się nie nakładały. Agora: `GAG`, tak samo, od rogu 37.97655 N, 23.72068 E (cos 37.975°). Muzeum: `GMU`, własny uproszczony rysunek sal parteru według oficjalnego planu. Punkt 210 jest na piętrze, więc pinezka stoi przy schodach. Podpis „© autorzy OpenStreetMap” musi zostać (licencja ODbL).
 - `sw.js` sam wycina fragmenty nagrań z cache (odpowiedzi 206 na `Range`), inaczej offline nie działa przewijanie, a Safari nie gra wcale. Podział na zdania w `gSent()` i w `nagraj.py` musi być identyczny.
 - Karta dokłada wpis do historii (`#przewodnik-8`), więc systemowe „wstecz” ją zamyka.
 - Zdjęcia `img/g-*.jpg` dopisać do `CORE` w `sw.js`. Odsłuchane: `ateny27_heard`, tempo: `ateny27_rate`.
