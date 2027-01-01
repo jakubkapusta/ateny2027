@@ -12,7 +12,7 @@ Strefa czasowa w kodzie: `TZ='Europe/Athens'` — **Ateny są godzinę przed Pol
 
 ## Struktura sekcji
 
-Sekcje rozdzielone nagłówkami `###`: `META`, `JEDZENIE`, `PLAN`, `CIEKAWOSTKI`. W UI są tylko dwie zakładki: **Plan** i **Jedzenie**.
+Sekcje rozdzielone nagłówkami `###`: `META`, `JEDZENIE`, `PLAN`, `CIEKAWOSTKI`, `PRZEWODNIK`. W UI są trzy zakładki: **Plan**, **Jedzenie** i **Przewodnik**.
 
 ### META
 
@@ -161,6 +161,24 @@ const orphan=[];D.tips.forEach(t=>(t.keys||[]).forEach(k=>{const d=days[t.day];
 if(d&&!d.sc.some(s=>s.tm===k.tm&&(s.v||'')===(k.v||'')))orphan.push('D'+t.day+' '+(k.v?k.v+'>':'')+k.tm+' :: '+t.ti)}));return orphan})()
 ```
 
+## Przewodnik audio (sekcja PRZEWODNIK, zakładka Przewodnik)
+
+Mapa Akropolu z numerowanymi punktami; dotknięcie otwiera kartę (`<dialog id="gd">`) i od razu czyta opis lektorem systemowym (`speechSynthesis`).
+
+```
+@ 8 | Tytuł | x,y na mapie | Gdzie stanąć
+! img/g-plik.jpg | Podpis | O x,y,r albo L x1,y1,x2,y2 | autor | licencja | link
+Akapit opisu.
+```
+
+- Punkt bez akapitów pokazuje się jako „w przygotowaniu” i nie da się go otworzyć.
+- Znacznik na zdjęciu w procentach jego wymiarów: `O` = kółko, `L` = prosta kreska. Może być pusty.
+- **Teksty są pod lektora:** 150–250 słów, krótkie zdania, liczby i jednostki słownie, bez skrótów z kropką („ok.”, „m.in.”), bo kropka kończy zdanie, a czytanie idzie zdanie po zdaniu. Zaskoczenie na start, trochę architektury i techniki, na koniec ciekawostka. Fakty sprawdzać w źródłach.
+- `GMAP` to obrysy i trasa z OpenStreetMap w metrach od rogu 37.97262 N, 23.72400 E (`x = (lon−23.72400)·cos(37.971°)·111320`, `y = (37.97262−lat)·110990`). Współrzędne pinezek są w tym samym układzie, ale lekko rozsunięte, żeby się nie nakładały. Podpis „© autorzy OpenStreetMap” musi zostać (licencja ODbL).
+- Pauza = `cancel()` i wznowienie od początku zdania, bo `pause()` na Androidzie nie działa pewnie. Ekran trzyma Wake Lock. Głos zapisany w telefonie ma pierwszeństwo przed sieciowym.
+- Karta dokłada wpis do historii (`#przewodnik-8`), więc systemowe „wstecz” ją zamyka.
+- Zdjęcia `img/g-*.jpg` dopisać do `CORE` w `sw.js`. Odsłuchane: `ateny27_heard`, tempo: `ateny27_rate`.
+
 ## Tablice per dzień w JS
 
 Przy dodaniu/usunięciu dnia albo zmianie jego bazy zaktualizuj:
@@ -223,7 +241,7 @@ Repo `jakubkapusta/ateny2027`, gałąź `main`, remote po SSH. GitHub Pages depl
 `activate` usuwa tylko cache z prefiksem `ateny2027-` — cache innych stron z tego samego originu zostają nietknięte. Nie zmieniaj tego na „usuń wszystko poza bieżącym".
 
 **Zawsze gdy dodajesz/usuwasz/zmieniasz nazwę pliku w `img/` (albo innego pliku z `CORE`):**
-1. Zaktualizuj listę `CORE` w `sw.js` tak, żeby 1:1 zgadzała się z plikami w repo i referencjami w `DAY_IMG` w `index.html`.
+1. Zaktualizuj listę `CORE` w `sw.js` tak, żeby 1:1 zgadzała się z plikami w repo i referencjami w `DAY_IMG` i sekcji `PRZEWODNIK` w `index.html`.
 2. Podbij wersję `CACHE` (`ateny2027-v1` → `v2`) — inaczej przeglądarki z zainstalowanym service workerem nie zobaczą zmiany.
 
 Szybka weryfikacja przed commitem:

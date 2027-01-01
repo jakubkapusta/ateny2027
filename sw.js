@@ -1,6 +1,6 @@
 /* Service worker — tryb offline dla planu wycieczki Ateny 2027 */
 const CACHE_PREFIX = 'ateny2027-';
-const CACHE = CACHE_PREFIX + 'v20';
+const CACHE = CACHE_PREFIX + 'v21';
 const CORE = [
   './',
   './index.html',
@@ -14,7 +14,10 @@ const CORE = [
   './img/partenon.jpg',
   './img/maska.jpg',
   './img/stadion.jpg',
-  './img/dog.png'
+  './img/dog.png',
+  './img/g-partenon.jpg',
+  './img/g-krzywizna.jpg',
+  './img/g-naroznik.jpg'
 ];
 
 self.addEventListener('install', e => {
